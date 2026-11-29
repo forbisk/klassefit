@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.320
+Vier Glieder: xy + 4x + 3y + 12. Wir gruppieren jeweils zwei und klammern aus.
+
+00:00:10.220 --> 00:00:17.610
+Erste Gruppe xy + 4x: Pfeil, x ausklammern. Es bleibt x(y + 4).
+
+00:00:18.510 --> 00:00:25.310
+Zweite Gruppe 3y + 12: Pfeil, 3 ausklammern. Es bleibt 3(y + 4).
+
+00:00:26.210 --> 00:00:29.740
+Jetzt steht in beiden Summanden dieselbe Klammer (y + 4).
+
+00:00:30.640 --> 00:00:37.580
+Die gemeinsame Klammer kommt vor. Ergebnis: (x + 3)(y + 4).
+
+00:00:38.480 --> 00:00:45.520
+Probe: (x + 3)(y + 4) wieder ausmultiplizieren. Vier Pfeile.
+
+00:00:46.420 --> 00:00:49.720
+Erstes mit erstem: x · y = xy.
+
+00:00:50.620 --> 00:00:53.550
+Erstes mit zweitem: x · 4 = 4x.
+
+00:00:54.450 --> 00:00:57.740
+Zweites mit erstem: 3 · y = 3y.
+
+00:00:58.640 --> 00:01:01.360
+Zweites mit zweitem: 3 · 4 = 12.
+
+00:01:02.260 --> 00:01:06.810
+Die vier Teilprodukte sind genau der Ausgangsterm. Nichts muss man mehr zusammenfassen.
+
+00:01:07.710 --> 00:01:13.850
+Probe: xy + 4x + 3y + 12. Es stimmt.

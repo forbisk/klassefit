@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.220
+Wir klammern 12x²y − 18xy² vollständig aus.
+
+00:00:06.120 --> 00:00:14.900
+Größte gemeinsame Zahl: 6. Gemeinsame Buchstaben: x und y, je zur kleinsten Potenz. Also 6xy.
+
+00:00:15.800 --> 00:00:20.930
+Pfeil von 12x²y: 12x²y = 6xy · 2x.
+
+00:00:21.830 --> 00:00:26.990
+Pfeil von 18xy²: 18xy² = 6xy · 3y.
+
+00:00:27.890 --> 00:00:32.840
+Ergebnis: 6xy(2x − 3y).
+
+00:00:33.740 --> 00:00:39.740
+Probe: 6xy(2x − 3y) wieder ausmultiplizieren.
+
+00:00:40.640 --> 00:00:46.000
+Pfeil zu 2x: 6xy · 2x = 12x²y.
+
+00:00:46.900 --> 00:00:55.240
+Pfeil zu −3y: 6xy · (−3y) = −18xy².
+
+00:00:56.140 --> 00:01:01.810
+Die Probe führt zurück zum Ausgangsterm.
