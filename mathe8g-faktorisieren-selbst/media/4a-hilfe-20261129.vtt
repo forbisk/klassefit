@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.579
+Wir multiplizieren (x + 3)(x + 5) aus: jedes Glied mit jedem.
+
+00:00:05.829 --> 00:00:10.736
+Vier Teilflächen: x · x, x · 5, 3 · x und 3 · 5.
+
+00:00:10.986 --> 00:00:18.052
+Das sind x² + 5x + 3x + 15. Die beiden x-Glieder fassen wir zusammen.
+
+00:00:18.302 --> 00:00:23.774
+5x + 3x = 8x. Ergebnis: x² + 8x + 15.

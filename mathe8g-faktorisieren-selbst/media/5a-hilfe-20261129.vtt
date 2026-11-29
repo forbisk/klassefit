@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.338
+In beiden Produkten steht dieselbe Klammer: x(x + 3) + 2(x + 3).
+
+00:00:06.588 --> 00:00:10.223
+Die Klammer (x + 3) können wir ausklammern – genau wie eine Zahl.
+
+00:00:10.473 --> 00:00:16.300
+Übrig bleiben x und 2. Also (x + 3) mal (x + 2).
+
+00:00:16.550 --> 00:00:24.096
+Ergebnis: (x + 3)(x + 2). Probe: ausmultiplizieren führt zurück zum Ausgangsterm.

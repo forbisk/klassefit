@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.427
+Vorsicht, Minus vor der Klammer: 9a − (4a + 6).
+
+00:00:04.677 --> 00:00:11.358
+Das Minus dreht alle Vorzeichen in der Klammer um: aus +4a wird −4a, aus +6 wird −6.
+
+00:00:11.608 --> 00:00:16.924
+Also 9a − 4a − 6. Zusammen: 5a − 6.
+
+00:00:17.174 --> 00:00:23.733
+Ergebnis: 5a − 6. Nicht 5a + 6 – die 6 muss auch das Vorzeichen wechseln.

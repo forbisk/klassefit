@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.276
+Wir multiplizieren 4(x + 5) aus.
+
+00:00:03.526 --> 00:00:06.285
+Die 4 vor der Klammer wird mit jedem Glied malgenommen.
+
+00:00:06.535 --> 00:00:13.232
+Ein Bogen zur x: 4 · x = 4x. Ein Bogen zur 5: 4 · 5 = 20.
+
+00:00:13.482 --> 00:00:15.643
+Zusammen: 4x + 20.
+
+00:00:15.893 --> 00:00:22.465
+Als Fläche: Höhe 4, Breite x + 5. Die zwei Teilflächen sind 4x und 20.

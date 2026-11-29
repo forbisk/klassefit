@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.869
+Wir klammern 18b² − 12b vollständig aus – Zahl und Variable.
+
+00:00:05.119 --> 00:00:13.554
+Die größte gemeinsame Zahl von 18 und 12 ist 6. In beiden Gliedern steckt außerdem b. Also 6b.
+
+00:00:13.804 --> 00:00:18.857
+18b² = 6b · 3b, und 12b = 6b · 2.
+
+00:00:19.107 --> 00:00:25.943
+Ergebnis: 6b(3b − 2). Wer nur 6 ausklammert, hat in der Klammer noch ein b.

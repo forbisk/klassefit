@@ -1,0 +1,33 @@
+{
+ "id": "/unterricht/mathe8g-faktorisieren-selbst/",
+ "name": "Mathematik Klasse 8 (Gymnasium) – Selbstarbeit Ausmultiplizieren und Ausklammern",
+ "short_name": "Faktorisieren 8 üben",
+ "lang": "de",
+ "dir": "ltr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "theme_color": "#b45309",
+ "background_color": "#0f172a",
+ "icons": [
+  {
+   "src": "icon-192.png?v=kf2",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png?v=kf2",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png?v=kf2",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
