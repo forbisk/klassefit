@@ -4,6 +4,9 @@
      und werden in den "Angemeldet bleiben"-Speicher der jeweiligen Seite geschrieben (tfgs_sc_<ordner>) – die Schüler tippen sie nie.
    - Lehrer (Superuser): alle Klassen/Seiten, Freigaben für Tests, Sitzungen widerrufen, Fortschritts-Dashboard (echte Daten, nur Lehrer). */
 (function () {
+  /* 29.11.2026 (KI-Review „Als App speichern“): in der Android-WebView (KlasseFit-App) ist der Hinweis sinnlos → Klasse für portal.css */
+  try { if (/; wv\)/.test(navigator.userAgent || "")) document.documentElement.classList.add("kf-wv"); } catch (e) {}
+
   "use strict";
   var LS = "tfgs_portal_v1", LSC = "tfgs_portal_cache", LSG = "tfgs_portal_gates";
   var API = window.PORTAL_API || "";
@@ -263,11 +266,14 @@
       h("div", { class: "logo kf" }, h("img", { src: "../fp/brand/klassefit-icon.svg", alt: "", width: "76", height: "76" })), h("h1", { class: "kf-wm" }, h("img", { src: "../fp/brand/klassefit-wordmark.svg", alt: "KlasseFit", width: "220", height: "41" })),
       h("p", { class: "sub muted", text: "Melde dich einmal an. Danach bleibst du auf diesem Gerät angemeldet." }),
       h("label", { class: "field" }, h("span", { text: "Benutzername" }), user),
-      h("label", { class: "field" }, h("span", { text: "Code" }), code),
+      h("label", { class: "field" }, h("span", { text: "Code" }), h("span", { class: "pw-wrap" }, code, h("button", { type: "button", class: "pw-eye", "aria-label": "Code anzeigen", "aria-pressed": "false", text: "👁", onclick: function (e) { e.preventDefault(); var zeig = code.type === "password"; code.type = zeig ? "text" : "password"; this.setAttribute("aria-pressed", zeig ? "true" : "false"); this.setAttribute("aria-label", zeig ? "Code verbergen" : "Code anzeigen"); code.focus(); } }))),
       btn, err,
       h("p", { class: "note", text: "Benutzername und Code stehen auf deinem Zettel von Herrn Kurlavičius. Auf fremden Geräten bitte danach abmelden." }),
-      h("p", { class: "note", style: "margin-top:6px" }, h("a", { href: "/eltern/", text: "Für Eltern: Elternbereich" })));
-    app.replaceChildren(form); user.focus();
+      h("p", { class: "note eltern-link" }, h("a", { href: "/eltern/", text: "Für Eltern: Elternbereich ›" })));
+    app.replaceChildren(form);
+    /* 29.11.2026 (KI-Review 01): am Handy kein Autofokus – sonst springt sofort die Tastatur auf */
+    var grob = false; try { grob = window.matchMedia && matchMedia("(pointer:coarse)").matches; } catch (e) {}
+    if (!grob) user.focus();
   }
 
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
@@ -286,12 +292,12 @@
     };
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
       onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
-    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), s.eigenerLogin && h("span", { class: "tag lg", text: "eigener Login" }), s.unsichtbarFuerSchueler && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
+    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), s.eigenerLogin && h("span", { class: "tag lg", text: "eigener Login" }), s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
       !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }));
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
-      h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: s.untertitel }), tags),
+      h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: (S.sess && S.sess.rolle === "lehrer") ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
     return link;
   }
@@ -319,11 +325,13 @@
   var THEMEN = [
     ["aehnlichkeit", "Ähnlichkeit", "📐", /ähnlichkeit/i],
     ["pythagoras", "Satz des Pythagoras", "📏", /pythagoras/i],
-    ["trigonometrie2", "Trigonometrie Teil 2", "📐", /trigonometrie\s+teil\s*2/i],   // 26.11.2026: eigene Kachel für Teil 2 (Sinussatz, Kosinussatz, Flächen), vor Teil 1 prüfen
-    ["trigonometrie", "Trigonometrie", "🔺", /trigonometrie|sinus|kosinus|tangens/i],
+    /* 29.11.2026: eine Kachel „Trigonometrie“ – Teil 1, Teil 2, Sinussatz/Kosinussatz, Sinusfunktion als Untermenü (kein zweites „Trigonometrie“ im Hauptmenü). */
+    ["trigonometrie", "Trigonometrie", "🔺", /trigonometrie|sinussatz|kosinussatz|fl(ä|ae)chensatz|sinusfunktion|\bsinus\b|\bkosinus\b|\btangens\b/i],
+    ["koerper", "Körper", "📦", /k(ö|oe)rper|volumen und oberfl(ä|ae)che/i],
+    ["teil1", "Prüfung Teil 1: ohne Taschenrechner", "✏️", /pr(ü|ue)fung\s*teil\s*1|rechnen ohne hilfsmittel|ohne taschenrechner|pflichtteil\s*1/i],
     ["pruefungswissen", "Prüfungswissen", "🗂️", /merkkarten|realschulabschluss|diagnosetest/i],
     ["terme", "Terme & binomische Formeln", "🧩", /terme|binomisch/i],
-    ["quadratisch", "Quadratische Gleichungen", "📈", /quadratisch/i],
+    ["quadratisch", "Quadratische Funktionen", "📈", /quadratisch/i],
     ["gleichungen", "Gleichungen lösen", "⚖️", /gleichungen/i],
     ["rationale", "Rationale Zahlen", "➗", /rationale\s+zahlen|multiplizieren\s+und\s+dividieren/i],
     ["kommutativ", "Kommutativgesetz", "🔁", /kommutativ/i],
@@ -333,7 +341,7 @@
     ["ordner", "Ordner und Dateien", "🗂️", /ordner\s+und\s+dateien|missionen/i],
     ["medien", "Informationen und Medien", "📰", /informationen\s+und\s+medien/i],
     ["klasse", "Klasse & Lernen", "🤝", /klassenregeln|warum\s+lernen|\bki\b/i],
-    ["werkzeuge", "Werkzeuge", "🧮", /taschenrechner/i]];
+    ["werkzeuge", "Werkzeuge", "🧮", /taschenrechner-anleitung/i]];
   var ROLLE = { material: [0, "Theorie & Folien"], folien: [0, "Theorie & Folien"], selbstlernen: [1, "Üben & Selbstarbeit"], mission: [1, "Üben & Selbstarbeit"], karten: [1, "Üben & Selbstarbeit"], hausaufgabe: [1, "Üben & Selbstarbeit"], tool: [2, "Weiteres"] };
   function hauptOf(s) { var t = s.titel || ""; for (var i = 0; i < HAUPT.length; i++) if (HAUPT[i].re.test(t)) return HAUPT[i].id; return ""; }
   function themaOf(s) {
@@ -354,21 +362,130 @@
     return out;
   }
   /* 09.11.2026 (t18u): Karten nur, wenn die Klasse wirklich eine passende Seite hat – sonst ganz weg (nicht ausgegraut). */
-  function hauptKarten(all) {
+  function hauptKarten(all, ohnePruefungsfit) {
     var cards = HAUPT.map(function (m) {
+      if (ohnePruefungsfit && m.id === "pruefungsfit") return null;
       var s = all.filter(function (x) { return hauptOf(x) === m.id && x.art !== "test"; })[0];
       if (s) { var c = card(s); c.classList.add("hauptcard"); c.setAttribute("data-haupt", m.id); var ic = c.querySelector(".ico"); if (ic) { ic.textContent = m.ico; ic.className = "ico haupt-" + m.id; } return c; }
       return null;
     }).filter(Boolean);
     return cards.length ? h("div", { class: "list haupt" }, cards) : null;
   }
-  function immerDabei(all) { var k = hauptKarten(all); return k ? [h("h2", { text: "Immer dabei" }), k] : []; }
+  function immerDabei(all) {
+    var k = hauptKarten(all, hatTeil1(all));
+    var out = k ? [h("h2", { text: "Immer dabei" }), k] : [];
+    pruefVorbBlock(all, false).forEach(function (x) { out.push(x); });
+    return out;
+  }
+  /* Werkzeuge (Merkkarten, Taschenrechner-Anleitung, art=tool) gehören nicht ins Themen-Menü – eigener Block nahe Schnellzugriff. */
+  function isWerkzeug(s) {
+    if (!s || s.art === "test" || hauptOf(s) || isHA(s)) return false;
+    if (String(s.art || "").toLowerCase() === "tool") return true;
+    return /merkkarten|karteikarten/i.test(s.titel || "") || /taschenrechner-anleitung/i.test(s.titel || "");
+  }
+  function werkzeugKarten(list) {
+    var items = (list || []).filter(isWerkzeug).sort(function (a, b) { return (+a.sort || 0) - (+b.sort || 0); });
+    if (!items.length) return null;
+    return h("div", { class: "list haupt" }, items.map(function (s) { var c = card(s); c.classList.add("hauptcard"); return c; }));
+  }
+  function werkzeugBlock(list) {
+    var k = werkzeugKarten(list);
+    return k ? [h("h2", { text: "Werkzeuge" }), k] : [];
+  }
+  /* Teil 1 ist Prüfungsvorbereitung, kein Thema. Liegt neben Prüfungsfit; Titel „Prüfung Teil 1: ohne Taschenrechner“. */
+  function isTeil1(s) {
+    if (!s || s.art === "test" || hauptOf(s) || isHA(s) || isWerkzeug(s)) return false;
+    var txt = (s.titel || "") + " " + (s.untertitel || "");
+    return /pr(ü|ue)fung\s*teil\s*1|rechnen ohne hilfsmittel|ohne taschenrechner|pflichtteil\s*1/i.test(txt);
+  }
+  function hatTeil1(list) { return (list || []).some(isTeil1); }
+  function teil1Thema(list, lehrer) {
+    var seiten = (list || []).filter(isTeil1);
+    if (!seiten.length) return null;
+    var t = themaOf(seiten[0]), fach = fachKey(seiten[0].fach);
+    var thema = { id: lehrer ? t[0] : fach + "|" + t[0], titel: "Prüfung Teil 1: ohne Taschenrechner", ico: t[2] || "✏️", fach: fach, seiten: seiten };
+    thema.seiten.sort(function (a, b) { return ((ROLLE[a.art] || [3])[0] - (ROLLE[b.art] || [3])[0]) || ((+a.sort || 0) - (+b.sort || 0)); });
+    return thema;
+  }
+  function pruefVorbKarten(list, lehrer) {
+    if (!hatTeil1(list)) return null;
+    var cards = [];
+    var pf = (list || []).filter(function (x) { return hauptOf(x) === "pruefungsfit" && x.art !== "test"; })[0];
+    if (pf) {
+      var c = card(pf); c.classList.add("hauptcard"); c.setAttribute("data-haupt", "pruefungsfit");
+      var ic = c.querySelector(".ico"); if (ic) { ic.textContent = "🏁"; ic.className = "ico haupt-pruefungsfit"; }
+      cards.push(c);
+    }
+    var t1 = teil1Thema(list, lehrer);
+    if (t1) {
+      var k = t1.seiten.length === 1 ? card(t1.seiten[0]) : (lehrer ? themaKarteT(t1) : themaKarte(t1));
+      k.classList.add("hauptcard");
+      cards.push(k);
+    }
+    return cards.length ? h("div", { class: "list haupt" }, cards) : null;
+  }
+  function pruefVorbBlock(list, lehrer) {
+    var k = pruefVorbKarten(list, lehrer);
+    return k ? [h("h2", { text: "Prüfungsvorbereitung" }), k] : [];
+  }
   function themaKarte(t) {
     var arten = {}; t.seiten.forEach(function (s) { arten[(ROLLE[s.art] || [3, "Weiteres"])[1]] = 1; });
     return h("a", { class: "card glass themacard", href: "#", "data-thema": t.id, onclick: function (e) { e.preventDefault(); oeffneThema(t.id); } },
       h("div", { class: "ico " + t.fach, text: t.ico, "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: t.titel }), h("div", { class: "s", text: t.seiten.length + (t.seiten.length === 1 ? " Seite" : " Seiten") + " · " + Object.keys(arten).join(" · ") })),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
+  }
+  /* Im geöffneten Thema nur Merkkarten verlinken (Prüfungsfit bleibt unter „Immer dabei“, keine Doppelung). */
+  var EXTRA_THEMEN = { aehnlichkeit: 1, trigonometrie: 1, pythagoras: 1, koerper: 1, teil1: 1, quadratisch: 1 };
+  function themaIdKern(id) { var m = String(id || "").split("|"); return m.length > 1 ? m[m.length - 1] : id; }
+  function extraSeiten(all, themeId, schon) {
+    var kern = themaIdKern(themeId);
+    if (!EXTRA_THEMEN[kern]) return [];
+    var seen = {}, out = [];
+    (schon || []).forEach(function (s) { if (s && s.key) seen[s.key] = 1; });
+    all.forEach(function (s) {
+      if (!s || seen[s.key]) return;
+      if (/merkkarten|karteikarten/i.test(s.titel || "")) { seen[s.key] = 1; out.push(s); }
+    });
+    return out;
+  }
+  /* Teile eines Themas (29.11.2026): gleiche Inhalte (z. B. „Trigonometrie Teil 2“ und „Sinussatz, Kosinussatz, Flächensatz“) landen im selben Teil;
+     innerhalb eines Teils erst Folien, dann Üben; bei zwei Fassungen derselben Art steht die neuere (höhere Sortierung) oben, die ältere ist markiert. */
+  var TEILE = [
+    [/sinussatz|kosinussatz|fl(ä|ae)chensatz|trigonometrie\s+teil\s*2/i, "Sinussatz, Kosinussatz, Flächensatz"],
+    [/sinusfunktion/i, "Sinusfunktion"],
+    [/trigonometrie/i, "Sinus, Kosinus, Tangens"]];
+  function teilName(s) {   // nur ausdrücklich bekannte Teile (TEILE); sonst "" → normales Untermenü nach Art
+    var t = s.titel || "", u = s.untertitel || "", i;
+    for (i = 0; i < TEILE.length; i++) if (TEILE[i][0].test(t)) return TEILE[i][1];
+    for (i = 0; i < TEILE.length; i++) if (TEILE[i][0].test(u)) return TEILE[i][1];
+    return "";
+  }
+  function hatTeile(seiten) { return seiten.length > 1 && seiten.every(function (s) { return !!teilName(s); }); }
+  function rolleNr(s) { return (ROLLE[s.art] || [3])[0]; }
+  function teileListe(seiten) {
+    var by = {}, out = [];
+    seiten.forEach(function (s) { var n = teilName(s); if (!by[n]) { by[n] = { titel: n, seiten: [], sort: 1e9 }; out.push(by[n]); } by[n].seiten.push(s); by[n].sort = Math.min(by[n].sort, +s.sort || 0); });
+    out.forEach(function (tl) {
+      tl.seiten.sort(function (a, b) { return (rolleNr(a) - rolleNr(b)) || ((+b.sort || 0) - (+a.sort || 0)); });
+      var seen = {}; tl.seiten.forEach(function (s) { var r = rolleNr(s); s.__aelter = !!seen[r]; seen[r] = 1; });
+    });
+    out.sort(function (a, b) { return a.sort - b.sort; });
+    return out;
+  }
+  var TEIL_TAG = { material: "Folien", folien: "Folien", selbstlernen: "Üben", mission: "Üben", hausaufgabe: "Üben", karten: "Karten", tool: "Werkzeug" };
+  function teilKarte(s, umbenennen) {
+    var c = card(s), tags = c.querySelector(".tags"), first = tags && tags.querySelector(".tag");
+    var rolle = TEIL_TAG[s.art];
+    if (first && rolle) first.textContent = rolle;
+    if (umbenennen && (rolle === "Folien" || rolle === "Üben")) {   // einheitliche Namen: „Folien“ / „Üben (Selbstarbeit)“; ältere Fassung behält ihren Namen als Zusatz
+      var tt = c.querySelector(".t"), ic = c.querySelector(".ico");
+      var basis = String(s.titel || "").replace(/^(folien|selbstarbeit|selbstlernen)\s+/i, "").replace(/\s*\((selbstarbeit|selbstlernen)\)\s*$/i, "");
+      if (tt) tt.textContent = (rolle === "Folien" ? "Folien" : "Üben (Selbstarbeit)") + (s.__aelter ? " – " + basis : "");
+      if (ic && !ic.classList.contains("test")) ic.textContent = rolle === "Folien" ? "🎞️" : "🧠";
+    }
+    if (s.__aelter && tags) tags.appendChild(h("span", { class: "tag alt", text: "ältere Fassung" }));
+    return c;
   }
   function oeffneThema(id) {
     S.thema = id; render(); try { window.scrollTo(0, 0); } catch (e) {}
@@ -480,28 +597,43 @@
   function studentMenu(all) {
     var box = h("div", { class: "smenu" });
     if (S.thema === "__ha") { var hb = haAnsicht(all, "‹ Zurück"); immerDabei(all).forEach(function (x) { hb.appendChild(x); }); return hb; }
-    var rest = all.filter(function (s) { return s.art !== "test" && !hauptOf(s) && !isHA(s); });
+    var rest = all.filter(function (s) { return s.art !== "test" && !hauptOf(s) && !isHA(s) && !isWerkzeug(s) && !isTeil1(s); });
     var tests = all.filter(function (s) { return s.art === "test"; });
     var themen = themenListe(rest);
-    var offen = S.thema && themen.filter(function (t) { return t.id === S.thema; })[0];
+    var t1 = teil1Thema(all, false);
+    var offen = S.thema && themen.concat(t1 ? [t1] : []).filter(function (t) { return t.id === S.thema; })[0];
     if (S.thema && !offen) S.thema = "";
     if (offen) {
       box.appendChild(h("div", { class: "thema-kopf" }, h("button", { class: "btn ghost small", text: "‹ Alle Themen", onclick: schliesseThema }), h("h2", { class: "thema-titel", text: offen.ico + " " + offen.titel })));
-      var grp = {}, ord = [];
-      offen.seiten.forEach(function (s) { var r = (ROLLE[s.art] || [3, "Weiteres"])[1]; if (!grp[r]) { grp[r] = []; ord.push(r); } grp[r].push(s); });
-      ord.forEach(function (r) { box.appendChild(h("h2", { text: r })); box.appendChild(h("div", { class: "list" }, grp[r].map(card))); });
-      immerDabei(all).forEach(function (x) { box.appendChild(x); });
+      /* 29.11.2026 (KI-Review 21): Untermenü nach Teilen – je Teil „Folien“ und „Üben“ nebeneinander, einheitliche Tags,
+         keine globalen Blöcke (Lücken, Prüfungsfit, Prüfung Teil 1, Merkkarten stehen nur im Hauptmenü). */
+      if (hatTeile(offen.seiten)) {
+        teileListe(offen.seiten).forEach(function (tl) {
+          box.appendChild(h("h2", { class: "teil-kopf", text: tl.titel }));
+          box.appendChild(h("div", { class: "list" }, tl.seiten.map(function (s) { return teilKarte(s, true); })));
+        });
+      } else {
+        var grp = {}, ord = [];
+        offen.seiten.forEach(function (s) { var r = (ROLLE[s.art] || [3, "Weiteres"])[1]; if (!grp[r]) { grp[r] = []; ord.push(r); } grp[r].push(s); });
+        ord.forEach(function (r) { box.appendChild(h("h2", { text: r })); box.appendChild(h("div", { class: "list" }, grp[r].map(function (s) { return teilKarte(s, false); }))); });
+      }
       return box;
     }
     if (S.sess && S.sess.rolle !== "lehrer" && window.KFStand) {
       var standWrap = h("div", { id: "kfStandPortal" });
       box.appendChild(standWrap);
-      try { KFStand.mountPortal(standWrap, { api: api, token: function () { return S.sess && S.sess.token; }, sess: S.sess, themen: themen.map(function (t) { return { id: t.id, name: t.titel }; }) }); } catch (e) {}
+      try { KFStand.mountPortal(standWrap, { api: api, token: function () { return S.sess && S.sess.token; }, sess: S.sess, themen: themen.concat(t1 ? [t1] : []).map(function (t) { return { id: t.id, name: t.titel }; }) }); } catch (e) {}
     }
-    box.appendChild(h("h2", { text: "Schnellzugriff" })); box.appendChild(h("div", { class: "list haupt" }, haHauptKarte(all))); var hk = hauptKarten(all); if (hk) box.appendChild(hk);
+    box.appendChild(h("h2", { text: "Schnellzugriff" })); box.appendChild(h("div", { class: "list haupt" }, haHauptKarte(all))); var hk = hauptKarten(all, hatTeil1(all)); if (hk) box.appendChild(hk);
+    pruefVorbBlock(all, false).forEach(function (x) { box.appendChild(x); });
+    werkzeugBlock(all).forEach(function (x) { box.appendChild(x); });
     var fo = [], byF = {}; themen.forEach(function (t) { if (!byF[t.fach]) { byF[t.fach] = []; fo.push(t.fach); } byF[t.fach].push(t); });
     fo.forEach(function (f) { box.appendChild(h("h2", { text: "Themen · " + FACH[f] })); box.appendChild(h("div", { class: "list" }, byF[f].map(function (t) { return t.seiten.length === 1 ? card(t.seiten[0]) : themaKarte(t); }))); });   // 12.11.2026: Thema mit nur einer Seite → direkt die Seite (keine Zwischenebene)
-    if (tests.length) { box.appendChild(h("h2", { text: "Tests – vom Lehrer freigegeben" })); box.appendChild(h("div", { class: "list" }, tests.map(card))); }
+    /* 29.11.2026 (KI-Review 19/20): unter „freigegeben“ nur wirklich freigegebene Tests. Echte Schüler bekommen gesperrte Tests gar nicht (Server);
+       Testkonten sehen sie getrennt und ohne roten Badge in einem eingeklappten Block. */
+    var testsFrei = tests.filter(function (s) { return !s.unsichtbarFuerSchueler; }), testsVor = tests.filter(function (s) { return s.unsichtbarFuerSchueler; });
+    if (testsFrei.length) { box.appendChild(h("h2", { text: "Tests – vom Lehrer freigegeben" })); box.appendChild(h("div", { class: "list" }, testsFrei.map(card))); }
+    if (testsVor.length) box.appendChild(h("details", { class: "glass testkonto-vor" }, h("summary", { text: "Nur im Testkonto: noch nicht freigegebene Tests (" + testsVor.length + ")" }), h("div", { class: "list" }, testsVor.map(card))));
     if (!all.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Für dich sind gerade keine Seiten freigeschaltet." })));
     return box;
   }
@@ -558,9 +690,10 @@
     var s = S.sess, lehrer = s.rolle === "lehrer", showBack = canPortalBack();
     return h("div", { class: "top" },
       h("div", { class: "top-main" },
-        h("div", { class: "navrow", role: "navigation", "aria-label": "Portal-Navigation" },
+        /* 29.11.2026 (KI-Review 19/20): Schüler auf der Startseite selbst – kein „Start“-Knopf (man ist schon dort) */
+        (lehrer || showBack) ? h("div", { class: "navrow", role: "navigation", "aria-label": "Portal-Navigation" },
           showBack ? h("button", { type: "button", class: "btn ghost small nav-back", onclick: goPortalBack, "aria-label": "Zurück", text: "← Zurück" }) : null,
-          h("button", { type: "button", class: "btn ghost small nav-start", onclick: goPortalStart, "aria-label": "Start – Übersicht", text: "⌂ Start" })),
+          h("button", { type: "button", class: "btn ghost small nav-start", onclick: goPortalStart, "aria-label": "Start – Übersicht", text: "⌂ Start" })) : null,
         h("div", { class: "hello angemeldet", title: "Du bleibst angemeldet, bis du auf „Abmelden“ tippst." }, h("span", { class: "als", text: "👤 Angemeldet als " }), h("b", { class: "wer", text: s.name || s.benutzer || "" }), !lehrer && s.klasse && h("span", { class: "chip", text: "Klasse " + s.klasse }), lehrer && h("span", { class: "chip", text: "Lehrkraft" })),
         h("h1", { text: lehrer && S.sv ? "Meine Seiten" : lehrer ? (S.schulform === "gym" ? "Gymnasium" : S.schulform === "sek" ? "Sekundarschule" : "Bereich wählen") : "Meine Seiten" })),
       h("div", { class: "acts" }, lehrer ? glockeButton() : null, wunschButton(), h("button", { class: "btn ghost", onclick: logout, "aria-label": "Abmelden", text: "Abmelden" })));
@@ -792,6 +925,10 @@
     }));
     var body = h("div", {});
     if (S.tab === "menue") body = teacherMenu(); else if (S.tab === "ha") body = teacherHA(); else if (S.tab === "freigaben") body = teacherFreigaben(); else if (S.tab === "konten") body = teacherKonten(); else if (S.tab === "briefings") body = teacherBriefings(); else if (S.tab === "schueler") body = teacherSchuelersicht(); else if (S.tab === "wuensche") body = window.PortalWuensche ? window.PortalWuensche.view(h, wunschCtx()) : h("p", { text: "Wünsche-Modul fehlt." }); else if (S.tab === "luecken") body = window.PortalLuecken ? window.PortalLuecken.view(h, { api: api, token: function () { return S.sess && S.sess.token; } }, render) : h("p", { text: "Lücken-Modul fehlt." }); else if (S.tab === "eltern") body = window.PortalEltern ? window.PortalEltern.view(h, render, { token: function () { return S.sess && S.sess.token; }, schulform: function () { return S.schulform; } }) : h("p", { text: "Eltern-Modul fehlt." }); else if (S.tab === "meldungen") body = window.PortalMeldungen ? window.PortalMeldungen.view(h, render, { api: api, token: function () { return S.sess && S.sess.token; }, sess: function () { return S.sess; } }) : h("p", { text: "Meldungen-Modul fehlt." }); else body = teacherDash();
+    /* 29.11.2026 (KI-Review 15): Verlauf rechts, solange weitere Tabs folgen; aktiver Tab wird in den sichtbaren Bereich gescrollt */
+    function rand() { try { bar.classList.toggle("mehr", bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4); } catch (e) {} }
+    bar.addEventListener("scroll", rand, { passive: true });
+    setTimeout(function () { try { var a = bar.querySelector('[aria-selected="true"]'); if (a && bar.scrollWidth > bar.clientWidth) { var r = a.offsetLeft + a.offsetWidth - bar.clientWidth + 32; if (r > bar.scrollLeft) bar.scrollLeft = r; } } catch (e) {} rand(); }, 0);
     return h("div", {}, h("div", { class: "tabs-wrap" }, bar), body);
   }
   function klSort(a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); }
@@ -879,7 +1016,11 @@
     if (S.klasse && !kls[S.klasse]) S.klasse = "";
     var list = inF.filter(function (s) { return !S.klasse || (s.klassen || []).indexOf(S.klasse) >= 0; });
     var kchips = klasseSel(Object.keys(kls).sort(klSort), S.klasse, function (k) { S.klasse = k; S.lthema = ""; render(); });
-    var themen = themenT(list), offen = S.lthema && themen.filter(function (t) { return t.id === S.lthema; })[0];
+    var t1ok = hatTeil1(list);
+    var themen = themenT(list.filter(function (s) { return !isWerkzeug(s) && !isTeil1(s) && !(t1ok && hauptOf(s) === "pruefungsfit"); }));
+    themen.forEach(function (t) { if (t.id === "haupt" && t.seiten.every(function (s) { return hauptOf(s) === "luecken"; })) t.titel = "Meine Lücken"; });
+    var t1 = teil1Thema(list, true);
+    var offen = S.lthema && themen.concat(t1 ? [t1] : []).filter(function (t) { return t.id === S.lthema; })[0];
     if (S.lthema && !offen) S.lthema = "";
     var box = h("div", { class: "lmenu" }, wahlLeiste(bereichSel(), fachSel(keys), kchips));
     if (offen) {
@@ -888,8 +1029,11 @@
       offen.seiten.forEach(function (s) { var r = rolleT(s)[1]; if (!grp[r]) { grp[r] = []; ord.push(r); } grp[r].push(s); });
       ord.forEach(function (r) { var items = grp[r]; if (/Hausaufgaben/.test(r)) items = haListe(items).map(function (x) { return x.s; });
         box.appendChild(h("h2", { class: "rolle", text: r })); box.appendChild(h("div", { class: "list" }, items.map(function (s) { return hm[s.key] ? haKarte(hm[s.key]) : card(s); }))); });
+      /* 29.11.2026: Merkkarten sind ein Werkzeug (Hauptmenü), nicht mehr im Thema wiederholt. */
       return box;
     }
+    pruefVorbBlock(list, true).forEach(function (x) { box.appendChild(x); });
+    werkzeugBlock(list).forEach(function (x) { box.appendChild(x); });
     box.appendChild(h("h2", { text: "Themen · " + FWAHL[S.fach][0] + (S.klasse ? " · Klasse " + S.klasse : "") }));
     if (!themen.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Keine Seiten für diese Auswahl." })));
     else box.appendChild(h("div", { class: "list" }, themen.map(themaKarteT)));
@@ -1018,8 +1162,15 @@
     if (!window.KFHilfe || !S.hilfe) return null;
     var pg = v.pages.filter(function (p) { return S.hilfe[p.key]; });
     if (!pg.length) return null;
-    if (pg.length > 3) return h("div", { class: "glass kfh-box" }, h("p", { class: "muted", text: "„Wie gelöst?“ (sofort / nach Versuchen / mit Tipp / Lösung) gibt es für " + pg.length + " der sichtbaren Seiten – in der Tabelle einen Seitentitel antippen, dann erscheint sie hier je Schüler." }));
-    return pg.map(function (p) { return KFHilfe.klassenBox(h, S.hilfe, p.key, p.titel, v.sch, { rerender: render, open: function (id, seite) { openDetail(id, seite); } }); });
+    var opts = { rerender: render, open: function (id, seite) { openDetail(id, seite); } };
+    if (S.dashSeite && S.hilfe[S.dashSeite]) {
+      var fokus = pg.filter(function (p) { return p.key === S.dashSeite; })[0];
+      if (fokus) return KFHilfe.klassenBox(h, S.hilfe, fokus.key, fokus.titel, v.sch, opts);
+    }
+    if (pg.length > 3) return KFHilfe.seitenUeberblick(h, S.hilfe, pg, v.sch, {
+      openSeite: function (key) { S.dashSeite = key; if (typeof tabSave === "function") tabSave(); render(); }
+    });
+    return pg.map(function (p) { return KFHilfe.klassenBox(h, S.hilfe, p.key, p.titel, v.sch, opts); });
   }
   /* portal-7: Detail je Schüler (Verlauf, Meldungen) – lädt nach; ältere Backends antworten ohne Daten -> Abschnitt bleibt still weg */
   function loadDetail(id, frisch) {

@@ -12,9 +12,11 @@ var LIST = [
   {id:"aehn", name:"Ähnlichkeit", kurz:"Ähnlichk.", w:10},
   {id:"pyth", name:"Pythagoras", kurz:"Pythag.", w:10},
   {id:"trig", name:"Trigonometrie", kurz:"Trigon.", w:12},
+  {id:"ssk", name:"Sinussatz, Kosinussatz, Flächensatz", kurz:"Sinus-/Kosinussatz", w:10},
   {id:"koerper", name:"Körper (Volumen, Oberfläche)", kurz:"Körper", w:10},
   {id:"wahrsch", name:"Wahrscheinlichkeit", kurz:"Wahrsch.", w:12},
-  {id:"terme", name:"Terme und Gleichungen", kurz:"Terme", w:10}
+  {id:"terme", name:"Terme und Gleichungen", kurz:"Terme", w:10},
+  {id:"zahl", name:"Prüfung Teil 1: ohne Taschenrechner", kurz:"Teil 1", w:10}
 ];
 var BY = {}; LIST.forEach(function(t){ BY[t.id] = t; });
 var LW = {muss:1, soll:1, kann:0.5};
@@ -45,7 +47,7 @@ function fromStorage(){
 function line(text, tag){ var m = new RegExp("^"+tag+" (\\{.*\\})$", "m").exec(String(text||"")); try{ return m ? JSON.parse(m[1]) : null; }catch(e){ return null; } }
 function fromText(text){
   var src = {done:{}, slk:0, wdh:0, start:null};
-  [["trig","TRIG"],["pyth","PYTH"],["aehn","AEHN"]].forEach(function(kk){ var l = line(text, kk[1]), o = {}; if(l && l.d) l.d.forEach(function(id){ o[id] = 1; }); src.done[kk[0]] = o; });
+  [["trig","TRIG"],["trig2","TRIG2"],["pyth","PYTH"],["aehn","AEHN"],["ssk","SSK"],["koerp","KOERP"],["quad","QUAD"],["teil1","TEIL1"],["trig","SINFKT"]].forEach(function(kk){ var l = line(text, kk[1]), o = {}; if(l && l.d) l.d.forEach(function(id){ o[id] = 1; }); src.done[kk[0]] = Object.assign(src.done[kk[0]]||{}, o); });
   var s = line(text, "SLK"); if(s) src.slk = s.n || 0;
   var w = line(text, "WDH"); if(w && w.d) src.wdh = w.d.length;
   var st = line(text, "START"); if(st && st.t) src.start = st.t;
@@ -68,19 +70,26 @@ function compute(src){
     t.s = src.start && src.start[t.id] != null ? Math.max(0, Math.min(1, +src.start[t.id])) : null;
     t.tp = t.all ? t.done / t.all : null;
     var p = t.tp == null ? t.s : (t.s == null ? t.tp : t.s + (1 - t.s) * t.tp);
-    t.p = p == null ? null : Math.round(100 * p); t.c = cls(t.p);
+    t.p = p == null ? null : Math.round(100 * p);
+    /* 29.11.2026 (KI-Review 05): ohne Startwert und ohne gelöste Aufgabe = „noch keine Daten“ (grau), nicht rot 0 %.
+       Für den Gesamtstand zählt so ein Thema weiter mit 0 (Wert unverändert), es gilt nur nicht als „erfasst“. */
+    t.leer = t.s == null && !(t.done > 0);
+    t.c = t.leer ? "n" : cls(t.p);
     var order = {muss:0, soll:1, kann:2}; t.left.sort(function(a, b){ return order[a.lvl] - order[b.lvl]; });
     t.hasTasks = t.all > 0;
   });
   var meas = th.filter(function(t){ return t.p != null; }), W = 0, S = 0; meas.forEach(function(t){ W += t.w; S += t.w * t.p; });
-  var g = {n:meas.length, of:th.length, p:W ? Math.round(S / W) : null};
-  g.note = g.p == null ? null : noteOf(g.p); g.c = cls(g.p);
+  var erf = th.filter(function(t){ return t.p != null && !t.leer; }).length;
+  var g = {n:erf, of:th.length, p:W ? Math.round(S / W) : null};
+  g.note = g.p == null ? null : noteOf(g.p);
+  g.genug = erf >= 3;   /* Schüleranzeige: Noten-Richtwert erst ab 3 erfassten Themen */
+  g.c = g.genug ? cls(g.p) : "n";
   /* nächste Note + schnellste Punkte */
   g.next = null; g.fast = [];
   if(g.p != null && W){
     var nx = null; for(var i = GRADE.length - 1; i >= 0; i--) if(GRADE[i][0] > g.p){ nx = GRADE[i]; break; }
     if(nx) g.next = {note:nx[1], thr:nx[0], gap:nx[0] - g.p};
-    var gains = th.filter(function(t){ return t.hasTasks && t.left.length && t.tp != null; }).map(function(t){
+    var gains = th.filter(function(t){ return t.hasTasks && t.left.length; }).map(function(t){
       var per = (t.w / W) * (1 - (t.s || 0)) * 100 / (t.all || 1); /* Prozentpunkte Gesamtstand je gelöster Aufgabe (Gewicht 1) */
       return {id:t.id, name:t.name, per:per, left:t.left.reduce(function(a, x){ return a + (x.n || 1); }, 0), units:t.units}; }).sort(function(a, b){ return b.per - a.per; });
     g.fast = gains.slice(0, 2);
@@ -97,7 +106,7 @@ var pct = function(p){ return p == null ? "–" : p + " %"; };
 function bar(t, linkOK){
   var a = linkOK && t.link ? '<a href="'+esc(t.link)+'">' : '<span>', b = linkOK && t.link ? '</a>' : '</span>';
   var sub = !t.hasTasks ? (t.p == null ? "noch keine Übungsaufgaben" : "Startwert aus Diagnose, noch keine Übungsaufgaben") : nz(t.done) + " von " + nz(t.all) + " Aufgabenpunkten" + (t.s != null ? " · Startwert " + Math.round(100 * t.s) + " %" : "");
-  return '<li class="thrw '+t.c+'">'+a+'<span class="thn">'+esc(t.name)+'</span><span class="thb"><i style="width:'+(t.p||0)+'%"></i></span><span class="thp">'+pct(t.p)+'</span>'+b+'<small>'+esc(sub)+(linkOK && t.link ? ' · ▶ weiter üben' : '')+'</small></li>';
+  return '<li class="thrw '+t.c+'">'+a+'<span class="thn">'+esc(t.name)+'</span><span class="thb"><i style="width:'+(t.p||0)+'%"></i></span><span class="thp">'+(t.leer ? "–" : pct(t.p))+'</span>'+b+'<small>'+esc(t.leer && t.hasTasks ? "noch nichts gelöst · " + sub : sub)+(linkOK && t.link ? ' · ▶ weiter üben' : '')+'</small></li>';
 }
 function ringSvg(res, clickable){
   var C = 170, R = 128, n = res.themen.length, out = '<svg viewBox="0 0 340 340" class="thsvg" role="img" aria-label="Prüfungs-Ring">';
@@ -106,17 +115,19 @@ function ringSvg(res, clickable){
     var a0 = -Math.PI/2 + i * 2*Math.PI/n + 0.02, a1 = -Math.PI/2 + (i+1) * 2*Math.PI/n - 0.02, r = 14 + (R - 14) * ((t.p||0) / 100);
     var P = function(a, rr){ return (C + rr*Math.cos(a)).toFixed(1) + " " + (C + rr*Math.sin(a)).toFixed(1); };
     var d = "M"+C+" "+C+" L"+P(a0, r)+" A"+r+" "+r+" 0 0 1 "+P(a1, r)+" Z";
-    out += '<path d="'+d+'" fill="'+COL[t.c]+'" fill-opacity="'+(t.p==null?.35:.85)+'" stroke="#fff" stroke-width="1.5" data-th="'+t.id+'" class="thseg'+(clickable && t.link ? ' lnk':'')+'"><title>'+esc(t.name)+': '+pct(t.p)+'</title></path>';
+    out += '<path d="'+d+'" fill="'+COL[t.c]+'" fill-opacity="'+(t.p==null||t.leer?.35:.85)+'" stroke="#fff" stroke-width="1.5" data-th="'+t.id+'" class="thseg'+(clickable && t.link ? ' lnk':'')+'"><title>'+esc(t.name)+': '+pct(t.p)+'</title></path>';
     var am = (a0 + a1) / 2, lx = C + (R + 22) * Math.cos(am), ly = C + (R + 20) * Math.sin(am);
-    out += '<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#343a40">'+esc(t.kurz)+'</text><text x="'+lx.toFixed(1)+'" y="'+(ly+12).toFixed(1)+'" text-anchor="middle" font-size="10" fill="#495057">'+pct(t.p)+'</text>';
+    out += '<text x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="middle" font-size="11" font-weight="700" fill="#343a40">'+esc(t.kurz)+'</text><text x="'+lx.toFixed(1)+'" y="'+(ly+12).toFixed(1)+'" text-anchor="middle" font-size="10" fill="#495057">'+(t.leer ? "–" : pct(t.p))+'</text>';
   });
   return out + '</svg>';
 }
 function wayHtml(res){
   var g = res.gesamt;
-  if(g.p == null) return '<p>Noch keine Daten. Sobald du Aufgaben gelöst hast (oder dein Startwert aus der Diagnose da ist), siehst du hier deinen Stand.</p>';
-  var h = '<div class="thway"><div class="thbig '+g.c+'"><b>'+g.p+' %</b><span>Stand<br><small>'+g.n+' von '+g.of+' Themen erfasst</small></span></div>'
-    + '<div><p>Das entspricht etwa <b>Note '+g.note+'</b> (Richtwert nach der Prüfungs-Skala – keine Notenprognose).</p>';
+  if(g.p == null || g.n === 0) return '<p>Noch keine Daten. Sobald du Aufgaben gelöst hast (oder dein Startwert aus der Diagnose da ist), siehst du hier deinen Stand.</p>' + (g.fast.length ? '<p>Guter Start: <b>'+esc(g.fast[0].name)+'</b>.</p>' : '');
+  var h = '<div class="thway"><div class="thbig '+g.c+'">' + (g.genug ? '<b>'+g.p+' %</b><span>Stand<br><small>'+g.n+' von '+g.of+' Themen erfasst</small></span>' : '<b>'+g.n+' / '+g.of+'</b><span>Themen begonnen</span>') + '</div>'
+    + '<div>' + (g.genug ? '<p>Das entspricht etwa <b>Note '+g.note+'</b> (Richtwert nach der Prüfungs-Skala – keine Notenprognose).</p>'
+      : '<p><b>Noch zu wenig Daten</b> für einen Noten-Richtwert. Übe in mindestens 3 Themen (bisher: '+g.n+').</p>');
+  if(!g.genug){ if(g.fast.length) h += '<p>Nächster Schritt: <b>'+esc(g.fast[0].name)+'</b> – jede gelöste Aufgabe zählt.</p>'; return h + '</div></div>'; }
   if(g.next) h += '<p>Nächste Note: <b>Note '+g.next.note+'</b> ab '+g.next.thr+' % – dir fehlen noch <b>'+g.next.gap+' Prozentpunkte</b>'+(g.next.tasks ? ', das sind ungefähr <b>'+g.next.tasks+(g.next.tasks === 1 ? ' Aufgabe' : ' Aufgaben')+'</b>' : '')+'.</p>'; else h += '<p>🏆 Du bist in der besten Notenstufe. Halte den Stand!</p>';
   if(g.fast.length) h += '<p>Schnellste Punkte: ' + g.fast.map(function(f){ return '<b>'+esc(f.name)+'</b> (jede Aufgabe ≈ +'+(Math.round(f.per*10)/10).toString().replace(".", ",")+' %)'; }).join(" und ") + '.</p>';
   return h + '</div></div>';
@@ -126,7 +137,7 @@ function teacherTable(list){
   var rows = list.map(function(r){ return {r:r, res:compute(fromText(r.text))}; });
   var h = '<p class="leg">Prüfungs-Ring je Schüler (Stand in % je Thema aus Startwert [Diagnose/Test] + gelösten Aufgaben aller Seiten). <span class="thc g">≥ '+T_GELB+'</span> <span class="thc y">'+T_ROT+'–'+(T_GELB-1)+'</span> <span class="thc r">&lt; '+T_ROT+'</span> <span class="thc n">keine Daten</span>. „Gesamt“ = gewichteter Mittelwert der erfassten Themen, Note nach Skala 93/75/60/40/20 %. Richtwert, keine Notenvergabe.</p>'
     + '<table class="thtab"><thead><tr><th>Name</th>' + LIST.map(function(t){ return '<th class="num" title="'+esc(t.name)+'">'+esc(t.kurz)+'</th>'; }).join("") + '<th class="num">Gesamt</th><th class="num">Note ≈</th></tr></thead><tbody>';
-  rows.forEach(function(x){ var g = x.res.gesamt; h += '<tr class="row" data-u="'+esc(x.r.user)+'"><td>'+esc(x.r.name)+'</td>' + x.res.themen.map(teacherCell).join("") + '<td class="thc '+g.c+'">'+(g.p == null ? "" : g.p)+'</td><td class="num">'+(g.note || "")+'</td></tr>'; });
+  rows.forEach(function(x){ var g = x.res.gesamt; h += '<tr class="row" data-u="'+esc(x.r.user)+'"><td>'+esc(x.r.name)+'</td>' + x.res.themen.map(teacherCell).join("") + '<td class="thc '+cls(g.p)+'">'+(g.p == null ? "" : g.p)+'</td><td class="num">'+(g.note || "")+'</td></tr>'; });
   var avg = LIST.map(function(t, i){ var v = rows.map(function(x){ return x.res.themen[i].p; }).filter(function(p){ return p != null; }); return {n:v.length, p:v.length ? Math.round(v.reduce(function(a, b){ return a + b; }, 0) / v.length) : null}; });
   h += '<tr class="thavg"><td><b>Klasse Ø</b></td>' + avg.map(function(a){ return '<td class="thc '+cls(a.p)+'" title="'+a.n+' Schüler mit Daten">'+(a.p == null ? "" : a.p)+'</td>'; }).join("") + '<td></td><td></td></tr>'
     + '<tr class="thavg"><td>unter '+T_ROT+' % (rot)</td>' + LIST.map(function(t, i){ return '<td class="num">'+rows.filter(function(x){ var p = x.res.themen[i].p; return p != null && p < T_ROT; }).length+'</td>'; }).join("") + '<td></td><td></td></tr>';
@@ -140,7 +151,7 @@ var CSS = ".thrw{list-style:none;margin:.2rem 0;padding:.3rem .5rem;border-radiu
   + ".thway{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;background:#f1f3f5;border-radius:12px;padding:.7rem .9rem;margin:.4rem 0}.thway p{margin:.25rem 0}.thbig{flex:none;text-align:center;border-radius:14px;padding:.5rem .9rem;color:#fff;background:#adb5bd}.thbig b{display:block;font-size:2rem;line-height:1.1}.thbig span{font-size:.8rem}.thbig.r{background:#e03131}.thbig.y{background:#f2b01e;color:#212529}.thbig.g{background:#2f9e44}"
   + ".thtab{border-collapse:collapse}.thtab th,.thtab td{padding:.25rem .45rem;border-bottom:1px solid #e9ecef}.thc{text-align:center;font-weight:700;min-width:2.3rem}.thc.g{background:#d3f9d8}.thc.y{background:#fff3bf}.thc.r{background:#ffe3e3}.thc.n{background:#f1f3f5;color:#868e96}.thavg td{background:#f8f9fa}"
   + "#thBtn{position:fixed;right:12px;bottom:12px;z-index:8500;border:0;border-radius:999px;background:#1c3d5a;color:#fff;font:700 15px system-ui,sans-serif;padding:.65rem 1rem;box-shadow:0 4px 16px #0006;cursor:pointer}#thBtn:hover{background:#1971c2}"
-  + "#thModal{position:fixed;inset:0;z-index:99990;background:#000a;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:1rem;font-family:system-ui,sans-serif}#thModal.on{display:flex}#thModal .thbox{background:#fff;color:#212529;border-radius:16px;max-width:980px;width:100%;padding:1rem 1.3rem 1.4rem;box-shadow:0 10px 40px #0008}"
+  + "html:has(#thModal.on) #kfNav{display:none!important}#thModal{position:fixed;inset:0;z-index:99990;background:#000a;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:1rem;font-family:system-ui,sans-serif}#thModal.on{display:flex}#thModal .thbox{background:#fff;color:#212529;border-radius:16px;max-width:980px;width:100%;padding:1rem 1.3rem 1.4rem;box-shadow:0 10px 40px #0008}"
   + "#thModal h2{margin:.1rem 2rem .2rem 0;font-size:1.3rem}#thModal .thx{float:right;border:0;background:#e9ecef;border-radius:8px;font-size:1.1rem;padding:.2rem .6rem;cursor:pointer}#thModal .thgrid{display:grid;grid-template-columns:minmax(260px,340px) 1fr;gap:1rem;align-items:start}@media(max-width:720px){#thModal .thgrid{grid-template-columns:1fr}}"
   + ".thsvg{width:100%;height:auto}.thseg.lnk{cursor:pointer}.thseg.lnk:hover{filter:brightness(1.1)}#thModal .note{color:#6c757d;font-size:.82rem}.thhome{margin:1rem 0}.thsmall{color:#495057;font-size:.88rem}.thhome form{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}";
 

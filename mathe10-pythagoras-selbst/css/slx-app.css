@@ -71,3 +71,38 @@ main.slx-home{padding-top:.2rem}
 html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));scroll-padding-top:12px}
 /* KM-46 (F21): Speicherstatus in der weißen Konto-Karte lesbar (vorher Hellrosa/Hellgrün für den dunklen Kopf) */
 .slx-konto .sync.s-bad{color:#c92a2a}.slx-konto .sync.s-ok{color:#237032}
+/* KI-Review 29.11.2026 (08/09): Aufgabenseite am Handy – weniger Rahmen, Eingabe und „Prüfen“ im ersten Bildschirm, Prüfen-Zeile klebt über der App-Leiste */
+@media (max-width:700px){
+  main.solo>.dt{font-size:.82rem;margin:.15rem 0 .35rem;line-height:1.3}
+  main.solo .bspbox{margin:.3rem 0 .5rem}
+  main.solo .bspbox summary{font-size:.9rem;padding:.35rem .7rem}
+  .task{padding:.7rem .85rem .85rem}
+  .task header{gap:.3rem;margin-bottom:.2rem}
+  .task header a.solo{display:none}
+  .task header .lvl,.task header .kern{font-size:.78rem}
+  .task header .rp-flag{margin-left:auto}
+  .task header .kf-theorie{margin-left:0;font-size:.82rem;padding:3px 9px}
+  .task .q{margin:.15rem 0 .4rem}
+  .task .heftnote{font-size:.82rem;padding:.3rem .6rem;margin:.3rem 0}
+  .task .figwrap{margin:.25rem 0}
+  .task .figwrap svg{max-height:24vh;width:auto;max-width:100%}
+  .task .btns{position:sticky;bottom:calc(43px + env(safe-area-inset-bottom,0px));z-index:5;background:#fffffff2;margin:.4rem -.85rem 0;padding:.4rem .85rem;box-shadow:0 -6px 14px #3b2a9912}
+  .task .btns{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .task .btns button{flex:none;padding:.4rem .65rem;font-size:.88rem;white-space:nowrap}
+  body:has(.task input:focus) .task .btns{bottom:0}
+  .task.solved .btns{position:static;box-shadow:none;background:transparent}
+}
+@media (min-width:701px){
+  .task .figwrap svg{max-height:min(320px,34vh);width:auto;max-width:100%}
+  body.kfa-hasnav .task .btns{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;background:#fffffff2;margin:.4rem -1.1rem 0;padding:.45rem 1.1rem;box-shadow:0 -6px 14px #3b2a9912}
+  body.kfa-hasnav:has(.task input:focus) .task .btns{bottom:0}
+  body.kfa-hasnav .task.solved .btns{position:static;box-shadow:none;background:transparent}
+}
+@media (min-width:900px){
+  .task:has(>.figwrap){display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,38%);column-gap:1.2rem;align-items:start}
+  .task:has(>.figwrap)>*{grid-column:1}
+  .task:has(>.figwrap)>header{grid-column:1 / -1}
+  .task:has(>.figwrap)>.figwrap{grid-column:2;grid-row:2 / span 6;margin-top:.2rem}
+  .task:has(>.figwrap)>.figwrap svg{max-height:min(300px,40vh)}
+  body.kfa-hasnav .task:has(>.figwrap) .btns{margin-right:0}
+}

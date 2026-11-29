@@ -53,6 +53,10 @@
     return { n: n, c: c, tipps: tipps, fo: fo, unsicher: unsicher, sichtbar: sichtbar, erledigt: pc(c.sofort + c.versuche + c.tipp), selbst: pc(c.sofort + c.versuche),
       hilfe: pc(c.tipp + c.loesung), tpa: n ? tipps / n : 0, viel: n > 0 && (c.tipp + c.loesung) / n > 0.5, soll: !!(e && Array.isArray(e.soll)) };
   }
+  function countsText(s) {
+    var selbst = (s.c.sofort || 0) + (s.c.versuche || 0);
+    return selbst + " selbst · " + (s.c.tipp || 0) + " mit Tipp · " + (s.c.loesung || 0) + " Lösung · " + (s.c.offen || 0) + " offen";
+  }
   function satzText(s) {
     return s.erledigt + " % erledigt · " + s.selbst + " % selbstständig · " + s.tipps + (s.tipps === 1 ? " Tipp" : " Tipps") + " · " + s.c.loesung + "× Lösung" + (s.sichtbar ? " · bei " + s.sichtbar + " davon war der Lösungsweg nach dem 2. Fehlversuch sichtbar" : "") +
       (s.unsicher ? " · ~ bei " + s.unsicher + (s.unsicher === 1 ? " Aufgabe" : " Aufgaben") + " Tipp-Zeitpunkt unbekannt (vor dem neuen Logging, evtl. erst nach dem Richtig geöffnet)" : "") + (s.soll ? "" : " · Basis: " + s.n + " bearbeitete Aufgaben");
@@ -63,7 +67,7 @@
     if (document.getElementById("kfHilfeCss")) return;
     var s = document.createElement("style"); s.id = "kfHilfeCss";
     s.textContent = ".kfh-bar{display:flex;height:6px;border-radius:4px;overflow:hidden;background:rgba(148,163,184,.25);min-width:40px}.kfh-bar i{display:block;height:100%}" +
-      ".heat td .kfh-bar{margin:3px auto 0;width:100%;max-width:56px;height:4px}.kfh-t .kfh-bar{width:100%;height:9px;margin:0}.kfh-box h3{margin:0 0 4px}.kfh-box{padding:14px;margin-top:14px}" +
+      ".heat td .kfh-bar{margin:4px auto 0;width:100%;max-width:none;height:8px;border-radius:5px}.kfh-t .kfh-bar{width:100%;height:9px;margin:0}.kfh-box h3{margin:0 0 4px}.kfh-box{padding:14px;margin-top:14px}" +
       ".kfh-leg{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;color:var(--ink2);margin:6px 0 10px}.kfh-leg span{display:inline-flex;align-items:center;gap:5px}.kfh-leg i{width:12px;height:8px;border-radius:3px;display:inline-block}" +
       ".kfh-tools{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:13px;margin-bottom:8px}.kfh-tools label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}" +
       ".kfh-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}.kfh-t{border-collapse:collapse;width:100%;font-size:13px}.kfh-t th,.kfh-t td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}" +
@@ -72,11 +76,12 @@
       ".kfh-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;color:#0b1220}.kfh-chip.loesung{text-decoration:line-through;color:#374151}" +
       ".kfh-det .kfh-t{table-layout:auto}.kfh-det .kfh-t td:last-child{min-width:120px}.kfh-chip{white-space:nowrap}.kfh-chip.offen{background:rgba(148,163,184,.3)!important;color:var(--ink2)}.kfh-det .kfh-t td{white-space:normal}.kfh-det .kfh-t td.l{white-space:nowrap}.kfh-sum{font-size:13px;margin:4px 0 8px}";
     s.textContent += ".kfh-einfach{margin-top:12px;padding-top:10px;border-top:1px solid var(--line,#e5e7eb)}.kfh-e1{font-size:14px;margin:0 0 6px}.kfh-e2{font-size:12px;color:var(--ink2,#6b7280);margin:6px 0 0}.kfh-einfach .kfh-bar{height:8px}.kf-hilfe-seite .kfh-einfach{border-top:0;margin-top:0;padding-top:0}.kfh-einfach .kfh-leg{margin:6px 0 4px;color:var(--ink2,#6b7280)}" +
+      ".kfh-ov{padding:14px;margin-top:14px}.kfh-ov h3{margin:0 0 4px}.kfh-ov-list{display:flex;flex-direction:column;gap:10px;margin-top:8px}.kfh-ov-row{display:grid;grid-template-columns:minmax(8rem,1.2fr) minmax(7rem,1.4fr) minmax(9rem,1.6fr);gap:8px 12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line,#e5e7eb);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit;color:inherit}.kfh-ov-row:last-child{border-bottom:0}.kfh-ov-row:hover,.kfh-ov-row:focus{background:rgba(15,118,110,.06)}.kfh-ov-row b{font-size:14px;line-height:1.25}.kfh-ov-row .kfh-bar{height:12px;min-width:70px}.kfh-cnt{font-size:13px;font-weight:700;color:var(--ink,#0b1220);line-height:1.3;white-space:normal}.kfh-box .kfh-cnt{margin:6px 0 2px;font-size:14px}@media(max-width:520px){.kfh-ov-row{grid-template-columns:1fr;gap:4px}.kfh-cnt{font-size:12px}}" +
       ".kfh-auf summary{cursor:pointer;font-size:13px;color:var(--ink2,#6b7280);margin-top:4px}.kfh-al{display:grid;gap:4px;margin-top:6px}.kfh-ar{display:flex;justify-content:space-between;gap:10px;align-items:center;font-size:13px}.kfh-ar .kfh-chip.offen{background:rgba(148,163,184,.3)!important}";
     document.head.appendChild(s);
   }
   function bar(h, s, title) {
-    return h("div", { class: "kfh-bar", title: title || satzText(s), role: "img", "aria-label": title || satzText(s) },
+    return h("div", { class: "kfh-bar", title: title || (countsText(s) + " · " + satzText(s)), role: "img", "aria-label": title || (countsText(s) + " · " + satzText(s)) },
       ORDER.map(function (k) { var v = s.c[k]; return v ? h("i", { style: "width:" + (100 * v / s.n) + "%;background:" + ST[k].c }) : null; }));
   }
   function legende(h) {
@@ -105,6 +110,7 @@
       h("h3", { text: "Wie gelöst? · " + titel }),
       h("p", { class: "szhint", text: "Nur für dich sichtbar. Grün + Gelb = selbstständig. Tipp-Zeitpunkte, Lösungs-Zeitpunkte und Folien werden erst ab dem neuen Stand mitgeschrieben (nicht rückwirkend); bei älteren Einträgen ist nur bekannt, DASS ein Tipp geöffnet wurde (~)." }),
       legende(h),
+      h("p", { class: "kfh-cnt", text: countsText(klasseSumme(daten, seite, schueler)) }),
       h("div", { class: "kfh-tools" },
         h("label", {}, h("input", { type: "checkbox", checked: state.viel ? true : null, onchange: function (ev) { state.viel = !!ev.target.checked; opts.rerender(); } }), "nur „viel Hilfe“ (> 50 % mit Tipp oder Lösung) · " + nViel),
         h("span", { class: "muted", text: "Sortieren: Spaltenkopf antippen" })),
@@ -126,7 +132,7 @@
     var s = summe(e, seite);
     return h("div", { class: "kfh-det", "data-seite": seite },
       h("div", { class: "dh" }, h("b", { text: "Wie gelöst?" })),
-      bar(h, s), h("p", { class: "kfh-sum", text: satzText(s) }),
+      bar(h, s), h("p", { class: "kfh-cnt", text: countsText(s) }), h("p", { class: "kfh-sum", text: satzText(s) }),
       h("div", { class: "kfh-scroll" }, h("table", { class: "kfh-t" },
         h("thead", {}, h("tr", {}, h("th", { class: "l", text: "Aufgabe" }), h("th", { class: "l", text: "Status" }), h("th", { text: "Prüfen" }), h("th", { class: "l", text: "Tipps" }), h("th", { class: "l", text: "Zeit" }))),
         h("tbody", {}, L.map(function (a) {
@@ -158,5 +164,39 @@
           h("span", { class: "kfh-chip " + a.st, style: "background:" + ST[a.st].c, text: lab[a.st] })); }))),
       opts.hinweis ? h("p", { class: "kfh-e2", text: opts.hinweis }) : null);
   }
-  window.KFHilfe = { einfach: einfach, status: status, liste: liste, summe: summe, satzText: satzText, zelle: zelle, klassenBox: klassenBox, detail: detail, state: state, ST: ST };
+  function klasseSumme(daten, seite, schueler) {
+    var c = { sofort: 0, versuche: 0, tipp: 0, loesung: 0, offen: 0 }, n = 0, tipps = 0, unsicher = 0, sichtbar = 0, fo = 0, mit = 0;
+    (schueler || []).forEach(function (s) {
+      var e = eintrag(daten, seite, s.id); if (!e) return;
+      var z = summe(e, seite); if (!z.n) return;
+      mit++; n += z.n; tipps += z.tipps; unsicher += z.unsicher; sichtbar += z.sichtbar; fo += z.fo;
+      ORDER.forEach(function (k) { c[k] += z.c[k] || 0; });
+    });
+    var pc = function (v) { return n ? Math.round(100 * v / n) : 0; };
+    return { n: n, c: c, tipps: tipps, fo: fo, unsicher: unsicher, sichtbar: sichtbar, mit: mit,
+      erledigt: pc(c.sofort + c.versuche + c.tipp), selbst: pc(c.sofort + c.versuche),
+      hilfe: pc(c.tipp + c.loesung), tpa: n ? tipps / n : 0, viel: n > 0 && (c.tipp + c.loesung) / n > 0.5, soll: true };
+  }
+  /* Kompakte Klassen-Übersicht: ein Balken + Zähler je Seite (wenn mehr als 3 Seiten Daten haben). Antippen öffnet die Seite. */
+  function seitenUeberblick(h, daten, seiten, schueler, opts) {
+    opts = opts || {};
+    var rows = (seiten || []).map(function (p) {
+      var z = klasseSumme(daten, p.key, schueler);
+      return z.n ? { p: p, z: z } : null;
+    }).filter(Boolean);
+    if (!rows.length) return null; css();
+    return h("div", { class: "kfh-box kfh-ov glass" },
+      h("h3", { text: "Wie gelöst? · " + rows.length + (rows.length === 1 ? " Seite" : " Seiten") }),
+      h("p", { class: "szhint", text: "Grün + Gelb = selbst gelöst. Orange = mit Tipp. Grau = Lösungsweg angezeigt. Seite antippen für die Übersicht je Schüler." }),
+      legende(h),
+      h("div", { class: "kfh-ov-list" }, rows.map(function (r) {
+        var title = r.p.titel + " · " + countsText(r.z) + " · " + r.z.mit + (r.z.mit === 1 ? " Schüler" : " Schüler") + " · " + satzText(r.z);
+        return h("button", { type: "button", class: "kfh-ov-row", title: title, "aria-label": title, onclick: function () { if (opts.openSeite) opts.openSeite(r.p.key); } },
+          h("b", { text: r.p.titel }),
+          bar(h, r.z, title),
+          h("span", { class: "kfh-cnt", text: countsText(r.z) }));
+      })),
+      h("p", { class: "note", text: "Zähler = Aufgaben aller Schüler dieser Seite. In der Tabelle steht derselbe Balken im Kästchen je Schüler (Tooltip: genaue Zahlen)." }));
+  }
+  window.KFHilfe = { einfach: einfach, status: status, liste: liste, summe: summe, satzText: satzText, countsText: countsText, zelle: zelle, klassenBox: klassenBox, detail: detail, klasseSumme: klasseSumme, seitenUeberblick: seitenUeberblick, state: state, ST: ST };
 })();

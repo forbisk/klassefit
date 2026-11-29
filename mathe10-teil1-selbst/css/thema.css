@@ -1,0 +1,14 @@
+/* KM-47: gestapelte Brüche, Heft-Hinweis, unteilbare Formeln */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em;font-size:.95em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.ovl{text-decoration:overline;text-decoration-thickness:1.5px}
+.formel-block{display:inline-block;white-space:nowrap}
+.offen-hinweis{display:block;margin-top:.5em;background:#eef4ff;border-radius:12px;padding:.5rem .7rem;font-weight:600}
+svg.fig.sk{max-width:560px;width:100%;height:auto}
+.fig-loesung{margin-top:.6rem}
+.kf-ph{box-sizing:border-box;width:100%;max-width:100%;margin:10px 0 12px;padding:10px 14px;border-radius:10px;font:600 15px/1.45 Lexend,Nunito,system-ui,sans-serif;text-wrap:pretty;overflow-wrap:anywhere}
+.kf-ph--selten{background:#FFF6E8;border:1.5px solid #E09A2B;color:#5A3A00}
+/* 29.11.2026 (KI-Review 18): Themen-Band wie in Teil 2 formatiert (war unformatierter Text) */
+.teil2-band{background:#0e7490;color:#fff;font-weight:800;text-align:center;padding:.35rem .6rem;font-size:.95rem;letter-spacing:.02em}
+html[style*="--kfnav-w"] .teil2-band{padding-left:calc(var(--kfnav-w,0px) + 14px);padding-right:calc(var(--kfnav-w,0px) + 14px);min-height:calc(var(--kfnav-h,0px) + 16px);display:flex;align-items:center;justify-content:center}

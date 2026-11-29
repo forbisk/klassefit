@@ -66,3 +66,11 @@ html[data-th="dark"] .kfa-card small,html[data-th="dark"] .kfa-chip span{color:#
 
 /* KM-46 (F20): Sprungziele/Fokus nicht unter der unteren Leiste */
 body.kfa-hasnav{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}html:has(body.kfa-hasnav){scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+
+/* KI-Review 29.11.2026 (08/09): schlanke App-Leiste am Handy; bei offener Tastatur (Fokus in einem Eingabefeld) ausgeblendet */
+@media (max-width:700px){
+  .kfa-nav{padding:.15rem .3rem calc(.15rem + env(safe-area-inset-bottom))}
+  .kfa-nav a{font-size:.72rem;padding:.12rem .2rem;line-height:1.1}
+  .kfa-nav a span{font-size:1.05rem}
+}
+body.kfa-hasnav:has(input[type=text]:focus,input[type=number]:focus,input:not([type]):focus,textarea:focus) .kfa-nav{display:none}

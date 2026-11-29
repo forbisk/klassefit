@@ -378,7 +378,7 @@ function gaugeSvg(pct, size) {
   var r = 48, c = Math.PI * r, d = c * pct / 100;
   return '<svg class="kf-st-gauge" width="' + size + '" height="' + Math.round(size * 0.72) + '" viewBox="0 0 120 88" role="img" aria-label="Stand ' + pct + ' Prozent">'
     + '<path d="M12 70 A 48 48 0 0 1 108 70" fill="none" stroke="#e9ecef" stroke-width="10" stroke-linecap="round"/>'
-    + '<path d="M12 70 A 48 48 0 0 1 108 70" fill="none" stroke="' + col + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + d.toFixed(1) + ' ' + (c + 2).toFixed(1) + '"/>'
+    + (pct > 0 ? '<path d="M12 70 A 48 48 0 0 1 108 70" fill="none" stroke="' + col + '" stroke-width="10" stroke-linecap="round" stroke-dasharray="' + d.toFixed(1) + ' ' + (c + 2).toFixed(1) + '"/>' : "")   /* 29.11.2026 (KI-Review): bei 0 % kein roter Punkt */
     + '<text x="60" y="62" text-anchor="middle" font-size="22" font-weight="800" fill="#212529">' + pct + '%</text>'
     + '<text x="60" y="78" text-anchor="middle" font-size="8" fill="#6c757d">Mein Stand</text></svg>';
 }
@@ -532,7 +532,7 @@ function sheetHtml(state, col, opts) {
     rows += row(id, col.areas[id] || { s: 0, n: 0, name: areaName(id, t.name || t.titel) });
   });
   h += (rows || '<p class="kf-st-meta">Sobald du Aufgaben löst, erscheinen hier Sterne je Thema.</p>') + "</section>";
-  h += '<p class="kf-st-zeit">KlasseFit misst, wie lange du auf einer Seite aktiv bist, damit dein Lehrer sehen kann, wo du Hilfe brauchst.</p>';
+  h += '<p class="kf-st-zeit">KlasseFit merkt sich, wie lange du an einer Seite arbeitest. So sieht dein Lehrer, wo er dir helfen kann.</p>';
   h += "</div>";
   return h;
 }
@@ -546,11 +546,11 @@ function cardHtml(state, col, opts) {
   mean = nst ? Math.round(mean / nst) : 0;
   return '<section class="kf-st-card" aria-label="Mein Stand">'
     + '<div class="kf-st-cardin">' + gaugeSvg(ov.pct, 120)
-    + '<div class="kf-st-cardtxt"><h2>Mein Stand</h2><p>' + ov.pct + " % · " + (nst ? starsHtml(mean) : "noch keine Sterne") + "</p>"
+    + '<div class="kf-st-cardtxt"><h2>Mein Stand</h2><p>' + (!ov.pct && !nst ? "Noch nicht gestartet – nach deiner ersten Aufgabe siehst du hier deinen Stand." : ov.pct + " % · " + (nst ? starsHtml(mean) : "noch keine Sterne")) + "</p>"
     + (ziel ? '<p class="kf-st-zline">Diese Woche: ' + esc(ziel.label) + "</p>" + bar(gp.pct) + '<p class="kf-st-meta">' + esc(gp.text) + (gp.done ? " ✔" : "") + "</p>"
       : '<p class="kf-st-zline">Wochenziel festlegen – damit du siehst, woran du diese Woche arbeitest.</p>')
-    + '<p><button type="button" class="kf-st-open">Mein Stand öffnen</button></p>'
-    + '<p class="kf-st-zeit">KlasseFit misst, wie lange du auf einer Seite aktiv bist, damit dein Lehrer sehen kann, wo du Hilfe brauchst.</p>' + '</div></div></section>';
+    + '<p><button type="button" class="kf-st-open">' + (ziel ? "Mein Stand öffnen" : "Wochenziel festlegen") + '</button></p>'
+    + '<p class="kf-st-zeit">KlasseFit merkt sich, wie lange du an einer Seite arbeitest. So sieht dein Lehrer, wo er dir helfen kann.</p>' + '</div></div></section>';
 }
 
 function bindSheet(box, opts) {
@@ -678,10 +678,11 @@ function enhanceVorbereitung(rootEl) {
   var ov = lastCol.gesamt || { pct: 0 };
   var box = document.createElement("div");
   box.className = "kf-st-prep";
-  box.innerHTML = '<h3>Mein Stand</h3><div class="kf-st-prepgrid">' + gaugeSvg(ov.pct, 130)
-    + '<div>' + (ziel ? "<p>" + esc(ziel.label) + "</p>" + bar(gp.pct) + '<p class="kf-st-meta">' + esc(gp.text) + "</p>" : "<p>Wochenziel festlegen</p>")
-    + '<p><button type="button" class="kf-st-open">Mein Stand öffnen</button></p>'
-    + '<p class="kf-st-zeit">KlasseFit misst, wie lange du auf einer Seite aktiv bist, damit dein Lehrer sehen kann, wo du Hilfe brauchst.</p>' + '</div></div>';
+  /* 29.11.2026 (KI-Review 05): im Prüfungs-Fenster nur EINE Prozentzahl (Mein Weg zur Prüfung) – hier nur das Wochenziel, kein zweiter Tacho. */
+  box.innerHTML = '<h3>Mein Wochenziel</h3><div class="kf-st-prepgrid kf-st-nogauge">'
+    + '<div>' + (ziel ? "<p>" + esc(ziel.label) + "</p>" + bar(gp.pct) + '<p class="kf-st-meta">' + esc(gp.text) + "</p>" : "<p>Lege fest, woran du diese Woche arbeitest.</p>")
+    + '<p><button type="button" class="kf-st-open">' + (ziel ? "Mein Stand öffnen" : "Wochenziel festlegen") + '</button></p>'
+    + '<p class="kf-st-zeit">KlasseFit merkt sich, wie lange du an einer Seite arbeitest. So sieht dein Lehrer, wo er dir helfen kann.</p>' + '</div></div>';
   var host = rootEl.querySelector(".thbox") || rootEl;
   var h2 = host.querySelector("h2");
   if (h2 && h2.nextSibling) host.insertBefore(box, h2.nextSibling); else host.insertBefore(box, host.firstChild);

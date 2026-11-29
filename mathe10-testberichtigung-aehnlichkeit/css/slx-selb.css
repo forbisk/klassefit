@@ -86,3 +86,5 @@ table.plan{border-collapse:collapse;margin:.6rem 0 0;font-size:.92rem}table.plan
 .ovl{text-decoration:overline;text-decoration-thickness:1.5px}
 .sol ol.weg{margin:.3rem 0 .2rem;padding-left:1.4rem}.sol ol.weg li{margin:.15rem 0}
 .sol .erg{margin-top:.3rem}
+/* 29.11.2026 (KI-Review 18): „Abmelden“ mit Abstand zu „Abgeben“ (nicht versehentlich verwechseln) */
+@media (max-width:700px){.top .tr{flex:1 1 100%}.top .tr #btnOut{margin-left:auto}}

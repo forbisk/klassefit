@@ -455,5 +455,23 @@ select option,select optgroup{color:#0b1220;background:#fff;font-weight:500}
 }
 .tb-hleg{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;font-size:12px;color:var(--ink2);margin:6px 4px 2px}
 .tb-hleg b{font-weight:700}.tb-hleg i{display:inline-block;width:14px;height:6px;border-radius:3px;margin-right:4px;vertical-align:middle}
-.tabbox .heat td .kfh-bar{height:5px;background:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.95)}
+.tabbox .heat td .kfh-bar{height:8px;max-width:none;background:#fff;box-shadow:0 0 0 1.5px rgba(255,255,255,.95)}
 .heat table.kurz tbody th.l{min-width:0}.heat table.kurz th.l .nm{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
+/* 29.11.2026 KI-Review: Teile im Themen-Untermenü, ältere Fassung, Testkonto-Block */
+.smenu h2.teil-kopf{margin-top:18px}
+.tag.alt{background:#eef0f4;color:#4a5160}
+details.testkonto-vor{margin:16px 0 4px;padding:10px 14px;border-radius:18px}
+details.testkonto-vor summary{cursor:pointer;font-weight:700;color:#4a5160;min-height:32px;display:flex;align-items:center}
+details.testkonto-vor .list{margin-top:10px}
+/* 29.11.2026 KI-Review 01/02: Login – Auge am Code-Feld, Hinweise lesbarer, Elternlink wie ein Link */
+.login .pw-wrap{position:relative;display:block}
+.login .pw-wrap input{width:100%;padding-right:52px;box-sizing:border-box}
+.login .pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:0;background:transparent;font-size:20px;cursor:pointer;border-radius:12px}
+.login .note{font-size:14px;line-height:1.45;color:var(--ink)}
+.login .note.eltern-link{margin-top:10px}
+.login .note.eltern-link a{color:var(--acc);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.kfa .kfa-mehr{width:auto;margin:.3rem 0 0;padding:9px 14px;font-size:15px}
+/* 29.11.2026 (KI-Review): Hinweis „Als App speichern“ nicht über dem Login (Elternlink) und nie in der App-WebView */
+body:has(.login) #tfgs-pwa-hint,html.kf-wv #tfgs-pwa-hint{display:none!important}
+/* 29.11.2026 (KI-Review 15): weitere Tabs rechts andeuten */
+.tabs.mehr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
