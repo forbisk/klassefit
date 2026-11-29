@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.940
+Wir klammern 20b² − 12b vollständig aus – Zahl und Variable.
+
+00:00:05.840 --> 00:00:12.390
+Die größte gemeinsame Zahl von 20 und 12 ist 4. In beiden steckt außerdem b. Also 4b.
+
+00:00:13.290 --> 00:00:18.170
+Pfeil von 20b²: 20b² = 4b · 5b.
+
+00:00:19.070 --> 00:00:22.250
+Pfeil von 12b: 12b = 4b · 3.
+
+00:00:23.150 --> 00:00:30.880
+Ergebnis: 4b(5b − 3). Wer nur 4 ausklammert, hat in der Klammer noch ein b.
+
+00:00:31.780 --> 00:00:36.190
+Probe: 4b(5b − 3) wieder ausmultiplizieren.
+
+00:00:37.090 --> 00:00:40.870
+Pfeil zu 5b: 4b · 5b = 20b².
+
+00:00:41.770 --> 00:00:45.880
+Pfeil zur −3: 4b · (−3) = −12b.
+
+00:00:46.780 --> 00:00:50.900
+Die Probe führt zurück zum Ausgangsterm.

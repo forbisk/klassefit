@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.950
+Drei Glieder: −18x² + 27x − 9. Wir klammern den negativen Faktor vollständig aus.
+
+00:00:09.850 --> 00:00:17.890
+Die größte gemeinsame Zahl von 18, 27 und 9 ist 9. Das erste Glied ist minus, also nimm −9.
+
+00:00:18.790 --> 00:00:23.380
+Pfeil von −18x²: −18x² = −9 · 2x².
+
+00:00:24.280 --> 00:00:32.030
+Pfeil von 27x: 27x = −9 · (−3x). Minus mal Minus wird Plus.
+
+00:00:32.930 --> 00:00:36.400
+Pfeil von −9: −9 = −9 · 1.
+
+00:00:37.300 --> 00:00:44.800
+Ergebnis: −9(2x² − 3x + 1). Die Klammer beginnt mit Plus.
+
+00:00:45.700 --> 00:00:50.170
+Probe: −9(2x² − 3x + 1) wieder ausmultiplizieren. Drei Pfeile.
+
+00:00:51.070 --> 00:00:56.580
+Pfeil zu 2x²: (−9) · 2x² = −18x².
+
+00:00:57.480 --> 00:01:02.450
+Pfeil zu −3x: (−9) · (−3x) = +27x.
+
+00:01:03.350 --> 00:01:06.470
+Pfeil zur 1: (−9) · 1 = −9.
+
+00:01:07.370 --> 00:01:10.150
+Die Probe führt zurück zum Ausgangsterm.

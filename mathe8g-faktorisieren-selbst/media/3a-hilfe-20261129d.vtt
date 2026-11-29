@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.010
+Wir klammern 8x + 24 vollständig aus.
+
+00:00:03.910 --> 00:00:08.250
+Welcher Faktor steckt in beiden Gliedern? Die größte gemeinsame Zahl ist 8.
+
+00:00:09.150 --> 00:00:14.800
+Pfeil von 8x: 8x = 8 · x. Die 8 wird herausgezogen.
+
+00:00:15.700 --> 00:00:20.860
+Pfeil von 24: 24 = 8 · 3. Auch hier steckt die 8.
+
+00:00:21.760 --> 00:00:26.430
+Die 8 kommt vor die Klammer. Ergebnis: 8(x + 3).
+
+00:00:27.330 --> 00:00:31.430
+Probe: wir multiplizieren 8(x + 3) wieder aus.
+
+00:00:32.330 --> 00:00:34.770
+Pfeil zur x: 8 · x = 8x.
+
+00:00:35.670 --> 00:00:38.670
+Pfeil zur 3: 8 · 3 = 24.
+
+00:00:39.570 --> 00:00:42.910
+Die Probe führt zurück zum Ausgangsterm.

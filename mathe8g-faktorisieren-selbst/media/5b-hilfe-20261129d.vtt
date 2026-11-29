@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:09.160
+Wir multiplizieren 4(2x − 1) − 3(x + 2) aus. Jedes Glied einzeln, vier Pfeile.
+
+00:00:10.060 --> 00:00:12.790
+Erster Pfeil: 4 · 2x = 8x.
+
+00:00:13.690 --> 00:00:16.710
+Zweiter Pfeil: 4 · (−1) = −4.
+
+00:00:17.610 --> 00:00:22.480
+Dritter Pfeil vom Faktor −3 zur x: (−3) · x = −3x.
+
+00:00:23.380 --> 00:00:26.760
+Vierter Pfeil: (−3) · 2 = −6.
+
+00:00:27.660 --> 00:00:32.930
+Alle vier Teilprodukte: 8x − 4 − 3x − 6.
+
+00:00:33.830 --> 00:00:43.030
+Zusammen: 8x − 3x = 5x und −4 − 6 = −10. Ergebnis: 5x − 10.

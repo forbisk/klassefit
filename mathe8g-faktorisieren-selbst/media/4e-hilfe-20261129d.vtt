@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.400
+Wir multiplizieren (2a − b)(a + 5b) aus. Vier Pfeile.
+
+00:00:06.300 --> 00:00:09.700
+Erstes mit erstem: 2a · a = 2a².
+
+00:00:10.600 --> 00:00:13.790
+Erstes mit zweitem: 2a · 5b = 10ab.
+
+00:00:14.690 --> 00:00:18.060
+Zweites mit erstem: (−b) · a = −ab.
+
+00:00:18.960 --> 00:00:23.500
+Zweites mit zweitem: (−b) · 5b = −5b².
+
+00:00:24.400 --> 00:00:27.740
+Die ab-Glieder: 10ab − ab = 9ab.
+
+00:00:28.640 --> 00:00:33.160
+Ergebnis: 2a² + 9ab − 5b².

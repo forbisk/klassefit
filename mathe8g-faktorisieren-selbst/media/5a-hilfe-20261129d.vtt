@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:06.780
+Wir sehen x(x + 4) + 3(x + 4). In beiden Summanden steht dieselbe Klammer.
+
+00:00:07.680 --> 00:00:11.500
+Die gemeinsame Klammer (x + 4) ist der Faktor, den wir ausklammern.
+
+00:00:12.400 --> 00:00:17.070
+Pfeil von der ersten Klammer zum davor stehenden x: dort bleibt der Faktor x.
+
+00:00:17.970 --> 00:00:21.620
+Pfeil von der zweiten Klammer zur 3: dort bleibt der Faktor 3.
+
+00:00:22.520 --> 00:00:28.590
+Die gemeinsame Klammer kommt vor. Ergebnis: (x + 4)(x + 3).
+
+00:00:29.490 --> 00:00:36.770
+Probe: wir multiplizieren (x + 4)(x + 3) wieder aus. Vier Pfeile.
+
+00:00:37.670 --> 00:00:40.590
+Erstes mit erstem: x · x = x².
+
+00:00:41.490 --> 00:00:44.130
+Erstes mit zweitem: x · 3 = 3x.
+
+00:00:45.030 --> 00:00:47.950
+Zweites mit erstem: 4 · x = 4x.
+
+00:00:48.850 --> 00:00:51.750
+Zweites mit zweitem: 4 · 3 = 12.
+
+00:00:52.650 --> 00:00:59.720
+Die x-Glieder: 3x + 4x = 7x. Zusammen x² + 7x + 12.
+
+00:01:00.620 --> 00:01:05.080
+Dasselbe kommt heraus, wenn du x(x + 4) + 3(x + 4) ausmultiplizierst. Die Probe stimmt.

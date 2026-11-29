@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.110
+Wir multiplizieren (x + 2)(x + 6) aus: jedes Glied mit jedem. Vier Pfeile.
+
+00:00:08.010 --> 00:00:13.020
+Erstes mit erstem: Pfeil von x zu x. x · x = x².
+
+00:00:13.920 --> 00:00:18.960
+Erstes mit zweitem: Pfeil von x zur 6. x · 6 = 6x.
+
+00:00:19.860 --> 00:00:24.530
+Zweites mit erstem: Pfeil von 2 zu x. 2 · x = 2x.
+
+00:00:25.430 --> 00:00:30.070
+Zweites mit zweitem: Pfeil von 2 zur 6. 2 · 6 = 12.
+
+00:00:30.970 --> 00:00:36.060
+Die x-Glieder fassen wir zusammen: 6x + 2x = 8x.
+
+00:00:36.960 --> 00:00:40.210
+Ergebnis: x² + 8x + 12.

@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:07.260
+Wir erkennen das Muster a² − 2ab + b², also (a − b)².
+
+00:00:08.160 --> 00:00:13.460
+Erstes Glied: 52². Also ist a = 52.
+
+00:00:14.360 --> 00:00:17.730
+Letztes Glied: 2². Also ist b = 2.
+
+00:00:18.630 --> 00:00:23.070
+Das mittlere Glied passt: 2 · 52 · 2 ist genau 2ab.
+
+00:00:23.970 --> 00:00:29.640
+Also (52 − 2)². 52 − 2 = 50.
+
+00:00:30.540 --> 00:00:32.810
+50² = 2500.

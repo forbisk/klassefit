@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.170
+Wir klammern x² + 7x vollständig aus.
+
+00:00:04.070 --> 00:00:07.710
+In beiden Gliedern steckt ein x. Das ist der gemeinsame Faktor.
+
+00:00:08.610 --> 00:00:14.920
+Pfeil von x²: x² = x · x. Von x² bleibt x in der Klammer.
+
+00:00:15.820 --> 00:00:21.200
+Pfeil von 7x: 7x = x · 7. Von 7x bleibt 7.
+
+00:00:22.100 --> 00:00:24.590
+Ergebnis: x(x + 7).
+
+00:00:25.490 --> 00:00:29.500
+Probe: x(x + 7) wieder ausmultiplizieren.
+
+00:00:30.400 --> 00:00:33.140
+Pfeil zur x: x · x = x².
+
+00:00:34.040 --> 00:00:37.000
+Pfeil zur 7: x · 7 = 7x.
+
+00:00:37.900 --> 00:00:41.360
+Die Probe führt zurück zum Ausgangsterm.

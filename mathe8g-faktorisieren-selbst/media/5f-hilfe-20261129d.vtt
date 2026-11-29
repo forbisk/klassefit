@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:08.490
+Die Gleichung x(x + 5) − 5(x + 5) = 0. In beiden Summanden steht (x + 5).
+
+00:00:09.390 --> 00:00:12.190
+Die gemeinsame Klammer (x + 5) klammern wir aus.
+
+00:00:13.090 --> 00:00:16.760
+Pfeil zum x vor der ersten Klammer: dort bleibt der Faktor x.
+
+00:00:17.660 --> 00:00:22.110
+Pfeil zur 5: vor der zweiten Klammer steht ein Minus. Der Faktor ist −5.
+
+00:00:23.010 --> 00:00:31.270
+Ausgeklammert: (x + 5)(x − 5) = 0. Ein Produkt ist null, wenn ein Faktor null ist.
+
+00:00:32.170 --> 00:00:36.900
+Erster Pfeil: wenn x + 5 = 0, dann ist x = −5.
+
+00:00:37.800 --> 00:00:43.020
+Zweiter Pfeil: wenn x − 5 = 0, dann ist x = 5. Zwei Lösungen.
