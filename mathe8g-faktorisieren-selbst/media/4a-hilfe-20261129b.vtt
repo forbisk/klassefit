@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.592
+Wir multiplizieren (x + 2)(x + 6) aus: jedes Glied mit jedem.
+
+00:00:05.842 --> 00:00:10.763
+Vier Teilflächen: x · x, x · 6, 2 · x und 2 · 6.
+
+00:00:11.013 --> 00:00:17.792
+Das sind x² + 6x + 2x + 12. Die beiden x-Glieder fassen wir zusammen.
+
+00:00:18.042 --> 00:00:23.266
+6x + 2x = 8x. Ergebnis: x² + 8x + 12.

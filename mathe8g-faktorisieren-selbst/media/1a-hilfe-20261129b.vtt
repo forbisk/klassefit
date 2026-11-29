@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.248
+Wir multiplizieren 5(x + 3) aus.
+
+00:00:03.498 --> 00:00:06.333
+Die 5 vor der Klammer wird mit jedem Glied malgenommen.
+
+00:00:06.583 --> 00:00:13.445
+Ein Bogen zur x: 5 · x = 5x. Ein Bogen zur 3: 5 · 3 = 15.
+
+00:00:13.695 --> 00:00:16.065
+Zusammen: 5x + 15.
+
+00:00:16.315 --> 00:00:23.152
+Als Fläche: Höhe 5, Breite x + 3. Die zwei Teilflächen sind 5x und 15.

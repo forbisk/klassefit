@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.305
+Vorsicht, Minus vor der Klammer: 8a − (3a + 5).
+
+00:00:04.555 --> 00:00:11.280
+Das Minus dreht alle Vorzeichen in der Klammer um: aus +3a wird −3a, aus +5 wird −5.
+
+00:00:11.530 --> 00:00:16.881
+Also 8a − 3a − 5. Zusammen: 5a − 5.
+
+00:00:17.131 --> 00:00:23.816
+Ergebnis: 5a − 5. Nicht 5a + 5 – die 5 muss auch das Vorzeichen wechseln.

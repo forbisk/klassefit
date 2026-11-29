@@ -1,0 +1,13 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:04.977
+Wir klammern 20b² − 12b vollständig aus – Zahl und Variable.
+
+00:00:05.227 --> 00:00:13.647
+Die größte gemeinsame Zahl von 20 und 12 ist 4. In beiden Gliedern steckt außerdem b. Also 4b.
+
+00:00:13.897 --> 00:00:18.992
+20b² = 4b · 5b, und 12b = 4b · 3.
+
+00:00:19.242 --> 00:00:26.024
+Ergebnis: 4b(5b − 3). Wer nur 4 ausklammert, hat in der Klammer noch ein b.
