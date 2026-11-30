@@ -107,7 +107,7 @@ function konfetti(){ if(TEST || ruhig()) return false;
 
 /* ---------- Maskottchen „KF-Bot“ (Paulius 30.11.2026: final). Zustände: neutral, freude (Erfolg), mut (ermutigt), erinnerung ---------- */
 function stern(x, y, r, f){ return '<path d="M'+x+' '+(y-r)+' Q'+(x+r*.22)+' '+(y-r*.22)+' '+(x+r)+' '+y+' Q'+(x+r*.22)+' '+(y+r*.22)+' '+x+' '+(y+r)+' Q'+(x-r*.22)+' '+(y+r*.22)+' '+(x-r)+' '+y+' Q'+(x-r*.22)+' '+(y-r*.22)+' '+x+' '+(y-r)+'Z" fill="'+f+'"/>'; }
-function maskSvg(st, gr){ gr = gr || 56; var W = "#fff", aug, mund, extra = "";
+function kfBotSvg(st, gr, ohneMarke){ gr = gr || 56; var W = "#fff", aug, mund, extra = "";
   if(st === "freude"){ aug = stern(24, 34, 5.2, W) + stern(40, 34, 5.2, W); mund = '<path d="M25.5 40.5 Q32 48 38.5 40.5 Z" fill="'+W+'"/>';
     extra = stern(55, 13, 3.6, "#ffd43b") + stern(59.5, 21, 2, "#ffd43b") + stern(6, 47, 2.6, "#ffd43b"); }
   else if(st === "mut"){ aug = '<rect x="21.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/><path d="M36 35 Q40 30 44 35" stroke="'+W+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
@@ -118,12 +118,66 @@ function maskSvg(st, gr){ gr = gr || 56; var W = "#fff", aug, mund, extra = "";
     extra = '<g transform="rotate(-14 9 13)"><path d="M4 17 Q4 9 9 8 Q14 9 14 17 L15.5 18.5 H2.5 Z" fill="#ffd43b"/><circle cx="9" cy="20" r="1.6" fill="#ffd43b"/><rect x="8.2" y="5.6" width="1.6" height="2.6" rx=".8" fill="#ffd43b"/></g>'; }
   else { aug = '<rect x="21.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/><rect x="37.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/>';
     mund = '<path d="M26.5 41 Q32 45.5 37.5 41" stroke="'+W+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'; }
-  return '<svg viewBox="0 0 64 64" width="'+gr+'" height="'+gr+'" aria-hidden="true" class="kfm-bot"><defs><linearGradient id="kfmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC24A"/><stop offset="1" stop-color="#1FA34A"/></linearGradient></defs>'
+  return '<svg viewBox="0 0 64 64" width="'+gr+'" height="'+gr+'" aria-hidden="true" class="kfm-bot"'+(ohneMarke ? '' : ' data-kf-figur="'+st+'"')+'><defs><linearGradient id="kfmG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC24A"/><stop offset="1" stop-color="#1FA34A"/></linearGradient></defs>'
     + '<g fill="#1FA34A"><rect x="26.5" y="5" width="3" height="4" rx=".8"/><rect x="31" y="2.5" width="3" height="6.5" rx=".8"/><rect x="35.5" y="0" width="3" height="9" rx=".8"/></g><rect x="31" y="8.5" width="2" height="5" fill="#1FA34A"/>'
     + '<rect x="8" y="13" width="48" height="42" rx="15" fill="url(#kfmG)"/><rect x="13" y="20.5" width="38" height="27" rx="10" fill="#14211a"/>'
     + '<path d="M17 25 Q18.5 22.5 22 22.5 H30" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>'
     + '<path d="M26 57 Q32 61.5 38 57 L36.5 60.5 Q32 63 27.5 60.5 Z" fill="#1FA34A"/><circle cx="32" cy="57.6" r="1.6" fill="#6CC24A"/>'
     + aug + mund + extra + '</svg>'; }
+/* ---------- Eigene Figur (30.11.2026): einzelne, serverseitig freigeschaltete Konten dürfen statt KF-Bot eine eigene Figur wählen.
+   Welche Figuren, ihre Beschriftungen und Bilder kommen NUR vom Server (POST /api/gas/kfmaske mit der Portal-Sitzung); im Code steht keine Figur.
+   Alle anderen Konten: höchstens alle 24 h eine kleine info-Anfrage (Antwort an:false), sonst bleibt alles wie bisher (KF-Bot).
+   Neuer Schlüssel kf_maske_v1:<Kurz-Hash> (Wahl + Bild der Wahl als data:-URL, nur auf diesem Gerät). Jede KF-Bot-Grafik trägt data-kf-figur="<Pose>";
+   ist eine eigene Figur gewählt, werden diese Grafiken (auch fremde, z. B. „Mein Weg“) durch das Bild ersetzt; zurück zu KF-Bot stellt sie wieder her. ---------- */
+var MASKE_API = window.KF_MASKE_API || "/api/gas/kfmaske", MKEY = "kf_maske_v1:" + UID;
+var MZ = (function(){ var z = j(MKEY); return z && typeof z === "object" ? z : null; })(), MOBS = null, MT2 = null, MTHUMB = {};
+function mDarf(){ return !!(SESS && SESS.token && SESS.benutzer) && !LEHRER && !(window.TFGS_VORSCHAU && window.TFGS_VORSCHAU.an); }
+function mAktiv(){ return mDarf() && !!(MZ && MZ.an && MZ.wahl && MZ.wahl !== "kf" && MZ.bild && MZ.bild.id === MZ.wahl && /^data:image\/(webp|png);base64,/.test(MZ.bild.src || "")); }
+function mImg(st, gr){ gr = gr || 56; return '<span class="kf-figur kf-figur-'+esc(st)+'" data-kf-figur="'+esc(st)+'" data-gr="'+gr+'" style="width:'+gr+'px;height:'+gr+'px" aria-hidden="true"><img src="'+esc(MZ.bild.src)+'" alt="" width="'+gr+'" height="'+gr+'" draggable="false"></span>'; }
+function maskSvg(st, gr){ return mAktiv() ? mImg(st, gr) : kfBotSvg(st, gr); }
+function mCss(){ if(document.getElementById("kfFigurCss")) return; var s = document.createElement("style"); s.id = "kfFigurCss";
+  s.textContent = ".kf-figur{position:relative;display:inline-block;flex:none;vertical-align:middle;line-height:0}.thway-bot .kf-figur{display:block}.kf-figur img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px #0003)}"
+    + ".kf-figur::after{position:absolute;right:-6%;top:-8%;font-size:max(10px,38%);line-height:1}.kf-figur-freude::after{content:'\u2728'}.kf-figur-mut::after{content:'\uD83D\uDCAA'}.kf-figur-erinnerung::after{content:'\uD83D\uDD14'}"
+    + ".kfm-figur{border:0;margin:.4rem 0 0;padding:0}.kfm-figur legend{font-weight:700;margin-bottom:.3rem}.kfm-figur-w{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:.45rem}"
+    + ".kfm-figur label{display:flex!important;flex-direction:column;align-items:center;gap:.2rem;margin:0!important;padding:.45rem .3rem;border:2px solid #dee2e6;border-radius:12px;cursor:pointer;text-align:center;font-size:.85rem;min-height:44px;background:#fff}"
+    + ".kfm-figur label:has(input:checked){border-color:#1FA34A;background:#ebfbee}.kfm-figur input{position:absolute;opacity:0;pointer-events:none}.kfm-figur input:focus-visible+span{outline:3px solid #1971c2;outline-offset:2px}"
+    + ".kfm-figur .kfm-th{display:block;width:48px;height:48px}.kfm-figur .kfm-th img{width:48px;height:48px;object-fit:contain}";
+  document.head.appendChild(s); }
+function mOrig(el){ var st = el.getAttribute("data-kf-figur") || "neutral", gr = +el.getAttribute("width") || +el.getAttribute("data-gr") || 48; return {st:st, gr:gr}; }
+function mTausch(){ if(!mAktiv()) return; mCss();
+  Array.prototype.forEach.call(document.querySelectorAll("svg[data-kf-figur]"), function(svg){ var o = mOrig(svg), t = document.createElement("span"); t.innerHTML = mImg(o.st, o.gr);
+    var n = t.firstChild; n.__kfOrig = svg; if(svg.getAttribute("class")) n.className += " " + svg.getAttribute("class").replace(/kfm-bot/, ""); svg.parentNode.replaceChild(n, svg); });
+  Array.prototype.forEach.call(document.querySelectorAll("span.kf-figur img"), function(im){ if(im.getAttribute("src") !== MZ.bild.src) im.setAttribute("src", MZ.bild.src); }); }
+function mZurueck(){ Array.prototype.forEach.call(document.querySelectorAll("span.kf-figur"), function(s){ if(s.closest && s.closest(".kfm-figur")) return;
+  var o = s.__kfOrig; if(!o){ var t = document.createElement("span"); t.innerHTML = kfBotSvg(s.getAttribute("data-kf-figur") || "neutral", +s.getAttribute("data-gr") || 48); o = t.firstChild; }
+  s.parentNode.replaceChild(o, s); }); }
+function mAnwenden(){ if(mAktiv()){ mTausch(); if(!MOBS && window.MutationObserver && document.body){ MOBS = new MutationObserver(function(){ if(MT2) return; MT2 = setTimeout(function(){ MT2 = null; mTausch(); }, 20); }); MOBS.observe(document.body, {childList:true, subtree:true}); } }
+  else { if(MOBS){ MOBS.disconnect(); MOBS = null; } mZurueck(); } }
+function mPost(o){ o.token = SESS.token; return fetch(MASKE_API, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8"}, body:JSON.stringify(o), credentials:"same-origin", cache:"no-store"}); }
+function mBild(id){ return mPost({action:"bild", vid:id}).then(function(r){ if(!r.ok || !/^image\/(webp|png)/.test(r.headers.get("content-type") || "")) throw new Error("bild"); return r.blob(); })
+  .then(function(b){ return new Promise(function(res, rej){ var f = new FileReader(); f.onload = function(){ res(String(f.result).replace(/^data:image\/(webp|png)[^;,]*;/, "data:image/$1;")); }; f.onerror = rej; f.readAsDataURL(b); }); }); }
+function mSpeichern(){ try{ localStorage.setItem(MKEY, JSON.stringify(MZ)); }catch(e){ try{ var k = {}; for(var x in MZ) k[x] = MZ[x]; delete k.bild; localStorage.setItem(MKEY, JSON.stringify(k)); }catch(e2){} } }
+function mLaden(neu){ if(!mDarf() || !window.fetch) return Promise.resolve(null);
+  if(!neu && MZ && MZ.t && Date.now() - MZ.t < (MZ.an ? 6 : 24) * 36e5 && (!MZ.an || MZ.wahl === "kf" || mAktiv())) return Promise.resolve(MZ);
+  return mPost({action:"info"}).then(function(r){ return r.json().catch(function(){ return {ok:false}; }); }).then(function(i){
+    if(!i || !i.ok){ if(i && i.relogin){ MZ = null; try{ localStorage.removeItem(MKEY); }catch(e){} }
+      else { MZ = {t:Date.now() - 18 * 36e5, an:false, wahl:"kf", opts:[], bild:null}; mSpeichern(); }   /* Server ohne Funktion/Fehler: 6 h nicht erneut fragen */
+      mAnwenden(); return null; }
+    var alt = MZ && MZ.bild || null; MZ = {t:Date.now(), an:!!i.an, wahl:i.an ? String(i.wahl || "kf") : "kf", opts:i.an && Array.isArray(i.opts) ? i.opts.slice(0, 8) : [], bild:i.an ? alt : null};
+    if(MZ.an && MZ.wahl !== "kf" && !(alt && alt.id === MZ.wahl)) return mBild(MZ.wahl).then(function(src){ MZ.bild = {id:MZ.wahl, src:src}; mSpeichern(); mAnwenden(); return MZ; });
+    mSpeichern(); mAnwenden(); return MZ; }).catch(function(){ return null; }); }
+function mWaehlen(id){ return mPost({action:"waehlen", wahl:id}).then(function(r){ return r.json(); }).then(function(r){ if(!r || !r.ok) throw new Error("wahl");
+    if(id === "kf"){ MZ.wahl = "kf"; mSpeichern(); mAnwenden(); return true; }
+    var fertig = function(src){ MZ.wahl = id; MZ.bild = {id:id, src:src}; mSpeichern(); mAnwenden(); return true; };
+    return MTHUMB[id] ? fertig(MTHUMB[id]) : mBild(id).then(fertig); }); }
+function mWahlHtml(){ if(!mDarf() || !MZ || !MZ.an || !MZ.opts || !MZ.opts.length) return "";
+  var w = MZ.wahl || "kf", o = [{id:"kf", label:"KF-Bot"}].concat(MZ.opts);
+  return '<fieldset class="kfm-figur"><legend>Deine Figur</legend><div class="kfm-figur-w">' + o.map(function(x){ var id = String(x.id).replace(/[^a-z0-9]/g, "");
+    var th = id === "kf" ? kfBotSvg("neutral", 48, true) : (MTHUMB[id] ? '<img src="'+esc(MTHUMB[id])+'" alt="">' : (MZ.bild && MZ.bild.id === id ? '<img src="'+esc(MZ.bild.src)+'" alt="">' : ""));
+    return '<label><input type="radio" name="kfmFigur" data-e="figur" value="'+id+'"'+(w === id ? " checked" : "")+'><span class="kfm-th" data-th="'+id+'">'+th+'</span><span>'+esc(x.label)+'</span></label>'; }).join("")
+    + '</div><p class="kfm-mut" id="kfmFigurInfo" aria-live="polite">Nur für dich sichtbar.</p></fieldset>'; }
+function mThumbs(p){ if(!MZ || !MZ.opts) return; MZ.opts.forEach(function(x){ var id = String(x.id).replace(/[^a-z0-9]/g, ""), slot = p.querySelector('.kfm-th[data-th="'+id+'"]'); if(!slot || slot.firstChild) return;
+  (MTHUMB[id] ? Promise.resolve(MTHUMB[id]) : mBild(id).then(function(src){ MTHUMB[id] = src; return src; })).then(function(src){ if(!slot.firstChild) slot.innerHTML = '<img src="'+esc(src)+'" alt="">'; }).catch(function(){}); }); }
 var SPR = {
   erfolg:["Richtig! 💪","Stark gelöst!","Genau so!","Super – weiter so!","Klasse gemacht!","Sauber gerechnet!"],
   fehler:["Fast! Schau dir den Tipp an. 💡","Fehler gehören zum Lernen – nochmal?","Kein Problem – prüf deinen Rechenweg.","Du schaffst das! Versuch’s nochmal.","Ruhig bleiben – Schritt für Schritt."]
@@ -304,6 +358,7 @@ function panelHtml(){ var s = stand(), wm = mission(), abz = Object.keys(ST.abz)
     + '<div class="kfm-sec kfm-ein"><h3>⚙️ Einstellungen</h3>'
     + '<label>Töne <select data-e="ton"><option value="auto"'+(m === "auto" ? " selected" : "")+'>automatisch (im Unterricht stumm)</option><option value="an"'+(m === "an" ? " selected" : "")+'>an</option><option value="aus"'+(m === "aus" ? " selected" : "")+'>aus</option></select></label>'
     + '<label>Tagesziel <select data-e="ziel">'+[3, 5, 10].map(function(z){ return '<option value="'+z+'"'+(ST.ein.ziel === z ? " selected" : "")+'>'+z+' Aufgaben</option>'; }).join("")+'</select></label>'
+    + mWahlHtml()
     + '<label><input type="checkbox" data-e="we"'+(ST.ein.we ? " checked" : "")+'> Wochenende pausiert die Serie</label>'
     + '<label><input type="checkbox" data-e="ferien"'+(ST.ein.ferien ? " checked" : "")+'> Ferien und Feiertage (Sachsen-Anhalt) pausieren die Serie</label>'
     + (appBruecke() ? '<label><input type="checkbox" data-e="erinn"'+(ST.ein.erinn ? " checked" : "")+'> Erinnerung zwischen 16 und 18 Uhr, wenn ich heute noch nicht gelernt habe</label>'
@@ -316,6 +371,8 @@ function panel(){ css(); var p = document.getElementById("kfmPanel"); if(p) p.re
   document.addEventListener("keydown", esc2);
   p.addEventListener("click", function(e){ if(e.target === p || (e.target.closest("[data-a]") && e.target.closest("[data-a]").dataset.a === "zu")) zu(); });
   p.addEventListener("change", function(e){ var x = e.target, k = x.getAttribute("data-e"); if(!k) return;
+    if(k === "figur"){ var inf = p.querySelector("#kfmFigurInfo"); if(inf) inf.textContent = "Wird gespeichert …";
+      mWaehlen(x.value).then(function(){ if(inf) inf.textContent = "Gespeichert. Nur für dich sichtbar."; }, function(){ if(inf) inf.textContent = "Das hat nicht geklappt. Bitte später nochmal."; var c = p.querySelector('input[data-e="figur"][value="'+(MZ && MZ.wahl || "kf")+'"]'); if(c) c.checked = true; }); return; }
     if(k === "ton"){ try{ if(x.value === "auto") localStorage.removeItem(TON); else localStorage.setItem(TON, x.value); }catch(er){} if(tonAn()) spiel("richtig"); }
     else if(k === "ziel"){ ST.ein.ziel = +x.value; speichern(); }
     else if(k === "we" || k === "ferien"){ ST.ein[k] = x.checked; speichern(); nativ(); }
@@ -324,6 +381,8 @@ function panel(){ css(); var p = document.getElementById("kfmPanel"); if(p) p.re
     var kop = p.querySelector(".kfm-kacheln"); if(kop && (k === "ziel")){ var tmp = document.createElement("div"); tmp.innerHTML = panelHtml(); kop.replaceWith(tmp.querySelector(".kfm-kacheln")); } hud(); });
   klassenziel(function(z){ var b = p.querySelector("#kfmKlz"); if(!z || !b) return; var pc = Math.min(100, Math.round(100 * z.n / Math.max(1, z.ziel)));
     b.hidden = false; b.innerHTML = '<h3>🤝 Klassenziel '+esc(z.klasse)+'</h3><div class="kfm-bar"><i style="width:'+pc+'%"></i></div><p class="kfm-mut">Diese Woche hat eure Klasse zusammen <b>'+z.n+'</b> von '+z.ziel+' Aufgaben gelöst. Jede Aufgabe von dir zählt mit – ohne Namen, ohne Rangliste.</p>'; });
+  if(MZ && MZ.an){ mCss(); mThumbs(p); }
+  mLaden(false).then(function(z){ if(!z || !z.an || p.querySelector(".kfm-figur") || !p.parentNode) return; var e = p.querySelector(".kfm-ein"); if(!e) return; mCss(); var t = document.createElement("div"); t.innerHTML = mWahlHtml(); var f = t.firstChild; if(f){ var ref = e.querySelector('label input[data-e="we"]'); e.insertBefore(f, ref ? ref.parentNode : null); mThumbs(p); } });
   var x = p.querySelector(".kfm-x"); if(x) x.focus(); }
 /* Portal-Startseite (Schüler): kleine Karte über den Seiten */
 function portalKarte(){ css(); var s = stand(), b = document.createElement("button"); b.type = "button"; b.className = "kfm-karte"; b.id = "kfmKarte";
@@ -379,13 +438,13 @@ function alteSerie(){ if(TEST || ALT_BUSY || ORDNER === "portal" || LEHRER || !d
 var altT = null; function alteSerieBald(){ if(altT) return; altT = setTimeout(function(){ altT = null; alteSerie(); }, 30); }
 
 var hudT = null; function hudBald(){ if(hudT) return; hudT = setTimeout(function(){ hudT = null; hud(); alteSerie(); }, 30); }
-function start(){ TEST = TEST || !!window.TEST_CFG || !!document.querySelector("[data-kf-test]"); if(TEST) return; startwert(); if(hudOrt() || document.querySelector(".task")) hud(); alteSerie();
+function start(){ TEST = TEST || !!window.TEST_CFG || !!document.querySelector("[data-kf-test]"); if(TEST) return; startwert(); if(mAktiv()) mAnwenden(); mLaden(false); if(hudOrt() || document.querySelector(".task")) hud(); alteSerie();
   var mo = new MutationObserver(function(){ var e = document.getElementById("kfmHud"), o = hudOrt();
     if((o && (!e || o.firstChild !== e || Array.prototype.some.call(o.querySelectorAll('[title^="Lernserie"]:not([data-kfm-alt])'), altChip))) || (!o && !e && document.querySelector(".task"))) hud(); alteSerieBald(); });
   mo.observe(document.body, {childList:true, subtree:true, characterData:true}); nativ(); }
 startwert();   /* schon beim Laden (vor dem ersten Zeichnen der App), damit Abzeichen/Ziel gleich stimmen */
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 
-window.KFMotiv = {v:2, erfolg:erfolg, fehler:fehler, stand:stand, melde:melde, zielJe:zielJe, panel:panel, portalKarte:portalKarte, spiel:spiel, konfetti:konfetti, maskSvg:maskSvg,
+window.KFMotiv = {v:2, erfolg:erfolg, fehler:fehler, stand:stand, melde:melde, zielJe:zielJe, panel:panel, portalKarte:portalKarte, spiel:spiel, konfetti:konfetti, maskSvg:maskSvg, figur:{aktiv:mAktiv, laden:mLaden, waehlen:mWaehlen, anwenden:mAnwenden},
   tonAn:tonAn, erinnerungSetzen:erinnerungSetzen, _t:{platz:platz, verlauf:verlauf, alteSerie:alteSerie, serie:serie, ferien:ferien, feiertag:feiertag, woche:woche, plus:plus, schultag:schultag, key:KEY}};
 })();

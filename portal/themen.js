@@ -133,7 +133,7 @@ function wayBotSvg(st, gr, uid){
     extra = '<path d="M50 48 h6 a2 2 0 0 1 0 4 h-1 a2 2 0 0 1 0 4 h-4 a2 2 0 0 1 -2 -2 v-4 a2 2 0 0 1 1 -2 z" fill="#ffd43b"/><rect x="51.5" y="42" width="3" height="7" rx="1.5" fill="#ffd43b"/>'; }
   else { aug = '<rect x="21.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/><rect x="37.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/>';
     mund = '<path d="M26.5 41 Q32 45.5 37.5 41" stroke="'+W+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'; }
-  return '<svg viewBox="0 0 64 64" width="'+gr+'" height="'+gr+'" aria-hidden="true" class="thway-svg"><defs><linearGradient id="'+gId+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC24A"/><stop offset="1" stop-color="#1FA34A"/></linearGradient></defs>'
+  return '<svg viewBox="0 0 64 64" width="'+gr+'" height="'+gr+'" aria-hidden="true" class="thway-svg" data-kf-figur="'+st+'"><defs><linearGradient id="'+gId+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC24A"/><stop offset="1" stop-color="#1FA34A"/></linearGradient></defs>'
     + '<g fill="#1FA34A"><rect x="26.5" y="5" width="3" height="4" rx=".8"/><rect x="31" y="2.5" width="3" height="6.5" rx=".8"/><rect x="35.5" y="0" width="3" height="9" rx=".8"/></g><rect x="31" y="8.5" width="2" height="5" fill="#1FA34A"/>'
     + '<rect x="8" y="13" width="48" height="42" rx="15" fill="url(#'+gId+')"/><rect x="13" y="20.5" width="38" height="27" rx="10" fill="#14211a"/>'
     + '<path d="M17 25 Q18.5 22.5 22 22.5 H30" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>'
