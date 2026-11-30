@@ -121,16 +121,94 @@ function ringSvg(res, clickable){
   });
   return out + '</svg>';
 }
+/* KF-Bot (wie KM-50), eigene Verlaufs-ID damit mehrere Balken und das Motiv-Modul sich nicht in die Quere kommen. */
+var WAY_UID = 0;
+function wayStern(x, y, r, f){ return '<path d="M'+x+' '+(y-r)+' Q'+(x+r*.22)+' '+(y-r*.22)+' '+(x+r)+' '+y+' Q'+(x+r*.22)+' '+(y+r*.22)+' '+x+' '+(y+r)+' Q'+(x-r*.22)+' '+(y+r*.22)+' '+(x-r)+' '+y+' Q'+(x-r*.22)+' '+(y-r*.22)+' '+x+' '+(y-r)+'Z" fill="'+f+'"/>'; }
+function wayBotSvg(st, gr, uid){
+  gr = gr || 48; var W = "#fff", gId = "thwG"+uid, aug, mund, extra = "";
+  if(st === "freude"){ aug = wayStern(24, 34, 5.2, W) + wayStern(40, 34, 5.2, W); mund = '<path d="M25.5 40.5 Q32 48 38.5 40.5 Z" fill="'+W+'"/>';
+    extra = wayStern(55, 13, 3.6, "#ffd43b") + wayStern(59.5, 21, 2, "#ffd43b") + wayStern(6, 47, 2.6, "#ffd43b"); }
+  else if(st === "mut"){ aug = '<rect x="21.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/><path d="M36 35 Q40 30 44 35" stroke="'+W+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+    mund = '<path d="M26.5 41 Q32 45.5 37.5 41" stroke="'+W+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
+    extra = '<path d="M50 48 h6 a2 2 0 0 1 0 4 h-1 a2 2 0 0 1 0 4 h-4 a2 2 0 0 1 -2 -2 v-4 a2 2 0 0 1 1 -2 z" fill="#ffd43b"/><rect x="51.5" y="42" width="3" height="7" rx="1.5" fill="#ffd43b"/>'; }
+  else { aug = '<rect x="21.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/><rect x="37.5" y="29" width="5" height="10" rx="2.5" fill="'+W+'"/>';
+    mund = '<path d="M26.5 41 Q32 45.5 37.5 41" stroke="'+W+'" stroke-width="2.6" fill="none" stroke-linecap="round"/>'; }
+  return '<svg viewBox="0 0 64 64" width="'+gr+'" height="'+gr+'" aria-hidden="true" class="thway-svg"><defs><linearGradient id="'+gId+'" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6CC24A"/><stop offset="1" stop-color="#1FA34A"/></linearGradient></defs>'
+    + '<g fill="#1FA34A"><rect x="26.5" y="5" width="3" height="4" rx=".8"/><rect x="31" y="2.5" width="3" height="6.5" rx=".8"/><rect x="35.5" y="0" width="3" height="9" rx=".8"/></g><rect x="31" y="8.5" width="2" height="5" fill="#1FA34A"/>'
+    + '<rect x="8" y="13" width="48" height="42" rx="15" fill="url(#'+gId+')"/><rect x="13" y="20.5" width="38" height="27" rx="10" fill="#14211a"/>'
+    + '<path d="M17 25 Q18.5 22.5 22 22.5 H30" stroke="#fff" stroke-opacity=".22" stroke-width="2" fill="none" stroke-linecap="round"/>'
+    + '<path d="M26 57 Q32 61.5 38 57 L36.5 60.5 Q32 63 27.5 60.5 Z" fill="#1FA34A"/><circle cx="32" cy="57.6" r="1.6" fill="#6CC24A"/>'
+    + aug + mund + extra + '</svg>';
+}
+function wayConfetti(uid){
+  var F = ["#1FA34A","#6CC24A","#ffd43b","#74c0fc","#ffa94d","#ff8787","#b197fc"], h = "", i;
+  for(i = 0; i < 14; i++) h += '<i class="thway-k" style="--i:'+i+';--x:'+(68 + (i * 17) % 28)+'%;--d:'+(0.05 + (i % 6) * 0.1)+'s;--c:'+F[i % F.length]+'"></i>';
+  return '<span class="thway-konf" aria-hidden="true">'+h+'</span>';
+}
+function wayMarks(){
+  var set = {0:1, 100:1};
+  GRADE.forEach(function(g){ set[g[0]] = 1; });
+  /* Eng liegende Schwellen (75/93/100): Beschriftung auf schmalen Screens ausblenden, Strich bleibt. */
+  var tight = {20:1, 75:1, 93:1};
+  return Object.keys(set).map(Number).sort(function(a, b){ return a - b; }).map(function(m){
+    var cls = "thway-mk" + (m === 0 ? " thway-mk0" : "") + (m === 100 ? " thway-mk100" : "") + (tight[m] ? " thway-mk-sm" : "");
+    return '<i class="'+cls+'" style="left:'+m+'%"><span>'+m+' %</span></i>';
+  }).join("");
+}
+function wayWeak(res){
+  var best = null;
+  res.themen.forEach(function(t){
+    if(!t.link) return;
+    var p = t.p == null ? 101 : t.p, bp = best && best.p != null ? best.p : 101;
+    if(!best || p < bp) best = t;
+  });
+  return best;
+}
+function wayExplain(){
+  return '<p class="thway-erlaeut">Die Prozentzahl ist der gewichtete Mittelwert deiner erfassten Themen (Startwert aus Diagnose oder Test, falls vorhanden, plus gelöste Übungsaufgaben; KANN-Aufgaben zählen halb). Wie viele Themen erfasst sind, steht getrennt daneben und gehört nicht zur Prozentzahl.</p>';
+}
+function wayUeben(res){
+  var t = wayWeak(res);
+  if(!t) return "";
+  return '<p><a class="thway-ueben" href="'+esc(t.link)+'">Gezielt weiterüben</a> in <b>'+esc(t.name)+'</b>.</p>';
+}
+function wayBar(g){
+  var p = g.p == null ? 0 : Math.max(0, Math.min(100, +g.p || 0));
+  var has = !(g.p == null || g.n === 0);
+  var uid = String(++WAY_UID);
+  var pose = p >= 100 ? "freude" : (g.c === "g" ? "freude" : (has ? "mut" : "neutral"));
+  var label = p + " %";
+  var aria = !has ? "noch keine Daten, 0 Prozent" : (p + " Prozent, gewichteter Mittelwert der erfassten Themen");
+  return '<div class="thway-path'+(p >= 100 ? " thway-done" : "")+(has ? "" : " thway-leer")+'">'
+    + '<div class="thway-main">'
+    + '<div class="thway-botslot" aria-hidden="true">'
+    + '<span class="thway-bot thway-'+pose+'" style="--p:'+p+'">'+wayBotSvg(pose, 48, uid)+'</span>'
+    + (p >= 100 ? wayConfetti(uid) : "")
+    + '</div>'
+    + '<div class="thway-scale">'
+    + '<div class="thway-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'" aria-valuetext="'+esc(aria)+'" aria-label="Mein Weg zur Prüfung">'
+    + '<span class="thway-fill '+g.c+'" style="--p:'+p+'"></span>'
+    + '</div>'
+    + '<span class="thway-marks" aria-hidden="true">'+wayMarks()+'</span>'
+    + '</div></div>'
+    + '<div class="thway-pct '+g.c+'"><b>'+label+'</b><span>'+(has ? g.n+" von "+g.of+" Themen erfasst" : "Noch keine Daten")+'</span></div>'
+    + '</div>';
+}
 function wayHtml(res){
   var g = res.gesamt;
-  if(g.p == null || g.n === 0) return '<p>Noch keine Daten. Sobald du Aufgaben gelöst hast (oder dein Startwert aus der Diagnose da ist), siehst du hier deinen Stand.</p>' + (g.fast.length ? '<p>Guter Start: <b>'+esc(g.fast[0].name)+'</b>.</p>' : '');
-  var h = '<div class="thway"><div class="thbig '+g.c+'">' + (g.genug ? '<b>'+g.p+' %</b><span>Stand<br><small>'+g.n+' von '+g.of+' Themen erfasst</small></span>' : '<b>'+g.n+' / '+g.of+'</b><span>Themen begonnen</span>') + '</div>'
-    + '<div>' + (g.genug ? '<p>Das entspricht etwa <b>Note '+g.note+'</b> (Richtwert nach der Prüfungs-Skala – keine Notenprognose).</p>'
-      : '<p><b>Noch zu wenig Daten</b> für einen Noten-Richtwert. Übe in mindestens 3 Themen (bisher: '+g.n+').</p>');
-  if(!g.genug){ if(g.fast.length) h += '<p>Nächster Schritt: <b>'+esc(g.fast[0].name)+'</b> – jede gelöste Aufgabe zählt.</p>'; return h + '</div></div>'; }
-  if(g.next) h += '<p>Nächste Note: <b>Note '+g.next.note+'</b> ab '+g.next.thr+' % – dir fehlen noch <b>'+g.next.gap+' Prozentpunkte</b>'+(g.next.tasks ? ', das sind ungefähr <b>'+g.next.tasks+(g.next.tasks === 1 ? ' Aufgabe' : ' Aufgaben')+'</b>' : '')+'.</p>'; else h += '<p>🏆 Du bist in der besten Notenstufe. Halte den Stand!</p>';
+  var h = '<div class="thway">' + wayBar(g) + '<div>' + wayExplain();
+  if(g.p == null || g.n === 0){
+    h += '<p>Noch keine Daten. Sobald du Aufgaben gelöst hast (oder dein Startwert aus der Diagnose da ist), siehst du hier deinen Stand.</p>'
+      + (g.fast.length ? '<p>Guter Start: <b>'+esc(g.fast[0].name)+'</b>.</p>' : '') + wayUeben(res);
+    return h + '</div></div>';
+  }
+  if(g.genug) h += '<p>Das entspricht etwa dem Richtwert <b>Note '+g.note+'</b> nach der Prüfungs-Skala (keine offizielle Note, keine Notenprognose).</p>';
+  else h += '<p><b>Noch zu wenig Daten</b> für einen Noten-Richtwert. Übe in mindestens 3 Themen (bisher: '+g.n+').</p>';
+  if(!g.genug){ if(g.fast.length) h += '<p>Nächster Schritt: <b>'+esc(g.fast[0].name)+'</b> – jede gelöste Aufgabe zählt.</p>'; return h + wayUeben(res) + '</div></div>'; }
+  if(g.next) h += '<p>Nächster Richtwert: <b>Note '+g.next.note+'</b> ab '+g.next.thr+' % – dir fehlen noch <b>'+g.next.gap+' Prozentpunkte</b>'+(g.next.tasks ? ', das sind ungefähr <b>'+g.next.tasks+(g.next.tasks === 1 ? ' Aufgabe' : ' Aufgaben')+'</b>' : '')+'.</p>';
+  else h += '<p>🏆 Du bist in der besten Notenstufe. Halte dieses Niveau!</p>';
   if(g.fast.length) h += '<p>Schnellste Punkte: ' + g.fast.map(function(f){ return '<b>'+esc(f.name)+'</b> (jede Aufgabe ≈ +'+(Math.round(f.per*10)/10).toString().replace(".", ",")+' %)'; }).join(" und ") + '.</p>';
-  return h + '</div></div>';
+  return h + wayUeben(res) + '</div></div>';
 }
 function teacherCell(t){ return '<td class="thc '+t.c+'" title="'+esc(t.name)+'">'+(t.p == null ? "" : t.p)+'</td>'; }
 function teacherTable(list){
@@ -148,7 +226,8 @@ function detailHtml(text){ var res = compute(fromText(text)); return '<h3>Prüfu
 var CSS = ".thrw{list-style:none;margin:.2rem 0;padding:.3rem .5rem;border-radius:10px;background:#f8f9fa;display:block}.thrw a,.thrw>span:first-child{display:grid;grid-template-columns:minmax(150px,1.2fr) 2fr 3.2em;gap:.6rem;align-items:center;color:inherit;text-decoration:none}"
   + ".thrw a:hover{background:#edf2ff;border-radius:8px}.thrw small{display:block;color:#6c757d;font-size:.78rem;margin:.1rem 0 0 0}.thn{font-weight:600}.thb{display:block;height:12px;background:#e9ecef;border-radius:99px;overflow:hidden}.thb i{display:block;height:100%;border-radius:99px;background:#adb5bd}"
   + ".thrw.r .thb i{background:#e03131}.thrw.y .thb i{background:#f2b01e}.thrw.g .thb i{background:#2f9e44}.thp{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.thl{padding:0;margin:.4rem 0}"
-  + ".thway{display:flex;gap:1rem;align-items:flex-start;flex-wrap:wrap;background:#f1f3f5;border-radius:12px;padding:.7rem .9rem;margin:.4rem 0}.thway p{margin:.25rem 0}.thbig{flex:none;text-align:center;border-radius:14px;padding:.5rem .9rem;color:#fff;background:#adb5bd}.thbig b{display:block;font-size:2rem;line-height:1.1}.thbig span{font-size:.8rem}.thbig.r{background:#e03131}.thbig.y{background:#f2b01e;color:#212529}.thbig.g{background:#2f9e44}"
+  + ".thway{display:flex;flex-direction:column;gap:.55rem;background:#f1f3f5;border-radius:16px;padding:.85rem 1rem .9rem;margin:.4rem 0}.thway p{margin:.25rem 0}.thbig{flex:none;text-align:center;border-radius:14px;padding:.5rem .9rem;color:#fff;background:#adb5bd}.thbig b{display:block;font-size:2rem;line-height:1.1}.thbig span{font-size:.8rem}.thbig.r{background:#e03131}.thbig.y{background:#f2b01e;color:#212529}.thbig.g{background:#2f9e44}"
+  + ".thway-path{display:flex;align-items:center;gap:.75rem;width:100%}.thway-main{flex:1;min-width:0;position:relative;padding:0 24px 16px}.thway-botslot{position:relative;height:46px;margin:0 -24px -10px}.thway-bot{position:absolute;bottom:-2px;left:calc(24px + (100% - 48px)*var(--p,0)/100);width:48px;height:48px;margin:0;transform:translateX(-50%);transform-origin:50% 100%;z-index:2;filter:drop-shadow(0 2px 3px #0003)}.thway-bot .thway-svg{display:block;width:48px;height:48px}.thway-row{display:flex;align-items:center;gap:.75rem}.thway-scale{position:relative}.thway-track{position:relative;height:18px;background:#e9ecef;border-radius:99px;box-shadow:inset 0 1px 2px #0001;overflow:hidden}.thway-fill{display:block;height:100%;width:min(100%,calc(var(--p,0)*1%));max-width:100%;box-sizing:border-box;border-radius:99px;background:linear-gradient(90deg,#868e96,#adb5bd);box-shadow:inset 0 -1px 0 #0001}.thway-fill.r{background:linear-gradient(90deg,#fa5252,#e03131)}.thway-fill.y{background:linear-gradient(90deg,#ffd43b,#f2b01e)}.thway-fill.g{background:linear-gradient(90deg,#6CC24A,#1FA34A)}.thway-marks{position:absolute;inset:0;pointer-events:none;overflow:visible}.thway-mk{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:#fff;border-radius:2px;box-shadow:0 0 0 1px #00000014;opacity:.9}.thway-mk span{position:absolute;top:100%;left:50%;transform:translate(-50%,2px);font:600 9px/1 system-ui,sans-serif;color:#868e96;font-variant-numeric:tabular-nums;white-space:nowrap}.thway-mk0{margin-left:0}.thway-mk0 span{left:0;transform:translate(0,2px)}.thway-mk100{margin-left:-2px}.thway-mk100 span{left:0;transform:translate(-100%,2px)}.thway-pct{flex:none;text-align:center;min-width:4.6em;margin-bottom:14px;padding:.2rem .55rem .3rem;border-radius:12px;background:#adb5bd;color:#fff}.thway-pct b{display:block;font-size:1.65rem;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.thway-pct span{display:block;font-size:.68rem;line-height:1.2;opacity:.95;max-width:7.5em}.thway-pct.r{background:#e03131}.thway-pct.y{background:#f2b01e;color:#212529}.thway-pct.g{background:#1FA34A}.thway-konf{position:absolute;inset:0;overflow:visible;pointer-events:none}.thway-k{position:absolute;bottom:14px;left:var(--x);width:9px;height:6px;border-radius:1.5px;background:var(--c);opacity:0}@keyframes thwayFill{from{width:0}to{width:min(100%,calc(var(--p,0)*1%))}}@keyframes thwayWalk{from{left:24px}to{left:calc(24px + (100% - 48px)*var(--p,0)/100)}}@keyframes thwayHop{0%,100%{transform:translateX(-50%) translateY(0)}40%{transform:translateX(-50%) translateY(-5px)}70%{transform:translateX(-50%) translateY(-1px)}}@keyframes thwayPop{0%{transform:translateX(-50%) scale(.9)}40%{transform:translateX(-50%) scale(1.12)}70%{transform:translateX(-50%) scale(.98)}100%{transform:translateX(-50%) scale(1)}}@keyframes thwayKonf{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(calc((var(--i) - 6)*7px),-46px) rotate(200deg)}}.thway-path:not(.thway-leer) .thway-fill{animation:thwayFill .9s ease-out both}.thway-path:not(.thway-leer) .thway-bot{animation:thwayWalk .9s ease-out both, thwayHop .9s ease-out both}.thway-done .thway-bot{animation:thwayWalk .9s ease-out both, thwayPop .7s .85s ease-out both}.thway-done .thway-k{animation:thwayKonf 1.1s var(--d,0s) ease-out both}@media (prefers-reduced-motion:reduce){.thway-fill,.thway-bot,.thway-k{animation:none!important}.thway-fill{width:min(100%,calc(var(--p,0)*1%));max-width:100%}.thway-bot{left:calc(24px + (100% - 48px)*var(--p,0)/100);transform:translateX(-50%)}.thway-k{display:none}}.thway-erlaeut{margin:.15rem 0 .35rem;color:#495057;font-size:.8rem;line-height:1.35}.thway-ueben{display:inline-block;margin:.1rem .35rem .1rem 0;padding:.28rem .75rem;border-radius:99px;background:#1FA34A;color:#fff;font-weight:700;font-size:.88rem;text-decoration:none}.thway-ueben:hover,.thway-ueben:focus{background:#178a3e;color:#fff}@media (max-width:520px){.thway{padding:.7rem .7rem .85rem}.thway-pct b{font-size:1.4rem}.thway-row{gap:.5rem}.thway-mk-sm span{display:none}.thway-erlaeut{font-size:.75rem}}"
   + ".thtab{border-collapse:collapse}.thtab th,.thtab td{padding:.25rem .45rem;border-bottom:1px solid #e9ecef}.thc{text-align:center;font-weight:700;min-width:2.3rem}.thc.g{background:#d3f9d8}.thc.y{background:#fff3bf}.thc.r{background:#ffe3e3}.thc.n{background:#f1f3f5;color:#868e96}.thavg td{background:#f8f9fa}"
   + "#thBtn{position:fixed;right:12px;bottom:12px;z-index:8500;border:0;border-radius:999px;background:#1c3d5a;color:#fff;font:700 15px system-ui,sans-serif;padding:.65rem 1rem;box-shadow:0 4px 16px #0006;cursor:pointer}#thBtn:hover{background:#1971c2}"
   + "html:has(#thModal.on) #kfNav{display:none!important}#thModal{position:fixed;inset:0;z-index:99990;background:#000a;display:none;align-items:flex-start;justify-content:center;overflow:auto;padding:1rem;font-family:system-ui,sans-serif}#thModal.on{display:flex}#thModal .thbox{background:#fff;color:#212529;border-radius:16px;max-width:980px;width:100%;padding:1rem 1.3rem 1.4rem;box-shadow:0 10px 40px #0008}"
@@ -188,7 +267,7 @@ function ui(){
     var res = compute(fromStorage());
     m.innerHTML = '<div class="thbox"><button class="thx" type="button" aria-label="schließen">✕</button><h2>🎯 Meine Vorbereitung für die Prüfung</h2><p class="note">Realschulabschluss Mathematik am 23.04.2027. Farben: <b style="color:#e03131">rot</b> unter '+T_ROT+' %, <b style="color:#c99200">gelb</b> '+T_ROT+'–'+(T_GELB-1)+' %, <b style="color:#2f9e44">grün</b> ab '+T_GELB+' %, <b style="color:#868e96">grau</b> = noch keine Daten. Klick auf ein Thema führt zu den nächsten offenen Aufgaben.</p>'
       + '<h3 style="margin:.6rem 0 0">Mein Weg zur Prüfung</h3>'+wayHtml(res)+'<div class="thgrid"><div>'+ringSvg(res, true)+'</div><ul class="thl">'+res.themen.map(function(t){ return bar(t, true); }).join("")+'</ul></div>'
-      + (window.WOCHE ? WOCHE.mini() : '') + '<p class="note">Stand = Startwert (Diagnose/Test, falls vorhanden) + gelöste Aufgaben auf allen Selbstarbeit-Seiten (KANN-Aufgaben zählen halb). Das ist eine Orientierung, keine Note.</p></div>';
+      + (window.WOCHE ? WOCHE.mini() : '') + '<p class="note">Stand = Startwert (Diagnose/Test, falls vorhanden) + gelöste Aufgaben auf allen Selbstarbeit-Seiten (KANN-Aufgaben zählen halb). Ungefährer Stand zur Orientierung – keine offizielle Note.</p></div>';
     m.classList.add("on");
     m.querySelectorAll(".thseg.lnk").forEach(function(p){ p.addEventListener("click", function(){ var t = res.themen.filter(function(x){ return x.id === p.dataset.th; })[0]; if(t && t.link) location.href = t.link; }); });
     if (window.KFZurueck) window.KFZurueck.push(hide);
@@ -234,13 +313,13 @@ function studentViewHtml(res, opts){
   h += "<h3>Mein Weg zur Prüfung</h3>"+wayHtml(res);
   h += '<div class="thgrid"><div>'+ringSvg(res, links)+'</div><ul class="thl">'+res.themen.map(function(t){ return bar(t, links); }).join("")+"</ul></div>";
   if(opts.pool !== false) h += poolHtml(res, opts.poolLimit);
-  if(opts.foot !== false) h += '<p class="note">Stand = Startwert (Diagnose/Test, falls vorhanden) + gelöste Aufgaben auf allen Selbstarbeit-Seiten (KANN-Aufgaben zählen halb). Das ist eine Orientierung, keine Note.</p>';
+  if(opts.foot !== false) h += '<p class="note">Stand = Startwert (Diagnose/Test, falls vorhanden) + gelöste Aufgaben auf allen Selbstarbeit-Seiten (KANN-Aufgaben zählen halb). Ungefährer Stand zur Orientierung – keine offizielle Note.</p>';
   return h;
 }
 var PRINT_CSS = CSS
   + ".thpool{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.5rem;margin:.4rem 0}.thpc{background:#f8f9fa;border-radius:10px;padding:.45rem .6rem;border-left:4px solid #adb5bd}.thpc h4{margin:0 0 .25rem;font-size:.92rem;display:flex;justify-content:space-between;gap:.4rem}.thpc ul{margin:0;padding-left:1.1rem}.thpc.r{border-left-color:#e03131}.thpc.y{border-left-color:#f2b01e}.thpc.g{border-left-color:#2f9e44}.thhint{color:#6c757d;font-size:.78rem}"
   + ".thgrid{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:1rem;align-items:start}@media(max-width:720px){.thgrid{grid-template-columns:1fr}}"
-  + "@page{size:A4;margin:12mm}@media print{.no-print{display:none!important}body{background:#fff;color:#212529}.kfd-page{break-after:page;page-break-after:always}.kfd-page:last-child{break-after:auto;page-break-after:auto}.thgrid{grid-template-columns:62mm 1fr;gap:.5rem}.thsvg{max-width:62mm;max-height:62mm}.thway{padding:.45rem .6rem;gap:.6rem}.thway .thbig b{font-size:1.5rem}.kfd-head,.thway{break-inside:avoid;page-break-inside:avoid}.thl{margin:0}}";;
+  + "@page{size:A4;margin:12mm}@media print{.no-print{display:none!important}body{background:#fff;color:#212529}.kfd-page{break-after:page;page-break-after:always}.kfd-page:last-child{break-after:auto;page-break-after:auto}.thgrid{grid-template-columns:62mm 1fr;gap:.5rem}.thsvg{max-width:62mm;max-height:62mm}.thway{padding:.45rem .6rem;gap:.4rem}.thway .thbig b,.thway-pct b{font-size:1.35rem}.thway-fill,.thway-bot,.thway-k{animation:none!important}.thway-fill{width:min(100%,calc(var(--p,0)*1%))!important;max-width:100%!important}.thway-bot{left:calc(24px + (100% - 48px)*var(--p,0)/100)!important;transform:translateX(-50%)!important}.thway-konf{display:none!important}.thway-botslot{height:40px}.thway-bot,.thway-bot .thway-svg{width:40px;height:40px}.kfd-head,.thway{break-inside:avoid;page-break-inside:avoid}.thl{margin:0}}";;
 
 window.THEMEN = {merged:merged, home:home, homeHtml:homeHtml, LIST:LIST, compute:compute, fromStorage:fromStorage, fromText:fromText, fromRing:fromRing, teacherTable:teacherTable, detailHtml:detailHtml, wayHtml:wayHtml, ringSvg:ringSvg, bar:bar, studentViewHtml:studentViewHtml, poolHtml:poolHtml, CSS:CSS, PRINT_CSS:PRINT_CSS, T_ROT:T_ROT, T_GELB:T_GELB, noteOf:noteOf, cls:cls, taskTip:function(id){ return window.KFTip ? KFTip.text(id) : ""; }, tipHtml:function(id, inner){ return window.KFTip ? KFTip.html(id, inner) : String(id==null?"":id); }};
 /* Knopf nur auf Schülerseiten mit Anmeldung */
