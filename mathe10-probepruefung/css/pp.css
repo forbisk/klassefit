@@ -1,0 +1,82 @@
+/* Probeprüfung Mathe – ergänzt pf.css (gleicher KlasseFit-Look wie Prüfungsfit) */
+.ppbar{position:sticky;top:60px;z-index:7;isolation:isolate;display:flex;align-items:center;gap:12px;margin:4px 0 10px;padding:10px 14px;border-radius:18px;background:var(--bg2);border:1px solid var(--cb);box-shadow:0 8px 24px #0004;transition:background .3s,border-color .3s}
+.ppbar>div{flex:1;display:flex;flex-direction:column;line-height:1.1}.ppbar small{color:var(--mut);font-size:.78rem}
+.ppbar b{font:600 1.7rem Fredoka,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.ppbar.warn{border-color:var(--acc)}.ppbar.warn b{color:var(--acct)}.ppbar.crit{border-color:var(--bad);animation:ppPuls 1s ease-in-out infinite}.ppbar.crit b{color:var(--bad)}
+@keyframes ppPuls{50%{box-shadow:0 0 0 4px #ff547044}}
+@media (prefers-reduced-motion:reduce){.ppbar.crit{animation:none}}
+.btn.sm{padding:8px 14px;font-size:.95rem}
+.pphead h2{margin-bottom:6px}
+.ppheft{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(var(--w),.06);border:1px dashed var(--cb);font-size:.92rem}
+.pplist,.ppblock{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.ppblock>h2,.ppblock summary h2{font-size:1.25rem;margin:10px 0 2px}.ppblock h2 small{font-size:.85rem;font-weight:600}
+.ppt,.ppr{padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--cb);animation:ppIn .35s ease both}
+@keyframes ppIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ppt,.ppr{animation:none}}
+.ppth{display:flex;align-items:center;gap:10px;margin-bottom:6px}.ppth .lab{display:grid;place-items:center;min-width:32px;height:32px;padding:0 8px;border-radius:12px;background:linear-gradient(135deg,var(--pri),var(--pk));color:#fff;font:600 1rem Fredoka,sans-serif}
+.ppth .th{flex:1;color:var(--mut);font-size:.85rem}.ppth .be{margin-left:auto;font-size:.85rem;color:var(--mut)}
+.ppt .q,.ppr .q{margin:4px 0 8px;font-weight:700}
+.ppt .fig,.ppr .fig{display:block;max-width:100%;max-height:260px;margin:6px auto;color:var(--fig)}
+.pppart{margin:8px 0}.pppart .pq{display:block;font-size:.92rem;margin-bottom:4px}
+.ppf{margin:6px 0}.ppin{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.ppin>span[class^="m-"]{display:none;align-items:center;gap:6px}
+.ppf[data-m=z] .m-z,.ppf[data-m=b] .m-b,.ppf[data-m=p] .m-p{display:inline-flex}
+.ppin input{width:11rem;max-width:100%;font-size:1.1rem;padding:9px 12px}
+.ppin .unit{color:var(--mut)}
+.ppfrac{display:inline-flex;flex-direction:column;align-items:center;gap:3px}.ppfrac input{width:6.5rem;text-align:center;padding:6px 8px}.ppfrac i{display:block;width:100%;height:3px;border-radius:2px;background:var(--tx)}
+.ppin .sg{min-width:2.6rem;height:2.6rem;border-radius:12px;border:2px solid var(--cb);background:rgba(var(--w),.08);color:var(--tx);font:700 1.3rem Fredoka,sans-serif;cursor:pointer}
+.ppin .pv{width:7rem}.ppperin{position:relative;display:inline-flex;flex-direction:column}.ppperin{padding-top:7px}.ppperin:before{content:"";position:absolute;left:10px;right:10px;top:0;height:3px;border-radius:2px;background:var(--tx);z-index:1}.ppperin input{width:6.5rem}
+.ppmodes{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:6px}
+.ppmodes button{font:inherit;font-size:.8rem;padding:5px 10px;border-radius:99px;border:1px solid var(--cb);background:transparent;color:var(--mut);cursor:pointer;min-width:44px;min-height:44px;flex:0 0 auto}
+.ppmodes button.on{border-color:var(--acct);color:var(--acct)}
+.ppkeys{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:auto}.ppkeys button{min-width:44px;min-height:44px;flex:0 0 auto;font-size:1.05rem;color:var(--tx);border-radius:10px}
+.ppf[data-m=b] .ppkeys,.ppf[data-m=p] .ppkeys{display:none}
+.ppkoord{display:flex;align-items:center;flex-wrap:wrap;gap:2px;font:600 1.2rem Fredoka,sans-serif}.ppkoord input{width:5.5rem;text-align:center;font-size:1.1rem;padding:8px}
+.ppt input:disabled,.ppt button:disabled{opacity:.55;cursor:not-allowed}
+.ppend{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0}
+.ppsteps{margin:8px 0 10px 20px}.ppsteps li{margin:6px 0}
+.ppcheck{display:flex;gap:10px;align-items:flex-start;margin:14px 0 10px;font-size:.95rem}.ppcheck input{width:22px;height:22px;flex:none;margin-top:2px}
+.ppwahl .ppwr{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.ppwr label{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:14px;border:2px solid var(--cb);cursor:pointer;transition:border-color .2s,background .2s}
+.ppwr label.on{border-color:var(--acct);background:rgba(var(--w),.06)}.ppwr input{width:20px;height:20px}
+.ppw{opacity:.82}.ppw.sel{opacity:1}
+.ppmodal{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:16px;background:#0009;animation:ppIn .2s ease both}
+.ppmodal .box{max-width:440px;width:100%;padding:20px;border-radius:22px;background:var(--bg2);border:1px solid var(--cb);color:var(--tx)}
+.ppmodal h3{margin-bottom:8px}.ppmodal .row{display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap}
+.pp-toast{top:auto;bottom:24px;max-width:92vw;text-align:center}
+.pphist{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.pph{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:10px 14px;border-radius:14px;border:1px solid var(--cb);background:rgba(var(--w),.04);color:inherit;text-decoration:none}.pph span:first-child{flex:1;min-width:10rem}
+.nt{padding:2px 10px;border-radius:99px;background:rgba(var(--w),.1)}.nt.n1,.nt.n2,.ppnote.n1,.ppnote.n2{color:var(--ok)}.nt.n5,.nt.n6,.ppnote.n5,.ppnote.n6{color:var(--bad)}
+.ppnote{font:600 1.6rem Fredoka,sans-serif;margin:4px 0}.ppnote small{font-size:1rem;color:var(--mut)}
+.ppsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:12px}.ppsum>div{display:flex;flex-direction:column;padding:10px 12px;border-radius:14px;background:rgba(var(--w),.06);border:1px solid var(--cb)}
+.ppsum b{font:600 1.25rem Fredoka,sans-serif}.ppsum small{color:var(--mut);font-size:.78rem}
+.ppweak{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-top:8px}
+.ppw1{display:flex;flex-direction:column;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--cb);border-left:5px solid var(--c);color:inherit;text-decoration:none}.ppw1 small{color:var(--mut)}
+.ppr.ok{border-left:5px solid var(--ok)}.ppr.teil{border-left:5px solid var(--acc)}.ppr.bad{border-left:5px solid var(--bad)}.ppr.nb{border-left:5px solid var(--cb)}
+.ppcmp{width:100%;border-collapse:collapse;font-size:.92rem;margin-top:6px}.ppcmp th{text-align:left;color:var(--mut);font-size:.8rem;font-weight:600}.ppcmp td,.ppcmp th{padding:4px 6px;border-bottom:1px solid var(--cb);vertical-align:middle}
+.ppcmp tr.n td{color:var(--mut);font-size:.85rem;border-bottom:0}
+.pploes{margin-top:8px}.pploes summary{cursor:pointer;color:var(--acct)}.pploes ol{margin:6px 0 0 20px}.pploes li{margin:3px 0}
+.ppoff summary{cursor:pointer}
+.pptab{border-collapse:collapse;margin:8px 0}.pptab td,.pptab th{padding:4px 12px;border-bottom:1px solid var(--cb);text-align:left}
+.ppfr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;font-size:.9em}.ppfr span:first-child{border-bottom:2px solid currentColor;padding:0 3px}
+.ppper{text-decoration:overline}
+@media (max-width:420px){.top b{font-size:1.05rem}.top .chip{font-size:.72rem;padding:4px 8px}.ppbar b{font-size:1.45rem}.ppin input{width:100%}.ppin>span.m-z{flex:1}.ppkeys{margin-left:0}}
+.top b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.pp-vs .top{top:44px}
+html.pp-vs .ppbar{top:104px}
+
+/* Opaque stacked sticky chrome: .top sits at 0 (or 44px in der Vorschau), timer below it.
+   A full-bleed backdrop fills the rounded-corner gaps so scrolled text cannot show through. */
+.top{background:var(--bg)}
+.ppbar:before{content:"";position:absolute;top:-8px;bottom:-8px;left:-16px;right:-16px;background:var(--bg);z-index:-1;pointer-events:none}
+
+.ppcmp td.pq{font-size:.8rem;color:var(--mut);max-width:11rem}
+
+.ppth .pprp{display:flex;align-items:center;flex:none}
+.fragen:empty{display:none}
+.ppt .fragen,.ppr .fragen{margin-top:10px}
+
+.ppt,.ppr,.pphead,.ppheft,.rp-panel{scroll-margin-top:9.5rem}
+html.pp-vs .ppt,html.pp-vs .ppr,html.pp-vs .pphead,html.pp-vs .ppheft,html.pp-vs .rp-panel{scroll-margin-top:13rem}
+
+.ppnw{white-space:nowrap}
