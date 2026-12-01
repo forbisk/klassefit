@@ -230,6 +230,7 @@
 
   function openDoc(inner, title) {
     closePrint();
+    if (window.THEMEN && THEMEN.ensureCss) THEMEN.ensureCss();
     var st = document.createElement("style");
     st.id = "kfdPrintStyle";
     st.textContent = css();

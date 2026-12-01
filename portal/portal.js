@@ -1487,8 +1487,11 @@
     if (ohneDaten.length) body.push(h("div", { class: "dsec" }, h("div", { class: "dh" }, h("b", { text: "Noch ohne Daten (" + ohneDaten.length + ")" })), h("p", { class: "muted small", text: ohneDaten.join(" · ") })));
     if (!body.length) body.push(h("p", { class: "muted", text: "Keine Daten vorhanden." }));
     if (window.KFDruck && window.THEMEN && KFDruck.hasExamView(d, st)) {
-      if (!document.getElementById("thStyle")) {
-        var ths = document.createElement("style"); ths.id = "thStyle"; ths.textContent = THEMEN.CSS + (THEMEN.PRINT_CSS || ""); document.head.appendChild(ths);
+      if (THEMEN.ensureCss) THEMEN.ensureCss();
+      else {
+        var ths = document.getElementById("thStyle");
+        if (!ths) { ths = document.createElement("style"); ths.id = "thStyle"; document.head.appendChild(ths); }
+        ths.textContent = THEMEN.CSS || "";
       }
       var exam = h("div", { class: "kfd-exam dsec" }); exam.innerHTML = KFDruck.detailExamHtml(d, st); body.unshift(exam);
     }
