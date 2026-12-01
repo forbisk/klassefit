@@ -96,7 +96,13 @@ function compute(src){
     if(g.next){ var need = g.next.gap, cnt = 0; for(var j = 0; j < gains.length && need > 0; j++){ var take = Math.min(gains[j].left, Math.ceil(need / gains[j].per)); cnt += take; need -= take * gains[j].per; }
       g.next.tasks = need > 0 ? null : cnt; }
   }
-  th.forEach(function(t){ var f = t.left[0]; t.link = f ? (f.legacy ? "../" + f.site + "/" : "../" + f.site + "/#" + f.id) : null; });
+  /* 01.12.2026: Prüfungsthema ssk übt auf Trigonometrie Teil 2.
+     mathe10-ssk-selbst bleibt für den vorhandenen Stand (nicht verschoben) und die Lehreransicht. */
+  var UEBEN = {ssk: "mathe10-trigonometrie-teil2-selbst"};
+  th.forEach(function(t){
+    var f = t.left[0]; t.link = f ? (f.legacy ? "../" + f.site + "/" : "../" + f.site + "/#" + f.id) : null;
+    if(UEBEN[t.id] && (t.link || t.hasTasks)) t.link = "../" + UEBEN[t.id] + "/";
+  });
   return {themen:th, gesamt:g};
 }
 

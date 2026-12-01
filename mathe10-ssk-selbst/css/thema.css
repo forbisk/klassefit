@@ -12,3 +12,12 @@ svg.fig.sk{max-width:560px;width:100%;height:auto}
 /* 29.11.2026 (KI-Review 18): Themen-Band wie in Teil 2 formatiert (war unformatierter Text) */
 .teil2-band{background:#0e7490;color:#fff;font-weight:800;text-align:center;padding:.35rem .6rem;font-size:.95rem;letter-spacing:.02em}
 html[style*="--kfnav-w"] .teil2-band{padding-left:calc(var(--kfnav-w,0px) + 14px);padding-right:calc(var(--kfnav-w,0px) + 14px);min-height:calc(var(--kfnav-h,0px) + 16px);display:flex;align-items:center;justify-content:center}
+/* 01.12.2026: Hinweis auf die Hauptseite Trigonometrie Teil 2 */
+.ssk-dup-hinweis{margin:0;padding:.55rem .8rem;background:#eef6ff;color:#1b2536;font:600 .9rem/1.4 system-ui,sans-serif;text-align:center}
+.ssk-dup-hinweis a{color:#0b6e63;font-weight:800}
+html[style*="--kfnav-w"] .ssk-dup-hinweis{padding-left:calc(var(--kfnav-w,0px) + 14px);padding-right:calc(var(--kfnav-w,0px) + 14px)}
+/* Im Anmelde-Overlay nur die Kopie in #slxLogin zeigen */
+html.slx-locked body > #ssk-dup-hinweis{display:none!important}
+html.slx-locked #slxLogin{padding-top:4.6rem;box-sizing:border-box}
+#ssk-dup-hinweis-login{margin:0;padding:.55rem .8rem;background:#eef6ff;color:#1b2536;font:600 .9rem/1.4 system-ui,sans-serif;text-align:center}
+#ssk-dup-hinweis-login a{color:#0b6e63;font-weight:800}

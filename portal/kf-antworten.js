@@ -17,7 +17,7 @@ var ANDERE = {   /* Präfix der Aufgaben-ID bzw. Seite -> [Ordner, Anzeigename] 
   trig:["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"], "trigonometrie-selbst":["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"],
   trig2:["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"], "trigonometrie-teil2-selbst":["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"],
   sinfkt:["mathe10-sinusfunktion-selbst","Sinusfunktion – Selbstlernen"], "sinusfunktion-selbst":["mathe10-sinusfunktion-selbst","Sinusfunktion – Selbstlernen"],
-  ssk:["mathe10-ssk-selbst","Sinussatz, Kosinussatz, Flächensatz – Selbstlernen"], "ssk-selbst":["mathe10-ssk-selbst","Sinussatz, Kosinussatz, Flächensatz – Selbstlernen"],
+  ssk:["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"], "ssk-selbst":["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"],
   koerp:["mathe10-koerper-selbst","Körper: Volumen und Oberfläche – Selbstlernen"], "koerper-selbst":["mathe10-koerper-selbst","Körper: Volumen und Oberfläche – Selbstlernen"],
   quad:["mathe10-quadratik-selbst","Quadratische Funktionen und Gleichungen – Selbstlernen"], "quadratik-selbst":["mathe10-quadratik-selbst","Quadratische Funktionen und Gleichungen – Selbstlernen"],
   teil1:["mathe10-teil1-selbst","Prüfung Teil 1: ohne Taschenrechner – Selbstlernen"], "teil1-selbst":["mathe10-teil1-selbst","Prüfung Teil 1: ohne Taschenrechner – Selbstlernen"],

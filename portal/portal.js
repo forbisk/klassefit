@@ -292,7 +292,7 @@
     };
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
       onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
-    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), s.eigenerLogin && h("span", { class: "tag lg", text: "eigener Login" }), s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
+    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), s.eigenerLogin && h("span", { class: "tag lg", text: "eigener Login" }), s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isSskDuplikat(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
       !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }));
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
@@ -452,9 +452,17 @@
   /* Teile eines Themas (29.11.2026): gleiche Inhalte (z. B. „Trigonometrie Teil 2“ und „Sinussatz, Kosinussatz, Flächensatz“) landen im selben Teil;
      innerhalb eines Teils erst Folien, dann Üben; bei zwei Fassungen derselben Art steht die neuere (höhere Sortierung) oben, die ältere ist markiert. */
   var TEILE = [
-    [/sinussatz|kosinussatz|fl(ä|ae)chensatz|trigonometrie\s+teil\s*2/i, "Sinussatz, Kosinussatz, Flächensatz"],
+    [/trigonometrie\s+teil\s*2/i, "Trigonometrie Teil 2"],
+    [/sinussatz|kosinussatz|fl(ä|ae)chensatz/i, "Sinussatz, Kosinussatz, Flächensatz"],
     [/sinusfunktion/i, "Sinusfunktion"],
     [/trigonometrie/i, "Sinus, Kosinus, Tangens"]];
+  /* 01.12.2026: KM-47-Seiten „Sinussatz, Kosinussatz, Flächensatz“ sind Duplikate von Trigonometrie Teil 2.
+     Für Schüler aus dem Menü ausblenden (URL und Fortschritt bleiben). Lehrkraft/Vorschau behält beide, markiert als Duplikat. */
+  function isSskDuplikat(s) {
+    var txt = (s.titel || "") + " " + (s.untertitel || "");
+    if (/trigonometrie\s+teil\s*2/i.test(txt)) return false;
+    return /sinussatz|kosinussatz|fl(ä|ae)chensatz/i.test(txt);
+  }
   function teilName(s) {   // nur ausdrücklich bekannte Teile (TEILE); sonst "" → normales Untermenü nach Art
     var t = s.titel || "", u = s.untertitel || "", i;
     for (i = 0; i < TEILE.length; i++) if (TEILE[i][0].test(t)) return TEILE[i][1];
@@ -595,6 +603,7 @@
   function eigeneStufeGet() { var v = lsGet(LS_STUFE); return v && S.sess && String(v.u || "").toLowerCase() === String(S.sess.benutzer || "").toLowerCase() ? v.s : 0; }
   function eigeneStufeSet(n) { if (S.sess) lsSet(LS_STUFE, { u: S.sess.benutzer, s: n }); }
   function studentMenu(all) {
+    if (!(S.sess && S.sess.rolle === "lehrer")) all = (all || []).filter(function (s) { return !isSskDuplikat(s); });
     var box = h("div", { class: "smenu" });
     if (S.thema === "__ha") { var hb = haAnsicht(all, "‹ Zurück"); immerDabei(all).forEach(function (x) { hb.appendChild(x); }); return hb; }
     var rest = all.filter(function (s) { return s.art !== "test" && !hauptOf(s) && !isHA(s) && !isWerkzeug(s) && !isTeil1(s); });
@@ -865,6 +874,7 @@
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material, z = svZelle(s.key);
     var href = okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" + (isTest && z && /^[A-E]$/.test(z.gruppe) ? "&gruppe=" + z.gruppe : "") : "") : "#";
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), s.eigenerLogin && h("span", { class: "tag lg", text: "eigener Login" }),
+      isSskDuplikat(s) && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }),
       z && z.pct != null ? h("span", { class: "tag sv-pc", title: "Fortschritt laut Dashboard (nur für dich sichtbar)", text: "📊 " + Math.round(z.pct) + " %" + (z.note ? " · Note " + z.note : "") }) : null);
     return h("a", { class: "card glass", href: href, target: "_blank", rel: "noopener" },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
