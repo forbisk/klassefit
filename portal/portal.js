@@ -292,7 +292,7 @@
     };
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
       onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
-    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), s.eigenerLogin && h("span", { class: "tag lg", text: "eigener Login" }), s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isSskDuplikat(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
+    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69 (01.12.2026): Hinweis „eigener Login“ entfällt – die Portal-Sitzung gilt auf allen Unterseiten (kein zweites Anmelden). Das Registry-Feld bleibt unangetastet. */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
       !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }));
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
@@ -330,7 +330,7 @@
     ["koerper", "Körper", "📦", /k(ö|oe)rper|volumen und oberfl(ä|ae)che/i],
     ["teil1", "Prüfung Teil 1: ohne Taschenrechner", "✏️", /pr(ü|ue)fung\s*teil\s*1|rechnen ohne hilfsmittel|ohne taschenrechner|pflichtteil\s*1/i],
     ["pruefungswissen", "Prüfungswissen", "🗂️", /merkkarten|realschulabschluss|diagnosetest/i],
-    ["terme", "Terme & binomische Formeln", "🧩", /terme|binomisch/i],
+    ["terme", "Terme & binomische Formeln", "🧩", /terme|binomisch|ausmultiplizieren\s+und\s+ausklammern/i],
     ["quadratisch", "Quadratische Funktionen", "📈", /quadratisch/i],
     ["gleichungen", "Gleichungen lösen", "⚖️", /gleichungen/i],
     ["rationale", "Rationale Zahlen", "➗", /rationale\s+zahlen|multiplizieren\s+und\s+dividieren/i],
@@ -407,16 +407,25 @@
     thema.seiten.sort(function (a, b) { return ((ROLLE[a.art] || [3])[0] - (ROLLE[b.art] || [3])[0]) || ((+a.sort || 0) - (+b.sort || 0)); });
     return thema;
   }
+  /* KM-67b: Probeprüfung gehört unter Prüfungsvorbereitung, nicht als Kachel „Prüfungswissen“
+     (ihr Untertitel enthält „Realschulabschluss“, was sonst themaOf trifft). */
+  function isProbepruefung(s) {
+    if (!s || s.art === "test" || hauptOf(s) || isHA(s) || isWerkzeug(s) || isTeil1(s)) return false;
+    return /probepr(ü|ue)fung/i.test(s.titel || "");
+  }
   function pruefVorbKarten(list, lehrer) {
-    if (!hatTeil1(list)) return null;
     var cards = [];
     var pf = (list || []).filter(function (x) { return hauptOf(x) === "pruefungsfit" && x.art !== "test"; })[0];
-    if (pf) {
+    var t1 = teil1Thema(list, lehrer);
+    var pp = (list || []).filter(isProbepruefung).sort(function (a, b) { return (+a.sort || 0) - (+b.sort || 0); });
+    if (!t1 && !pp.length) return null;
+    /* Prüfungsfit bleibt im Schnellzugriff; nur neben Teil 1 noch einmal in diesem Block (wie bisher). */
+    if (pf && t1) {
       var c = card(pf); c.classList.add("hauptcard"); c.setAttribute("data-haupt", "pruefungsfit");
       var ic = c.querySelector(".ico"); if (ic) { ic.textContent = "🏁"; ic.className = "ico haupt-pruefungsfit"; }
       cards.push(c);
     }
-    var t1 = teil1Thema(list, lehrer);
+    pp.forEach(function (s) { var k = card(s); k.classList.add("hauptcard"); cards.push(k); });
     if (t1) {
       var k = t1.seiten.length === 1 ? card(t1.seiten[0]) : (lehrer ? themaKarteT(t1) : themaKarte(t1));
       k.classList.add("hauptcard");
@@ -449,13 +458,22 @@
     });
     return out;
   }
-  /* Teile eines Themas (29.11.2026): gleiche Inhalte (z. B. „Trigonometrie Teil 2“ und „Sinussatz, Kosinussatz, Flächensatz“) landen im selben Teil;
-     innerhalb eines Teils erst Folien, dann Üben; bei zwei Fassungen derselben Art steht die neuere (höhere Sortierung) oben, die ältere ist markiert. */
+  /* Teile eines Themas (29.11.2026, vereinheitlicht KM-67 01.12.2026): ALLE Themen mit mehr als einer Seite zeigen dasselbe Format wie Trigonometrie –
+     je Teil „Folien“ und „Üben“ nebeneinander, einheitliche Tags. Teilnamen kommen aus TEILE (Titel/Untertitel); Seiten ohne Teilnamen bilden einen
+     eigenen unbenannten Teil (bei nur einem Teil ohne Überschrift). Gibt es in einem Teil mehrere Seiten derselben Art, trägt jede ihren echten
+     Seitennamen („Üben – …“); die frühere Altersmarkierung ist entfernt (KM-67). */
   var TEILE = [
+    /* KM-67 (01.12.2026): Ähnlichkeit – drei verschiedene Teile mit echten Namen (keine Altersmarkierung). */
+    [/selbstlernen\s+(ä|ae)hnlichkeit/i, "Module 0–5"],
+    [/wiederholung\s+(ä|ae)hnlichkeit/i, "Wiederholung"],
+    [/(ä|ae)hnlichkeit.*abschluss/i, "Abschluss: Fläche, Volumen, Prüfung"],
     [/trigonometrie\s+teil\s*2/i, "Trigonometrie Teil 2"],
     [/sinussatz|kosinussatz|fl(ä|ae)chensatz/i, "Sinussatz, Kosinussatz, Flächensatz"],
     [/sinusfunktion/i, "Sinusfunktion"],
-    [/trigonometrie/i, "Sinus, Kosinus, Tangens"]];
+    [/trigonometrie/i, "Sinus, Kosinus, Tangens"],
+    /* KM-67b: 8g Ausmultiplizieren/Ausklammern ist ein Teil unter „Terme & binomische Formeln“, kein eigenes Thema. */
+    [/terme|binomisch/i, "Terme & binomische Formeln"],
+    [/ausmultiplizieren\s+und\s+ausklammern/i, "Ausmultiplizieren und Ausklammern"]];
   /* 01.12.2026: KM-47-Seiten „Sinussatz, Kosinussatz, Flächensatz“ sind Duplikate von Trigonometrie Teil 2.
      Für Schüler aus dem Menü ausblenden (URL und Fortschritt bleiben). Lehrkraft/Vorschau behält beide, markiert als Duplikat. */
   function isSskDuplikat(s) {
@@ -463,36 +481,55 @@
     if (/trigonometrie\s+teil\s*2/i.test(txt)) return false;
     return /sinussatz|kosinussatz|fl(ä|ae)chensatz/i.test(txt);
   }
-  function teilName(s) {   // nur ausdrücklich bekannte Teile (TEILE); sonst "" → normales Untermenü nach Art
+  /* KM-67b (01.12.2026): ältere 9g-Selbstlernseite „Mathe 9 – Selbstlernen (Gymnasium)“ ist Dublette
+     von „Selbstarbeit Quadratische Funktionen“. Für Schüler aus dem Menü ausblenden (URL und Fortschritt bleiben). */
+  function isMathe9GymnasiumDuplikat(s) {
+    return /mathe\s*9\s*[–\-—]\s*selbstlernen\s*\(\s*gymnasium\s*\)/i.test(s.titel || "");
+  }
+  function isDuplikatVersteckt(s) { return isSskDuplikat(s) || isMathe9GymnasiumDuplikat(s); }
+  function teilName(s) {   // Teilname aus TEILE; sonst "" (unbenannter Teil)
     var t = s.titel || "", u = s.untertitel || "", i;
     for (i = 0; i < TEILE.length; i++) if (TEILE[i][0].test(t)) return TEILE[i][1];
     for (i = 0; i < TEILE.length; i++) if (TEILE[i][0].test(u)) return TEILE[i][1];
     return "";
   }
-  function hatTeile(seiten) { return seiten.length > 1 && seiten.every(function (s) { return !!teilName(s); }); }
+  function hatTeile(seiten) { return seiten.length > 1; }
   function rolleNr(s) { return (ROLLE[s.art] || [3])[0]; }
   function teileListe(seiten) {
     var by = {}, out = [];
     seiten.forEach(function (s) { var n = teilName(s); if (!by[n]) { by[n] = { titel: n, seiten: [], sort: 1e9 }; out.push(by[n]); } by[n].seiten.push(s); by[n].sort = Math.min(by[n].sort, +s.sort || 0); });
     out.forEach(function (tl) {
-      tl.seiten.sort(function (a, b) { return (rolleNr(a) - rolleNr(b)) || ((+b.sort || 0) - (+a.sort || 0)); });
-      var seen = {}; tl.seiten.forEach(function (s) { var r = rolleNr(s); s.__aelter = !!seen[r]; seen[r] = 1; });
+      tl.seiten.sort(function (a, b) { return (rolleNr(a) - rolleNr(b)) || ((+a.sort || 0) - (+b.sort || 0)); });
+      var cnt = {}; tl.seiten.forEach(function (s) { var r = TEIL_TAG[s.art] || "x"; cnt[r] = (cnt[r] || 0) + 1; });
+      tl.seiten.forEach(function (s) { s.__mehrere = cnt[TEIL_TAG[s.art] || "x"] > 1; });   // mehrere Seiten derselben Art im Teil → echter Seitenname
     });
-    out.sort(function (a, b) { return a.sort - b.sort; });
+    out.forEach(function (tl) { tl.ord = tl.titel === "" ? 2 : (tl.titel === "Wiederholung" ? 1 : 0); });   // Wiederholung hinter den Lernteilen, unbenannter Teil ganz zuletzt
+    out.sort(function (a, b) { return (a.ord - b.ord) || (a.sort - b.sort); });   // unbenannter Teil („Weiteres“) zuletzt, wenn es benannte gibt
     return out;
   }
   var TEIL_TAG = { material: "Folien", folien: "Folien", selbstlernen: "Üben", mission: "Üben", hausaufgabe: "Üben", karten: "Karten", tool: "Werkzeug" };
+  function seitenBasis(s) {   // echter Seitenname ohne Vorsilbe „Folien/Selbstarbeit/…“ und ohne Klammerzusatz „(Selbstarbeit)“
+    var b = String(s.titel || "").replace(/^(folien|selbstarbeit|selbstlernen|wiederholung|missionen)\s+/i, "").replace(/\s*\((selbstarbeit|selbstlernen)\)\s*$/i, "").trim();
+    return b || String(s.titel || "");
+  }
+  function ueberName(s) {   // Standardname der Üben-Karte nach Art der Seite
+    var t = s.titel || "";
+    if (/^\s*selbstlernen\b/i.test(t)) return "Üben (Selbstlernen)";
+    if (/^\s*wiederholung\b/i.test(t)) return "Üben (Wiederholung)";
+    if (s.art === "mission") return "Üben (Missionen)";
+    return "Üben (Selbstarbeit)";
+  }
   function teilKarte(s, umbenennen) {
     var c = card(s), tags = c.querySelector(".tags"), first = tags && tags.querySelector(".tag");
     var rolle = TEIL_TAG[s.art];
     if (first && rolle) first.textContent = rolle;
-    if (umbenennen && (rolle === "Folien" || rolle === "Üben")) {   // einheitliche Namen: „Folien“ / „Üben (Selbstarbeit)“; ältere Fassung behält ihren Namen als Zusatz
+    if (umbenennen && (rolle === "Folien" || rolle === "Üben")) {   // einheitliche Namen: „Folien“ / „Üben (…)“; bei mehreren Seiten derselben Art im Teil der echte Seitenname
       var tt = c.querySelector(".t"), ic = c.querySelector(".ico");
-      var basis = String(s.titel || "").replace(/^(folien|selbstarbeit|selbstlernen)\s+/i, "").replace(/\s*\((selbstarbeit|selbstlernen)\)\s*$/i, "");
-      if (tt) tt.textContent = (rolle === "Folien" ? "Folien" : "Üben (Selbstarbeit)") + (s.__aelter ? " – " + basis : "");
+      var name = rolle === "Folien" ? "Folien" : ueberName(s);
+      if (s.__mehrere) name = (rolle === "Folien" ? "Folien" : "Üben") + " – " + seitenBasis(s);
+      if (tt) tt.textContent = name;
       if (ic && !ic.classList.contains("test")) ic.textContent = rolle === "Folien" ? "🎞️" : "🧠";
     }
-    if (s.__aelter && tags) tags.appendChild(h("span", { class: "tag alt", text: "ältere Fassung" }));
     return c;
   }
   function oeffneThema(id) {
@@ -501,11 +538,11 @@
   }
   function schliesseThema() { if (window.KFZurueck) { try { window.KFZurueck.pop(); } catch (e) {} } S.thema = ""; render(); }
   /* ---------- Hausaufgaben (09.11.2026) ----------
-     Eine Seite gilt als Hausaufgabe, wenn im Blatt „Seiten“ Art = „hausaufgabe“ ist ODER der Titel mit „Hausaufgabe“ beginnt.
+     Eine Seite gilt als Hausaufgabe, wenn im Blatt „Seiten“ Art = „hausaufgabe“ ist ODER der Titel mit „Hausaufgabe“ oder „(Test)berichtigung“ beginnt (KM-67b: Testberichtigung Ähnlichkeit, ohne Änderung der Art in der Tabelle).
      Klassen/Sichtbarkeit wie bei allen Seiten (Server). Reihenfolge: offene zuerst, neueste (höchste „Sortierung“) oben; die oberste offene = „Aktuell“.
      Fälligkeit optional im Untertitel oder Titel: „bis 13.11.“, „bis Fr 13.11.2026“, „fällig am 13.11.“ (nach dem Tag gilt sie als „früher“). */
   var WT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
-  function isHA(s) { return s && s.art !== "test" && (String(s.art || "").toLowerCase() === "hausaufgabe" || /^\s*hausaufgabe/i.test(s.titel || "")); }
+  function isHA(s) { return s && s.art !== "test" && (String(s.art || "").toLowerCase() === "hausaufgabe" || /^\s*hausaufgabe/i.test(s.titel || "") || /^\s*(test)?berichtigung\b/i.test(s.titel || "")); }
   function haFaellig(s) {
     var m = /(?:bis|f(?:ä|ae)llig(?:\s+am)?|abgabe(?:\s+am)?)\s*(?:(?:mo|di|mi|do|fr|sa|so)\.?,?\s*)?(\d{1,2})\.\s?(\d{1,2})\.(\d{2,4})?/i.exec((s.untertitel || "") + " " + (s.titel || ""));
     if (!m) return null;
@@ -603,10 +640,10 @@
   function eigeneStufeGet() { var v = lsGet(LS_STUFE); return v && S.sess && String(v.u || "").toLowerCase() === String(S.sess.benutzer || "").toLowerCase() ? v.s : 0; }
   function eigeneStufeSet(n) { if (S.sess) lsSet(LS_STUFE, { u: S.sess.benutzer, s: n }); }
   function studentMenu(all) {
-    if (!(S.sess && S.sess.rolle === "lehrer")) all = (all || []).filter(function (s) { return !isSskDuplikat(s); });
+    if (!(S.sess && S.sess.rolle === "lehrer")) all = (all || []).filter(function (s) { return !isDuplikatVersteckt(s); });
     var box = h("div", { class: "smenu" });
     if (S.thema === "__ha") { var hb = haAnsicht(all, "‹ Zurück"); immerDabei(all).forEach(function (x) { hb.appendChild(x); }); return hb; }
-    var rest = all.filter(function (s) { return s.art !== "test" && !hauptOf(s) && !isHA(s) && !isWerkzeug(s) && !isTeil1(s); });
+    var rest = all.filter(function (s) { return s.art !== "test" && !hauptOf(s) && !isHA(s) && !isWerkzeug(s) && !isTeil1(s) && !isProbepruefung(s); });
     var tests = all.filter(function (s) { return s.art === "test"; });
     var themen = themenListe(rest);
     var t1 = teil1Thema(all, false);
@@ -622,14 +659,13 @@
       /* 29.11.2026 (KI-Review 21): Untermenü nach Teilen – je Teil „Folien“ und „Üben“ nebeneinander, einheitliche Tags,
          keine globalen Blöcke (Lücken, Prüfungsfit, Prüfung Teil 1, Merkkarten stehen nur im Hauptmenü). */
       if (hatTeile(offen.seiten)) {
-        teileListe(offen.seiten).forEach(function (tl) {
-          box.appendChild(h("h2", { class: "teil-kopf", text: tl.titel }));
+        var tlist = teileListe(offen.seiten), mehrTeile = tlist.length > 1;
+        tlist.forEach(function (tl) {
+          if (mehrTeile) box.appendChild(h("h2", { class: "teil-kopf", text: tl.titel || "Weiteres" }));
           box.appendChild(h("div", { class: "list" }, tl.seiten.map(function (s) { return teilKarte(s, true); })));
         });
       } else {
-        var grp = {}, ord = [];
-        offen.seiten.forEach(function (s) { var r = (ROLLE[s.art] || [3, "Weiteres"])[1]; if (!grp[r]) { grp[r] = []; ord.push(r); } grp[r].push(s); });
-        ord.forEach(function (r) { box.appendChild(h("h2", { text: r })); box.appendChild(h("div", { class: "list" }, grp[r].map(function (s) { return teilKarte(s, false); }))); });
+        box.appendChild(h("div", { class: "list" }, offen.seiten.map(function (s) { return teilKarte(s, false); })));   // genau eine Seite: Karte unverändert
       }
       return box;
     }
@@ -878,8 +914,8 @@
   function svCard(s, vor) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material, z = svZelle(s.key);
     var href = okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" + (isTest && z && /^[A-E]$/.test(z.gruppe) ? "&gruppe=" + z.gruppe : "") : "") : "#";
-    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), s.eigenerLogin && h("span", { class: "tag lg", text: "eigener Login" }),
-      isSskDuplikat(s) && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }),
+    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), 
+      isDuplikatVersteckt(s) && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }),
       z && z.pct != null ? h("span", { class: "tag sv-pc", title: "Fortschritt laut Dashboard (nur für dich sichtbar)", text: "📊 " + Math.round(z.pct) + " %" + (z.note ? " · Note " + z.note : "") }) : null);
     return h("a", { class: "card glass", href: href, target: "_blank", rel: "noopener" },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
@@ -1032,7 +1068,7 @@
     var list = inF.filter(function (s) { return !S.klasse || (s.klassen || []).indexOf(S.klasse) >= 0; });
     var kchips = klasseSel(Object.keys(kls).sort(klSort), S.klasse, function (k) { S.klasse = k; S.lthema = ""; render(); });
     var t1ok = hatTeil1(list);
-    var themen = themenT(list.filter(function (s) { return !isWerkzeug(s) && !isTeil1(s) && !(t1ok && hauptOf(s) === "pruefungsfit"); }));
+    var themen = themenT(list.filter(function (s) { return !isWerkzeug(s) && !isTeil1(s) && !isProbepruefung(s) && !(t1ok && hauptOf(s) === "pruefungsfit"); }));
     themen.forEach(function (t) { if (t.id === "haupt" && t.seiten.every(function (s) { return hauptOf(s) === "luecken"; })) t.titel = "Meine Lücken"; });
     var t1 = teil1Thema(list, true);
     var offen = S.lthema && themen.concat(t1 ? [t1] : []).filter(function (t) { return t.id === S.lthema; })[0];
