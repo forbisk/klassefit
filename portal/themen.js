@@ -98,7 +98,7 @@ function compute(src){
   }
   /* 01.12.2026: Prüfungsthema ssk übt auf Trigonometrie Teil 2.
      mathe10-ssk-selbst bleibt für den vorhandenen Stand (nicht verschoben) und die Lehreransicht. */
-  var UEBEN = {ssk: "mathe10-trigonometrie-teil2-selbst"};
+  var UEBEN = {ssk: "mathe10-trigonometrie-selbst"};   /* KM-68: T8–T12 jetzt auf der gemeinsamen Trigonometrie-Seite */
   th.forEach(function(t){
     var f = t.left[0]; t.link = f ? (f.legacy ? "../" + f.site + "/" : "../" + f.site + "/#" + f.id) : null;
     if(UEBEN[t.id] && (t.link || t.hasTasks)) t.link = "../" + UEBEN[t.id] + "/";

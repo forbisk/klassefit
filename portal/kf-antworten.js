@@ -15,9 +15,10 @@ var ANDERE = {   /* Präfix der Aufgaben-ID bzw. Seite -> [Ordner, Anzeigename] 
   pf:["pruefungsfit-mathe","Prüfungsfit Mathe"], pruefungsfit:["pruefungsfit-mathe","Prüfungsfit Mathe"],
   pyth:["mathe10-pythagoras-selbst","Pythagoras – Selbstlernen"], "pythagoras-selbst":["mathe10-pythagoras-selbst","Pythagoras – Selbstlernen"],
   trig:["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"], "trigonometrie-selbst":["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"],
-  trig2:["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"], "trigonometrie-teil2-selbst":["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"],
+  /* KM-68 (01.12.2026): T8–T12 liegen jetzt auf der gemeinsamen Trigonometrie-Seite */
+  trig2:["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"], "trigonometrie-teil2-selbst":["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"],
   sinfkt:["mathe10-sinusfunktion-selbst","Sinusfunktion – Selbstlernen"], "sinusfunktion-selbst":["mathe10-sinusfunktion-selbst","Sinusfunktion – Selbstlernen"],
-  ssk:["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"], "ssk-selbst":["mathe10-trigonometrie-teil2-selbst","Trigonometrie Teil 2 – Selbstlernen"],
+  ssk:["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"], "ssk-selbst":["mathe10-trigonometrie-selbst","Trigonometrie – Selbstlernen"],
   koerp:["mathe10-koerper-selbst","Körper: Volumen und Oberfläche – Selbstlernen"], "koerper-selbst":["mathe10-koerper-selbst","Körper: Volumen und Oberfläche – Selbstlernen"],
   quad:["mathe10-quadratik-selbst","Quadratische Funktionen und Gleichungen – Selbstlernen"], "quadratik-selbst":["mathe10-quadratik-selbst","Quadratische Funktionen und Gleichungen – Selbstlernen"],
   teil1:["mathe10-teil1-selbst","Prüfung Teil 1: ohne Taschenrechner – Selbstlernen"], "teil1-selbst":["mathe10-teil1-selbst","Prüfung Teil 1: ohne Taschenrechner – Selbstlernen"],

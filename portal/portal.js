@@ -292,7 +292,7 @@
     };
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
       onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
-    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69 (01.12.2026): Hinweis „eigener Login“ entfällt – die Portal-Sitzung gilt auf allen Unterseiten (kein zweites Anmelden). Das Registry-Feld bleibt unangetastet. */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
+    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: dupText(s) }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
       !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }));
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
@@ -470,7 +470,7 @@
     [/trigonometrie\s+teil\s*2/i, "Trigonometrie Teil 2"],
     [/sinussatz|kosinussatz|fl(ä|ae)chensatz/i, "Sinussatz, Kosinussatz, Flächensatz"],
     [/sinusfunktion/i, "Sinusfunktion"],
-    [/trigonometrie/i, "Sinus, Kosinus, Tangens"],
+    [/trigonometrie/i, "Trigonometrie", "Sinus, Kosinus, Tangens"],   // KM-68: Paulius 01.12 20:11 – Überschrift + Unterschrift sin/cos/tan
     /* KM-67b: 8g Ausmultiplizieren/Ausklammern ist ein Teil unter „Terme & binomische Formeln“, kein eigenes Thema. */
     [/terme|binomisch/i, "Terme & binomische Formeln"],
     [/ausmultiplizieren\s+und\s+ausklammern/i, "Ausmultiplizieren und Ausklammern"]];
@@ -478,7 +478,7 @@
      Für Schüler aus dem Menü ausblenden (URL und Fortschritt bleiben). Lehrkraft/Vorschau behält beide, markiert als Duplikat. */
   function isSskDuplikat(s) {
     var txt = (s.titel || "") + " " + (s.untertitel || "");
-    if (/trigonometrie\s+teil\s*2/i.test(txt)) return false;
+    if (/trigonometrie\s+teil\s*2/i.test(txt)) return true;   // KM-68 (01.12.2026): Teil 2 ist in „Trigonometrie“ (Folien + Selbstarbeit T1–T12) aufgegangen; alte Seiten leiten weiter, Fortschritt bleibt
     return /sinussatz|kosinussatz|fl(ä|ae)chensatz/i.test(txt);
   }
   /* KM-67b (01.12.2026): ältere 9g-Selbstlernseite „Mathe 9 – Selbstlernen (Gymnasium)“ ist Dublette
@@ -486,6 +486,7 @@
   function isMathe9GymnasiumDuplikat(s) {
     return /mathe\s*9\s*[–\-—]\s*selbstlernen\s*\(\s*gymnasium\s*\)/i.test(s.titel || "");
   }
+  function dupText(s) { return /trigonometrie\s+teil\s*2/i.test((s.titel || "") + " " + (s.untertitel || "")) ? "in „Trigonometrie“ zusammengelegt · für Schüler versteckt" : "Duplikat · für Schüler versteckt"; }   // KM-68
   function isDuplikatVersteckt(s) { return isSskDuplikat(s) || isMathe9GymnasiumDuplikat(s); }
   function teilName(s) {   // Teilname aus TEILE; sonst "" (unbenannter Teil)
     var t = s.titel || "", u = s.untertitel || "", i;
@@ -493,11 +494,16 @@
     for (i = 0; i < TEILE.length; i++) if (TEILE[i][0].test(u)) return TEILE[i][1];
     return "";
   }
+  function teilUnter(name) {   // optionale Unterschrift unter der Teilüberschrift (z. B. „Sinus, Kosinus, Tangens“)
+    var i; if (!name) return "";
+    for (i = 0; i < TEILE.length; i++) if (TEILE[i][1] === name && TEILE[i][2]) return TEILE[i][2];
+    return "";
+  }
   function hatTeile(seiten) { return seiten.length > 1; }
   function rolleNr(s) { return (ROLLE[s.art] || [3])[0]; }
   function teileListe(seiten) {
     var by = {}, out = [];
-    seiten.forEach(function (s) { var n = teilName(s); if (!by[n]) { by[n] = { titel: n, seiten: [], sort: 1e9 }; out.push(by[n]); } by[n].seiten.push(s); by[n].sort = Math.min(by[n].sort, +s.sort || 0); });
+    seiten.forEach(function (s) { var n = teilName(s); if (!by[n]) { by[n] = { titel: n, unter: teilUnter(n), seiten: [], sort: 1e9 }; out.push(by[n]); } by[n].seiten.push(s); by[n].sort = Math.min(by[n].sort, +s.sort || 0); });
     out.forEach(function (tl) {
       tl.seiten.sort(function (a, b) { return (rolleNr(a) - rolleNr(b)) || ((+a.sort || 0) - (+b.sort || 0)); });
       var cnt = {}; tl.seiten.forEach(function (s) { var r = TEIL_TAG[s.art] || "x"; cnt[r] = (cnt[r] || 0) + 1; });
@@ -661,7 +667,11 @@
       if (hatTeile(offen.seiten)) {
         var tlist = teileListe(offen.seiten), mehrTeile = tlist.length > 1;
         tlist.forEach(function (tl) {
-          if (mehrTeile) box.appendChild(h("h2", { class: "teil-kopf", text: tl.titel || "Weiteres" }));
+          if (mehrTeile) {
+            var kopf = h("h2", { class: "teil-kopf", text: tl.titel || "Weiteres" });
+            if (tl.unter) box.appendChild(h("div", { class: "teil-kopf-block" }, kopf, h("p", { class: "teil-unter", text: tl.unter })));
+            else box.appendChild(kopf);
+          }
           box.appendChild(h("div", { class: "list" }, tl.seiten.map(function (s) { return teilKarte(s, true); })));
         });
       } else {
@@ -914,8 +924,7 @@
   function svCard(s, vor) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material, z = svZelle(s.key);
     var href = okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" + (isTest && z && /^[A-E]$/.test(z.gruppe) ? "&gruppe=" + z.gruppe : "") : "") : "#";
-    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), 
-      isDuplikatVersteckt(s) && h("span", { class: "tag test", text: "Duplikat · für Schüler versteckt" }),
+    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */       isDuplikatVersteckt(s) && h("span", { class: "tag test", text: dupText(s) }),
       z && z.pct != null ? h("span", { class: "tag sv-pc", title: "Fortschritt laut Dashboard (nur für dich sichtbar)", text: "📊 " + Math.round(z.pct) + " %" + (z.note ? " · Note " + z.note : "") }) : null);
     return h("a", { class: "card glass", href: href, target: "_blank", rel: "noopener" },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),

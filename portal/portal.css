@@ -459,6 +459,9 @@ select option,select optgroup{color:#0b1220;background:#fff;font-weight:500}
 .heat table.kurz tbody th.l{min-width:0}.heat table.kurz th.l .nm{max-width:132px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;vertical-align:middle}
 /* 29.11.2026 KI-Review: Teile im Themen-Untermenü, ältere Fassung, Testkonto-Block */
 .smenu h2.teil-kopf{margin-top:18px}
+.smenu .teil-kopf-block{margin-top:18px}
+.smenu .teil-kopf-block h2.teil-kopf{margin:0 8px 0}
+.smenu .teil-kopf-block .teil-unter{margin:2px 8px 8px;font-size:13px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2);line-height:1.3}
 .tag.alt{background:#eef0f4;color:#4a5160}
 details.testkonto-vor{margin:16px 0 4px;padding:10px 14px;border-radius:18px}
 details.testkonto-vor summary{cursor:pointer;font-weight:700;color:#4a5160;min-height:32px;display:flex;align-items:center}
