@@ -63,6 +63,15 @@
   }
   function fz(ms) { return ms ? new Date(ms).toLocaleString("de-DE", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : ""; }
   function dauer(a, b) { if (!a || !b || b < a) return ""; var m = Math.round((b - a) / 60000); return m < 1 ? "< 1 min" : m < 90 ? m + " min" : Math.round(m / 6) / 10 + " h"; }
+  /* KM-60 (01.12.2026): Tipp-Challenge je Thema aus admin_hilfe (Backend portal-8h, e.ch = {Thema:{w,n,b,u,st,z}}). Ältere Backends: nichts angezeigt. */
+  function chSumme(e) { var c = e && e.ch, r = { w: 0, n: 0, themen: 0 }; if (!c || typeof c !== "object") return r;
+    Object.keys(c).forEach(function (k) { var x = c[k] || {}; r.w += +x.w || 0; r.n += +x.n || 0; if (+x.w || +x.n) r.themen++; }); return r; }
+  function chZelle(c) { return c.w ? c.w + "× 🏅" : c.n ? c.n + "× versucht" : "–"; }
+  function chZeilen(e) { var c = (e && e.ch) || {};
+    return Object.keys(c).sort().map(function (k) { var x = c[k] || {}, t = k + ": ";
+      t += x.w ? x.w + "× geschafft" : "noch nicht geschafft"; if (+x.n) t += " (" + x.n + "× gestartet)";
+      if (x.st) t += " · zuletzt " + (x.st === "win" ? "geschafft" : x.st === "ende" ? "abgebrochen" : "offen") + " mit " + (+x.u || 0) + " von " + (+x.b || 0) + " Tipp" + ((+x.b || 0) === 1 ? "" : "s") + (x.z ? " (" + fz(x.z) + ")" : "");
+      return t; }); }
   function css() {
     if (document.getElementById("kfHilfeCss")) return;
     var s = document.createElement("style"); s.id = "kfHilfeCss";
@@ -96,8 +105,9 @@
   /* Klassen-Box unter der Tabelle: je Schüler Balken + Kennzahlen, sortierbar, Filter „viel Hilfe“ */
   function klassenBox(h, daten, seite, titel, schueler, opts) {
     if (!daten || !daten[seite]) return null; css();
-    var rows = schueler.map(function (s) { var e = eintrag(daten, seite, s.id); return e ? { s: s, z: summe(e, seite) } : null; }).filter(function (r) { return r && r.z.n; });
+    var rows = schueler.map(function (s) { var e = eintrag(daten, seite, s.id); return e ? { s: s, z: summe(e, seite), ch: chSumme(e) } : null; }).filter(function (r) { return r && r.z.n; });
     if (!rows.length) return null;
+    var mitCh = rows.some(function (r) { return r.ch.w || r.ch.n; }), chW = rows.filter(function (r) { return r.ch.w; }).length;
     var nViel = rows.filter(function (r) { return r.z.viel; }).length;
     if (state.viel) rows = rows.filter(function (r) { return r.z.viel; });
     var srt = state.sort;
@@ -116,13 +126,14 @@
         h("span", { class: "muted", text: "Sortieren: Spaltenkopf antippen" })),
       h("div", { class: "kfh-scroll" }, h("table", { class: "kfh-t" },
         h("thead", {}, h("tr", {}, h("th", { class: "l" }, h("button", { type: "button", text: "Schüler" + (srt === "name" ? " ▾" : ""), onclick: function (ev) { ev.stopPropagation(); state.sort = "name"; opts.rerender(); } })),
-          h("th", { class: "l", text: "Wie gelöst" }), h("th", { text: "erledigt" }), sb("selbst", "selbstständig", "aufsteigend: wenig selbstständig zuerst"), sb("tpa", "Tipps/Aufgabe", "absteigend"), h("th", { text: "Lösung" }), sb("hilfe", "Hilfe-Anteil", "Anteil Aufgaben mit Tipp oder Lösung, absteigend"))),
+          h("th", { class: "l", text: "Wie gelöst" }), h("th", { text: "erledigt" }), sb("selbst", "selbstständig", "aufsteigend: wenig selbstständig zuerst"), sb("tpa", "Tipps/Aufgabe", "absteigend"), h("th", { text: "Lösung" }), sb("hilfe", "Hilfe-Anteil", "Anteil Aufgaben mit Tipp oder Lösung, absteigend"), mitCh ? h("th", { title: "Tipp-Challenge: neue Zahlen mit halbem Tipp-Budget (freiwillig)", text: "💪 Challenge" }) : null)),
         h("tbody", {}, rows.map(function (r) {
           return h("tr", { class: r.z.viel ? "viel" : null, onclick: function () { opts.open(r.s.id, seite); }, title: satzText(r.z) },
             h("td", { class: "l" }, h("b", { text: r.s.anzeige })), h("td", { class: "kfh-bc" }, bar(h, r.z)),
             h("td", { text: r.z.erledigt + " %" }), h("td", { text: r.z.selbst + " %" }), h("td", { text: String(Math.round(r.z.tpa * 10) / 10).replace(".", ",") + (r.z.unsicher ? " ~" : "") }),
-            h("td", { text: r.z.c.loesung ? r.z.c.loesung + "×" : "–" }), h("td", { text: r.z.hilfe + " %" }));
+            h("td", { text: r.z.c.loesung ? r.z.c.loesung + "×" : "–" }), h("td", { text: r.z.hilfe + " %" }), mitCh ? h("td", { text: chZelle(r.ch), title: chZeilen(eintrag(daten, seite, r.s.id)).join(" · ") }) : null);
         })))),
+      mitCh ? h("p", { class: "kfh-sum", text: "💪 Tipp-Challenge: " + chW + (chW === 1 ? " Schüler hat" : " Schüler haben") + " mindestens eine Challenge geschafft (freiwillig, zählt nicht in die Prozente)." }) : null,
       h("p", { class: "note", text: rows.length + " Schüler mit Einträgen. Klick auf eine Zeile öffnet die Aufgabenliste mit Zeitstempeln." }));
   }
   function aufgLabel(k, seite) { var m = /-berichtigung$/.test(seite) && /^([A-E])(.+)$/.exec(k); return m ? "Aufgabe " + m[2] + " (Satz " + m[1] + ")" : k; }
@@ -133,6 +144,7 @@
     return h("div", { class: "kfh-det", "data-seite": seite },
       h("div", { class: "dh" }, h("b", { text: "Wie gelöst?" })),
       bar(h, s), h("p", { class: "kfh-cnt", text: countsText(s) }), h("p", { class: "kfh-sum", text: satzText(s) }),
+      chZeilen(e).length ? h("p", { class: "kfh-sum kfh-ch", text: "💪 Tipp-Challenge · " + chZeilen(e).join(" · ") }) : null,
       h("div", { class: "kfh-scroll" }, h("table", { class: "kfh-t" },
         h("thead", {}, h("tr", {}, h("th", { class: "l", text: "Aufgabe" }), h("th", { class: "l", text: "Status" }), h("th", { text: "Prüfen" }), h("th", { class: "l", text: "Tipps" }), h("th", { class: "l", text: "Zeit" }))),
         h("tbody", {}, L.map(function (a) {
@@ -165,15 +177,16 @@
       opts.hinweis ? h("p", { class: "kfh-e2", text: opts.hinweis }) : null);
   }
   function klasseSumme(daten, seite, schueler) {
-    var c = { sofort: 0, versuche: 0, tipp: 0, loesung: 0, offen: 0 }, n = 0, tipps = 0, unsicher = 0, sichtbar = 0, fo = 0, mit = 0;
+    var c = { sofort: 0, versuche: 0, tipp: 0, loesung: 0, offen: 0 }, n = 0, tipps = 0, unsicher = 0, sichtbar = 0, fo = 0, mit = 0, chMit = 0;
     (schueler || []).forEach(function (s) {
       var e = eintrag(daten, seite, s.id); if (!e) return;
       var z = summe(e, seite); if (!z.n) return;
+      if (chSumme(e).w) chMit++;
       mit++; n += z.n; tipps += z.tipps; unsicher += z.unsicher; sichtbar += z.sichtbar; fo += z.fo;
       ORDER.forEach(function (k) { c[k] += z.c[k] || 0; });
     });
     var pc = function (v) { return n ? Math.round(100 * v / n) : 0; };
-    return { n: n, c: c, tipps: tipps, fo: fo, unsicher: unsicher, sichtbar: sichtbar, mit: mit,
+    return { n: n, c: c, tipps: tipps, fo: fo, unsicher: unsicher, sichtbar: sichtbar, mit: mit, chMit: chMit,
       erledigt: pc(c.sofort + c.versuche + c.tipp), selbst: pc(c.sofort + c.versuche),
       hilfe: pc(c.tipp + c.loesung), tpa: n ? tipps / n : 0, viel: n > 0 && (c.tipp + c.loesung) / n > 0.5, soll: true };
   }
@@ -194,9 +207,9 @@
         return h("button", { type: "button", class: "kfh-ov-row", title: title, "aria-label": title, onclick: function () { if (opts.openSeite) opts.openSeite(r.p.key); } },
           h("b", { text: r.p.titel }),
           bar(h, r.z, title),
-          h("span", { class: "kfh-cnt", text: countsText(r.z) }));
+          h("span", { class: "kfh-cnt", text: countsText(r.z) + (r.z.chMit ? " · 💪 " + r.z.chMit + " Challenge geschafft" : "") }));
       })),
       h("p", { class: "note", text: "Zähler = Aufgaben aller Schüler dieser Seite. In der Tabelle steht derselbe Balken im Kästchen je Schüler (Tooltip: genaue Zahlen)." }));
   }
-  window.KFHilfe = { einfach: einfach, status: status, liste: liste, summe: summe, satzText: satzText, countsText: countsText, zelle: zelle, klassenBox: klassenBox, detail: detail, klasseSumme: klasseSumme, seitenUeberblick: seitenUeberblick, state: state, ST: ST };
+  window.KFHilfe = { einfach: einfach, status: status, liste: liste, summe: summe, satzText: satzText, countsText: countsText, zelle: zelle, klassenBox: klassenBox, detail: detail, klasseSumme: klasseSumme, seitenUeberblick: seitenUeberblick, chSumme: chSumme, chZeilen: chZeilen, state: state, ST: ST };
 })();

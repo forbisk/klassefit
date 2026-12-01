@@ -445,6 +445,8 @@ function start(){ TEST = TEST || !!window.TEST_CFG || !!document.querySelector("
 startwert();   /* schon beim Laden (vor dem ersten Zeichnen der App), damit Abzeichen/Ziel gleich stimmen */
 if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 
-window.KFMotiv = {v:2, erfolg:erfolg, fehler:fehler, stand:stand, melde:melde, zielJe:zielJe, panel:panel, portalKarte:portalKarte, spiel:spiel, konfetti:konfetti, maskSvg:maskSvg, figur:{aktiv:mAktiv, laden:mLaden, waehlen:mWaehlen, anwenden:mAnwenden},
+/* KM-60: Abzeichen von außen (z. B. Tipp-Challenge in kf-neue-zahlen.js); true = neu */
+function abzVonAussen(id, i, name){ if(TEST) return false; var n = abzeichen(String(id).slice(0, 120), i, name); if(n){ speichern(); hud(); } return n; }
+window.KFMotiv = {v:2, abz:abzVonAussen, erfolg:erfolg, fehler:fehler, stand:stand, melde:melde, zielJe:zielJe, panel:panel, portalKarte:portalKarte, spiel:spiel, konfetti:konfetti, maskSvg:maskSvg, figur:{aktiv:mAktiv, laden:mLaden, waehlen:mWaehlen, anwenden:mAnwenden},
   tonAn:tonAn, erinnerungSetzen:erinnerungSetzen, _t:{platz:platz, verlauf:verlauf, alteSerie:alteSerie, serie:serie, ferien:ferien, feiertag:feiertag, woche:woche, plus:plus, schultag:schultag, key:KEY}};
 })();
