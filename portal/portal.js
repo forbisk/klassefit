@@ -614,6 +614,11 @@
     if (S.thema && !offen) S.thema = "";
     if (offen) {
       box.appendChild(h("div", { class: "thema-kopf" }, h("button", { class: "btn ghost small", text: "‹ Alle Themen", onclick: schliesseThema }), h("h2", { class: "thema-titel", text: offen.ico + " " + offen.titel })));
+      /* KM-66 (Paulius 01.12.2026): im geöffneten Thema der KF-Bot-Balken nur für das Fach dieses Themas (Startseite: gesamt). Nur Schüler. */
+      if (S.sess && S.sess.rolle !== "lehrer" && !S.sv && window.KFStand && KFStand.mountFach) {
+        var fachWrap = h("div", { id: "kfStandFach" }); box.appendChild(fachWrap);
+        try { KFStand.mountFach(fachWrap, { fach: offen.fach, themen: themen.concat(t1 ? [t1] : []).map(function (t) { return { id: t.id, name: t.titel }; }) }); } catch (e) {}
+      }
       /* 29.11.2026 (KI-Review 21): Untermenü nach Teilen – je Teil „Folien“ und „Üben“ nebeneinander, einheitliche Tags,
          keine globalen Blöcke (Lücken, Prüfungsfit, Prüfung Teil 1, Merkkarten stehen nur im Hauptmenü). */
       if (hatTeile(offen.seiten)) {

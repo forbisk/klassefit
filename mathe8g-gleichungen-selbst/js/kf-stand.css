@@ -58,3 +58,19 @@
 
 .kf-st-zeit { font-size: 13px; line-height: 1.45; color: #475569; margin: 10px 0 0; font-weight: 400; }
 @media (prefers-color-scheme: dark) { .kf-st-zeit { color: #94a3b8; } }
+/* KM-66: KF-Bot-Balken „Mein Stand“ im Portal (Balken aus themen-ui.css / THEMEN.wayBar) */
+.kf-st-card-weg .kf-st-cardin { display: block; }
+.kf-st-card-weg .kf-st-cardtxt { min-width: 0; }
+.kf-st-wegh { margin: 0 0 .25rem; font-size: 1.15rem; }
+.kf-st-weg { background: #f1f3f5; border-radius: 14px; padding: .55rem .75rem .5rem; margin: .35rem 0 .5rem; color: #212529; overflow: hidden; }
+.kf-st-weg .thway-path { margin: 0; }
+.kf-st-fachcard { margin: .4rem 0 14px; }
+.kf-st-fachcard .kf-st-meta { margin: .1rem 0 0; }
+.kf-st-card .kf-st-wegh { color: #1e293b; }
+.kf-st-card-weg .kf-st-zeit, .kf-st-fachcard .kf-st-meta { color: #495057; }
+/* KM-66b: Schalter Alle / Mathe / Informatik */
+.kf-st-wegwahl { display: flex; flex-wrap: wrap; gap: 6px; margin: .3rem 0 .2rem; }
+.kf-st-wegf { font: 600 14px/1.2 system-ui, sans-serif; min-height: 36px; padding: .4rem .9rem; border-radius: 999px; border: 1px solid #ced4da; background: #fff; color: #212529; cursor: pointer; }
+.kf-st-wegf:hover { background: #f1f3f5; }
+.kf-st-wegf.on { background: #1FA34A; border-color: #1FA34A; color: #fff; }
+.kf-st-wegf:focus-visible { outline: 3px solid #74c0fc; outline-offset: 2px; }

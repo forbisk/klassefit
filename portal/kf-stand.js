@@ -536,6 +536,93 @@ function sheetHtml(state, col, opts) {
   h += "</div>";
   return h;
 }
+/* KM-66 (Paulius 01.12.2026): KF-Bot-Balken im Portal – „Mein Stand“ gesamt auf der Startseite, je Fach im geöffneten Thema.
+   Wiederverwendet THEMEN.wayBar (KM-55) und dieselbe Zahl wie bisher das Barometer (Ø Sterne × 20 der Bereiche mit gelösten Aufgaben);
+   je Fach nur die Bereiche dieses Fachs (Fach aus den Portal-Themen „fach|slug“, sonst inf → Informatik, Rest Mathematik).
+   Nur lesen: keine neuen Schlüssel, keine Daten geändert. */
+var OHNE_WEG = { werkzeuge: 1, pruefungswissen: 1, klasse: 1, studium: 1 };
+var FACH_NAME = { mathe: "Mathematik", informatik: "Informatik" };
+function fachMap(themen) {
+  var m = {};
+  (themen || []).forEach(function (t) {
+    var raw = String((t && t.id) || ""), i = raw.indexOf("|"), f = i > 0 ? raw.slice(0, i) : String((t && t.fach) || "");
+    if (!FACH_NAME[f]) return;
+    var nm = t.name || t.titel, slug = topicSlug(raw);
+    if (OHNE_WEG[slug]) return;
+    /* gleiche Bereichs-ID wie die gesammelten Aufgaben (z. B. „Kreise“ → kreis, „Bits, Bytes“ → inf), sonst Portal-Slug */
+    var id = (areaOf(raw, nm) || {}).id || guessPageArea(slug) || areaIdOf(raw, nm);
+    if (!id || OHNE_WEG[id] || m[id]) return;
+    m[id] = f;
+  });
+  return m;
+}
+function fachOfArea(id, map) { return (map && map[id]) || (id === "inf" ? "informatik" : "mathe"); }
+function wegIds(col, map) {
+  var ids = {};
+  Object.keys(map).forEach(function (id) { ids[id] = 1; });
+  Object.keys((col && col.areas) || {}).forEach(function (id) { if (col.areas[id].n) ids[id] = 1; });
+  return Object.keys(ids);
+}
+function wegFaecher(col, themen) {
+  /* Fächer des Kontos = Fächer seiner Portal-Themen; nur ohne Themenliste aus den gespeicherten Aufgaben geraten. */
+  var map = fachMap(themen), f = {}, ids = Object.keys(map);
+  if (ids.length) ids.forEach(function (id) { f[map[id]] = 1; });
+  else wegIds(col, map).forEach(function (id) { f[fachOfArea(id, map)] = 1; });
+  return ["mathe", "informatik"].filter(function (k) { return f[k]; });
+}
+function wegStand(col, themen, fach) {
+  col = col || { areas: {} };
+  var map = fachMap(themen), sum = 0, n = 0, of = 0;
+  wegIds(col, map).forEach(function (id) {
+    if (fach && fachOfArea(id, map) !== fach) return;
+    of++;
+    var a = col.areas[id];
+    if (a && a.n) { sum += a.avg * 20; n++; }
+  });
+  var p = n ? Math.round(sum / n) : null;
+  if (!fach && col.gesamt && col.gesamt.quelle === "ring" && col.gesamt.pct != null) p = col.gesamt.pct;   /* gleiche Zahl wie das Barometer */
+  return { p: p, n: n, of: of, c: p == null || !n ? "n" : p < 40 ? "r" : p < 70 ? "y" : "g" };
+}
+function wegTitel(col, opts) {
+  opts = opts || {};
+  if (opts.fach) return "Mein Stand · " + (FACH_NAME[opts.fach] || opts.fach);
+  var f = wegFaecher(col, opts.themen);
+  return "Mein Stand" + (f.length > 1 ? " · alle Fächer" : f.length ? " · " + FACH_NAME[f[0]] : "");
+}
+function wegHtml(col, opts) {
+  opts = opts || {};
+  var g = wegStand(col, opts.themen, opts.fach), titel = wegTitel(col, opts), T = root.THEMEN;
+  var inner = T && T.wayBar ? T.wayBar(g, { aria: titel, marks: [50], unit: g.of === 1 ? "Thema" : "Themen" }) : bar(g.p || 0);
+  return '<div class="kf-st-weg" data-fach="' + esc(opts.fach || "alle") + '">' + inner + "</div>";
+}
+/* Fach-Balken im geöffneten Thema (nur Schüler; Lehrer-Vorschau ruft das nicht auf). */
+function fachHtml(col, opts) {
+  opts = opts || {};
+  var titel = wegTitel(col, opts);
+  return '<section class="kf-st-card kf-st-fachcard" aria-label="' + esc(titel) + '"><h2 class="kf-st-wegh">' + esc(titel) + "</h2>" + wegHtml(col, opts)
+    + '<p class="kf-st-meta">Gesamtstand aller Themen aus ' + esc(FACH_NAME[opts.fach] || opts.fach || "diesem Fach") + " (nicht nur dieses Thema). Die Zahl zeigt, wie selbstständig du gelöst hast – eine Orientierung, keine Note.</p></section>";
+}
+function mountFach(el, opts) {
+  opts = opts || {};
+  if (!el || !FACH_NAME[opts.fach]) return null;
+  ensureCss();
+  function paint() { refreshCol(); el.innerHTML = fachHtml(lastCol, opts); }
+  paint();
+  return { refresh: paint };
+}
+/* KM-66b (Paulius 01.12.2026): Schalter Alle / Mathe / Informatik auf der Portal-Karte – nur Fächer, die das Konto hat, Standard „Alle“.
+   Wahl nur im Speicher (kein localStorage-Schlüssel): neu laden = wieder „Alle“; anderer Benutzer = „Alle“. */
+var WEG_WAHL = { u: "", f: "" };
+function wegWahlGet(user) { return WEG_WAHL.u === String(user || "") ? WEG_WAHL.f : ""; }
+function wegWahlSet(user, f) { WEG_WAHL = { u: String(user || ""), f: FACH_NAME[f] ? f : "" }; }
+function wegSchalterHtml(col, opts) {
+  var f = wegFaecher(col, opts.themen);
+  if (f.length < 2) return "";
+  var cur = FACH_NAME[opts.fach] && f.indexOf(opts.fach) >= 0 ? opts.fach : "";
+  return '<div class="kf-st-wegwahl" role="group" aria-label="Fach für den Balken">' + [["", "Alle"]].concat(f.map(function (k) { return [k, k === "mathe" ? "Mathe" : FACH_NAME[k]]; })).map(function (x) {
+    return '<button type="button" class="kf-st-wegf' + (x[0] === cur ? " on" : "") + '" data-weg-fach="' + (x[0] || "alle") + '" aria-pressed="' + (x[0] === cur) + '">' + esc(x[1]) + "</button>";
+  }).join("") + "</div>";
+}
 function cardHtml(state, col, opts) {
   var kw = weekKey();
   var ziel = state.ziel && state.ziel.kw === kw ? state.ziel : null;
@@ -544,9 +631,12 @@ function cardHtml(state, col, opts) {
   var mean = 0, nst = 0;
   Object.keys(col.areas).forEach(function (id) { if (col.areas[id].n) { mean += col.areas[id].s; nst++; } });
   mean = nst ? Math.round(mean / nst) : 0;
-  return '<section class="kf-st-card" aria-label="Mein Stand">'
-    + '<div class="kf-st-cardin">' + gaugeSvg(ov.pct, 120)
-    + '<div class="kf-st-cardtxt"><h2>Mein Stand</h2><p>' + (!ov.pct && !nst ? "Noch nicht gestartet – nach deiner ersten Aufgabe siehst du hier deinen Stand." : ov.pct + " % · " + (nst ? starsHtml(mean) : "noch keine Sterne")) + "</p>"
+  var weg = !!(opts && opts.weg), leer = !ov.pct && !nst;
+  return '<section class="kf-st-card' + (weg ? " kf-st-card-weg" : "") + '" aria-label="Mein Stand">'
+    + '<div class="kf-st-cardin">' + (weg ? "" : gaugeSvg(ov.pct, 120))
+    + '<div class="kf-st-cardtxt"><h2' + (weg ? ' class="kf-st-wegh"' : "") + ">" + (weg ? esc(wegTitel(col, opts)) : "Mein Stand") + "</h2>"
+    + (weg ? (opts.schalter ? wegSchalterHtml(col, opts) : "") + wegHtml(col, opts) + "<p>" + (leer ? "Noch nicht gestartet – nach deiner ersten Aufgabe läuft KF-Bot los." : (nst ? "Sterne im Schnitt: " + starsHtml(mean) : "noch keine Sterne")) + "</p>"
+      : "<p>" + (leer ? "Noch nicht gestartet – nach deiner ersten Aufgabe siehst du hier deinen Stand." : ov.pct + " % · " + (nst ? starsHtml(mean) : "noch keine Sterne")) + "</p>")
     + (ziel ? '<p class="kf-st-zline">Diese Woche: ' + esc(ziel.label) + "</p>" + bar(gp.pct) + '<p class="kf-st-meta">' + esc(gp.text) + (gp.done ? " ✔" : "") + "</p>"
       : '<p class="kf-st-zline">Wochenziel festlegen – damit du siehst, woran du diese Woche arbeitest.</p>')
     + '<p><button type="button" class="kf-st-open">' + (ziel ? "Mein Stand öffnen" : "Wochenziel festlegen") + '</button></p>'
@@ -612,7 +702,13 @@ function mountPortal(el, opts) {
     refreshCol();
     lastState = stampSterne(mergeState(loadLocal(ctxUser()), lastState, lastState && lastState.z), lastCol);
     if (lastState.ziel && lastState.ziel.kw !== weekKey()) lastState.ziel = null;
-    el.innerHTML = cardHtml(lastState, lastCol, { klasse: klasse });
+    var wf = wegWahlGet(ctxUser());
+    if (wf && wegFaecher(lastCol, opts.themen).indexOf(wf) < 0) wf = "";
+    el.innerHTML = cardHtml(lastState, lastCol, { klasse: klasse, weg: opts.weg !== false, themen: opts.themen, schalter: opts.weg !== false, fach: wf });
+    Array.prototype.forEach.call(el.querySelectorAll(".kf-st-wegf"), function (x) {
+      x.onclick = function () { var f = x.getAttribute("data-weg-fach"); wegWahlSet(ctxUser(), f === "alle" ? "" : f); paint();
+        var n = el.querySelector('.kf-st-wegf[data-weg-fach="' + f + '"]'); if (n) try { n.focus(); } catch (e) {} };
+    });
     var b = el.querySelector(".kf-st-open");
     if (b) b.onclick = function () { openSheet({ klasse: klasse, themen: opts.themen }); };
   }
@@ -723,7 +819,7 @@ var KFStand = {
   persist: persist, beginStandLoad: beginStandLoad, standLoadFinished: standLoadFinished,
   localIsNewer: localIsNewer, resetSync: resetSync, configure: configure,
   gaugeSvg: gaugeSvg, starsHtml: starsHtml, cardHtml: cardHtml, sheetHtml: sheetHtml, teacherHtml: teacherHtml,
-  mountPortal: mountPortal, mountTeacher: mountTeacher, openSheet: openSheet, enhanceVorbereitung: enhanceVorbereitung,
+  mountPortal: mountPortal, mountFach: mountFach, wegSchalterHtml: wegSchalterHtml, wegStand: wegStand, wegHtml: wegHtml, fachHtml: fachHtml, wegFaecher: wegFaecher, mountTeacher: mountTeacher, openSheet: openSheet, enhanceVorbereitung: enhanceVorbereitung,
   boot: boot, AMP: AMP, AREAS: AREAS
 };
 if (typeof module !== "undefined" && module.exports) module.exports = KFStand;

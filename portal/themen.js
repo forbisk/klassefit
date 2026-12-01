@@ -151,11 +151,12 @@ function wayConfetti(uid){
   for(i = 0; i < 14; i++) h += '<i class="thway-k" style="--i:'+i+';--x:'+(68 + (i * 17) % 28)+'%;--d:'+(0.05 + (i % 6) * 0.1)+'s;--c:'+F[i % F.length]+'"></i>';
   return '<span class="thway-konf" aria-hidden="true">'+h+'</span>';
 }
-function wayMarks(){
+function wayMarks(liste){
   var set = {0:1, 100:1};
-  GRADE.forEach(function(g){ set[g[0]] = 1; });
+  /* KM-66: eigene Skala (z. B. Portal „Mein Stand“ 0/50/100 ohne Notenschwellen); ohne Liste unverändert die Prüfungs-Skala. */
+  if(liste) liste.forEach(function(m){ set[m] = 1; }); else GRADE.forEach(function(g){ set[g[0]] = 1; });
   /* Eng liegende Schwellen (75/93/100): Beschriftung auf schmalen Screens ausblenden, Strich bleibt. */
-  var tight = {20:1, 75:1, 93:1};
+  var tight = liste ? {} : {20:1, 75:1, 93:1};
   return Object.keys(set).map(Number).sort(function(a, b){ return a - b; }).map(function(m){
     var cls = "thway-mk" + (m === 0 ? " thway-mk0" : "") + (m === 93 ? " thway-mk93" : "") + (m === 100 ? " thway-mk100" : "") + (tight[m] ? " thway-mk-sm" : "");
     return '<i class="'+cls+'" style="left:'+m+'%"><span>'+m+' %</span></i>';
@@ -178,7 +179,9 @@ function wayUeben(res){
   if(!t) return "";
   return '<p><a class="thway-ueben" href="'+esc(t.link)+'">Gezielt weiterüben</a> in <b>'+esc(t.name)+'</b>.</p>';
 }
-function wayBar(g){
+/* o (KM-66, optional): {aria, marks:[…], unit:"Themen"} – ohne o identische Ausgabe wie bisher (Prüfungs-Weg). */
+function wayBar(g, o){
+  o = o || {};
   var p = g.p == null ? 0 : Math.max(0, Math.min(100, +g.p || 0));
   var has = !(g.p == null || g.n === 0);
   var uid = String(++WAY_UID);
@@ -186,17 +189,17 @@ function wayBar(g){
   var label = p + " %";
   var aria = !has ? "noch keine Daten, 0 Prozent" : (p + " Prozent, gewichteter Mittelwert der erfassten Themen");
   return '<div class="thway-path'+(p >= 100 ? " thway-done" : "")+(has ? "" : " thway-leer")+'">'
-    + '<div class="thway-pct '+g.c+'"><b>'+label+'</b><span>'+(has ? g.n+" von "+g.of+" Themen erfasst" : "Noch keine Daten")+'</span></div>'
+    + '<div class="thway-pct '+g.c+'"><b>'+label+'</b><span>'+(has ? g.n+" von "+g.of+" "+(o.unit || "Themen")+" erfasst" : "Noch keine Daten")+'</span></div>'
     + '<div class="thway-main">'
     + '<div class="thway-botslot" aria-hidden="true">'
     + '<span class="thway-bot thway-'+pose+'" style="--p:'+p+'">'+wayBotSvg(pose, 48, uid)+'</span>'
     + (p >= 100 ? wayConfetti(uid) : "")
     + '</div>'
     + '<div class="thway-scale">'
-    + '<div class="thway-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'" aria-valuetext="'+esc(aria)+'" aria-label="Mein Weg zur Prüfung">'
+    + '<div class="thway-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+p+'" aria-valuetext="'+esc(aria)+'" aria-label="'+esc(o.aria || "Mein Weg zur Prüfung")+'">'
     + '<span class="thway-fill '+g.c+'" style="--p:'+p+'"></span>'
     + '</div>'
-    + '<span class="thway-marks" aria-hidden="true">'+wayMarks()+'</span>'
+    + '<span class="thway-marks" aria-hidden="true">'+wayMarks(o.marks)+'</span>'
     + '</div></div>'
     + '</div>';
 }
@@ -331,7 +334,7 @@ function studentViewHtml(res, opts){
 var PRINT_CSS = CSS
   + "@page{size:A4;margin:12mm}@media print{.no-print{display:none!important}body{background:#fff;color:#212529}.kfd-page{break-after:page;page-break-after:always}.kfd-page:last-child{break-after:auto;page-break-after:auto}.thgrid{grid-template-columns:62mm 1fr;gap:.5rem}.thsvg{max-width:62mm;max-height:62mm}.thway{padding:.45rem .6rem;gap:.4rem}.thway-path{flex-direction:row-reverse!important;align-items:center!important}.thway-pct{align-self:auto!important;margin-bottom:14px!important}.thway .thbig b,.thway-pct b{font-size:1.35rem}.thway-fill,.thway-bot,.thway-k{animation:none!important}.thway-fill{width:min(100%,calc(var(--p,0)*1%))!important;max-width:100%!important}.thway-bot{left:calc(24px + (100% - 48px)*var(--p,0)/100)!important;transform:translateX(-50%)!important}.thway-konf{display:none!important}.thway-botslot{height:40px}.thway-bot,.thway-bot .thway-svg{width:40px;height:40px}.kfd-head,.thway{break-inside:avoid;page-break-inside:avoid}.thl{margin:0}.thsvg text{fill:#343a40!important}.thway,.thrw,.thpc,#thModal .thbox{color:#212529!important}}";;
 
-window.THEMEN = {merged:merged, home:home, homeHtml:homeHtml, LIST:LIST, compute:compute, fromStorage:fromStorage, fromText:fromText, fromRing:fromRing, teacherTable:teacherTable, detailHtml:detailHtml, wayHtml:wayHtml, ringSvg:ringSvg, bar:bar, studentViewHtml:studentViewHtml, poolHtml:poolHtml, ensureCss:ensureCss, CSS:CSS, PRINT_CSS:PRINT_CSS, T_ROT:T_ROT, T_GELB:T_GELB, noteOf:noteOf, cls:cls, taskTip:function(id){ return window.KFTip ? KFTip.text(id) : ""; }, tipHtml:function(id, inner){ return window.KFTip ? KFTip.html(id, inner) : String(id==null?"":id); }};
+window.THEMEN = {merged:merged, home:home, homeHtml:homeHtml, LIST:LIST, compute:compute, fromStorage:fromStorage, fromText:fromText, fromRing:fromRing, teacherTable:teacherTable, detailHtml:detailHtml, wayHtml:wayHtml, wayBar:wayBar, ringSvg:ringSvg, bar:bar, studentViewHtml:studentViewHtml, poolHtml:poolHtml, ensureCss:ensureCss, CSS:CSS, PRINT_CSS:PRINT_CSS, T_ROT:T_ROT, T_GELB:T_GELB, noteOf:noteOf, cls:cls, taskTip:function(id){ return window.KFTip ? KFTip.text(id) : ""; }, tipHtml:function(id, inner){ return window.KFTip ? KFTip.html(id, inner) : String(id==null?"":id); }};
 /* Knopf nur auf Schülerseiten mit Anmeldung */
 
 /* Mein Stand (17.11.2026): benachbartes kf-stand.js nachladen – nicht im Portal (liegt schon in index.html). */
