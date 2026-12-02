@@ -1,0 +1,83 @@
+WEBVTT
+
+NOTE Video-Hilfe T8f (Trigonometrie Teil 2), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:05.691
+Hallo! In Aufgabe T8f misst du die Breite
+eines Flusses, ohne ihn zu überqueren.
+
+2
+00:00:05.891 --> 00:00:12.084
+A und B stehen am Ufer, 80 Meter voneinander
+entfernt. Auf der anderen Seite steht der Baum C.
+
+3
+00:00:12.284 --> 00:00:16.732
+Gemessen sind die Winkel 62
+Grad bei A und 48 Grad bei B.
+
+4
+00:00:16.932 --> 00:00:22.245
+Teil a: Gesucht ist die Entfernung
+von A zum Baum, also die Strecke AC.
+
+5
+00:00:22.995 --> 00:00:32.445
+Schritt 1: Den Winkel bei C bekommst du mit der Winkelsumme:
+180 Grad minus 62 Grad minus 48 Grad gleich 70 Grad.
+
+6
+00:00:32.645 --> 00:00:39.784
+Jetzt hast du ein bekanntes Paar: Die 80 Meter liegen
+gegenüber vom Winkel bei C, also gegenüber von 70 Grad.
+
+7
+00:00:39.984 --> 00:00:45.791
+Die gesuchte Strecke AC liegt gegenüber vom
+Winkel bei B, also gegenüber von 48 Grad.
+
+8
+00:00:46.541 --> 00:00:55.229
+Schritt 2: Sinussatz: AC durch Sinus 48
+Grad gleich 80 Meter durch Sinus 70 Grad.
+
+9
+00:00:55.429 --> 00:01:02.570
+Umstellen und einsetzen: AC gleich 80
+mal Sinus 48 Grad durch Sinus 70 Grad.
+
+10
+00:01:02.770 --> 00:01:07.435
+Das sind ungefähr 63,3
+Meter, gerundet 63 Meter.
+
+11
+00:01:08.385 --> 00:01:15.998
+Teil b: Die Breite des Flusses ist der kürzeste Abstand
+vom Baum zum Ufer. Das ist die Höhe h, senkrecht auf AB.
+
+12
+00:01:16.198 --> 00:01:24.671
+Die Höhe teilt das Dreieck. Links entsteht ein rechtwinkliges
+Dreieck mit der Hypotenuse AC und dem Winkel 62 Grad.
+
+13
+00:01:24.871 --> 00:01:32.091
+h ist die Gegenkathete zu 62 Grad. Also
+gilt: Sinus 62 Grad gleich h durch AC.
+
+14
+00:01:32.291 --> 00:01:41.564
+Umgestellt: h gleich AC mal Sinus 62
+Grad, also ungefähr 63,3 mal 0,883.
+
+15
+00:01:41.764 --> 00:01:47.502
+Das sind ungefähr 55,9 Meter. Der
+Fluss ist also etwa 56 Meter breit.
+
+16
+00:01:48.152 --> 00:01:53.091
+Den Rechenweg schreibst du ins Heft. Hier auf
+der Seite trägst du nur die zwei Ergebnisse ein.

@@ -1,0 +1,68 @@
+WEBVTT
+
+NOTE Video-Hilfe T8d (Trigonometrie Teil 2), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:06.991
+Hallo! In Aufgabe T8d berechnest du zuerst
+den Winkel Alpha und dann die Seite c.
+
+2
+00:00:07.191 --> 00:00:13.928
+Gegeben sind: b gleich 12 cm, Beta
+gleich 110 Grad und Gamma gleich 30 Grad.
+
+3
+00:00:14.678 --> 00:00:21.786
+Schritt 1: Alpha bekommst du mit der Winkelsumme. Im
+Dreieck ergeben alle drei Winkel zusammen 180 Grad.
+
+4
+00:00:21.986 --> 00:00:29.270
+Also: Alpha gleich 180 Grad minus 110
+Grad minus 30 Grad. Das sind 40 Grad.
+
+5
+00:00:30.020 --> 00:00:37.397
+Schritt 2: Für c brauchst du ein bekanntes Paar. b
+und Beta liegen sich gegenüber, und beide kennst du.
+
+6
+00:00:37.597 --> 00:00:40.201
+Die gesuchte Seite c
+liegt gegenüber von Gamma.
+
+7
+00:00:40.401 --> 00:00:45.689
+Der Sinussatz lautet also: c durch
+Sinus Gamma gleich b durch Sinus Beta.
+
+8
+00:00:45.889 --> 00:00:50.850
+Mal Sinus Gamma ergibt: c gleich b
+mal Sinus Gamma durch Sinus Beta.
+
+9
+00:00:51.600 --> 00:00:56.629
+Schritt 3: Setz die Werte ein.
+Der Taschenrechner steht auf DEG.
+
+10
+00:00:56.829 --> 00:01:03.609
+Sinus 30 Grad ist genau 0,5.
+Sinus 110 Grad ist ungefähr 0,940.
+
+11
+00:01:03.809 --> 00:01:08.842
+Keine Sorge: Auch bei einem stumpfen
+Winkel wie 110 Grad ist der Sinus positiv.
+
+12
+00:01:09.042 --> 00:01:15.358
+Das ergibt ungefähr 6,39.
+Gerundet ist c ungefähr 6,4 cm.
+
+13
+00:01:16.008 --> 00:01:20.793
+Den Rechenweg schreibst du ins Heft. Hier auf
+der Seite trägst du nur die Ergebnisse ein.
