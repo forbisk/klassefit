@@ -276,6 +276,7 @@
     if (!grob) user.focus();
   }
 
+  var LEHRER_WERKZEUG = { "informatik6-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]] };
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
   function card(s) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material;
@@ -292,8 +293,12 @@
     };
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
       onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
+    /* 02.12.2026: Lehrkraft-Werkzeuge direkt an der Karte (Beamer-Ansicht/Übersicht der Informatik-6-Stationen), gleiche Sitzung, kein eigener Link/Passwort */
+    var werkzeuge = (S.sess && S.sess.rolle === "lehrer" && LEHRER_WERKZEUG[s.key] && okFolder(s.ordner)) ? LEHRER_WERKZEUG[s.key].map(function (w) {
+      return h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: w[0],
+        onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/" + w[1]; } }); }) : [];
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: dupText(s) }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
-      !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }));
+      !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }), werkzeuge);
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
