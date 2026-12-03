@@ -178,12 +178,119 @@ html.ruhe body{overflow:hidden}
 .ta-figur{font-size:4.5rem;transition:transform .25s}.ta-figur.mv-sp{transform:translateY(-24px)}.ta-figur.mv-dr{transform:rotate(360deg)}.ta-figur.mv-ar{transform:scale(1.2)}.ta-figur.mv-st{transform:translateY(8px)}.ta-figur.mv-vb{transform:rotate(25deg)}.ta-figur.jubel{transform:scale(1.3)}
 .ta-getanzt .ta-m{font-size:1.1rem}
 /* Wenn-dann-sonst */
-.rg{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:700px){.rg{grid-template-columns:1fr}}
-.rg-prog{background:#fdf2f8;border-radius:14px;padding:10px 12px}.rg-test{background:#f8fafc;border-radius:14px;padding:10px 12px}.rg-titel{font-weight:900;margin-bottom:6px}
+/* Wenn-dann-sonst + Bühne */
+.rg{display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"buehne buehne" "prog test";gap:12px}
+@media (max-width:700px){.rg{grid-template-columns:1fr;grid-template-areas:"buehne" "prog" "test"}}
+.rg-buehne{grid-area:buehne;border-radius:16px;overflow:hidden;box-shadow:0 1px 4px rgba(0,0,0,.12);background:#0f172a;color:#fff;scroll-margin-top:76px}
+.rg-prog{grid-area:prog;background:#fdf2f8;border-radius:14px;padding:10px 12px}
+.rg-test{grid-area:test;background:#f8fafc;border-radius:14px;padding:10px 12px}
+.rg-titel{font-weight:900;margin-bottom:6px}
 .rg-z{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0}.rg-z.ein{margin-left:26px}
 .kw{border-radius:8px;padding:3px 10px;color:#fff;font-size:.95rem}.kw-w{background:#db2777}.kw-d{background:#0f766e}.kw-s{background:#7c3aed}
 .rg-s{font:700 1rem var(--font);padding:6px;border-radius:10px;border:2px solid var(--line);max-width:100%}
-.rg-tab{width:100%;border-collapse:collapse}.rg-tab th,.rg-tab td{padding:6px;border-bottom:1px solid var(--line);text-align:left}.rg-tab tr.ok td{background:#f0fdf4}.rg-tab tr.bad td{background:#fef2f2}.rg-ok{font-weight:900;width:1.5em}
+.rg-tab{width:100%;border-collapse:collapse}.rg-tab th,.rg-tab td{padding:6px;border-bottom:1px solid var(--line);text-align:left}
+.rg-tab tr.ok td{background:#f0fdf4}.rg-tab tr.bad td{background:#fef2f2}
+.rg-tab tr.now td{background:#fef3c7;outline:3px solid #f59e0b;outline-offset:-3px}
+.rg-ok{font-weight:900;width:1.5em}
+.rg-szene{position:relative;height:236px;width:100%;overflow:hidden}
+.rg-himmel{position:absolute;inset:0}
+.rg-caption{font-weight:800;font-size:1.2rem;padding:8px 12px;background:#1e293b;min-height:2.4em;text-align:center}
+.rg-ampel{position:absolute;left:12px;top:14px;background:#0b1220;border-radius:16px;padding:7px 6px;display:flex;flex-direction:column;gap:6px;z-index:3;box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.lampe{display:block;width:30px;height:30px;border-radius:50%;background:#3f3f46;box-shadow:inset 0 0 0 2px #111}
+.lampe.rot.an{background:#ef4444;color:#ef4444;box-shadow:0 0 16px 6px #ef4444,inset 0 0 0 2px #7f1d1d;animation:rg-glow .8s ease-in-out infinite}
+.lampe.gelb.an{background:#facc15;color:#facc15;box-shadow:0 0 16px 6px #facc15,inset 0 0 0 2px #854d0e;animation:rg-glow .8s ease-in-out infinite}
+.lampe.gruen.an{background:#22c55e;color:#22c55e;box-shadow:0 0 16px 6px #22c55e,inset 0 0 0 2px #14532d;animation:rg-glow .8s ease-in-out infinite}
+@keyframes rg-glow{50%{filter:brightness(1.35)}}
+.rg-akteur{position:absolute;bottom:28px;left:38%;z-index:4;font-size:4.4rem;line-height:1;transition:transform .3s;display:flex;align-items:flex-end;gap:2px}
+.rg-acc{font-size:2rem;position:absolute;left:50%;top:-8px;transform:translateX(-50%)}
+.rg-fx{position:absolute;right:-1.1em;top:-.3em;font-size:1.6rem}
+.rg-strasse{display:none}
+.rg-napf,.rg-hunger,.rg-ball{display:none}
+/* Fußgänger */
+.art-fuss .rg-himmel{background:linear-gradient(#7dd3fc 0 58%, #94a3b8 58% 62%, #cbd5e1 62%)}
+.art-fuss .lampe.gelb{display:none}
+.art-fuss .rg-akteur{left:28%}
+.art-fuss .rg-akteur.akt-gehen{animation:rg-geht 1.1s ease-in forwards}
+.art-fuss .rg-akteur.akt-warten{animation:rg-tipp .7s ease-in-out 2}
+.art-fuss .rg-akteur.akt-tanzen{animation:rg-tanz .45s ease-in-out infinite}
+.art-fuss .rg-akteur.falsch{animation:rg-wackel .4s linear 3}
+@keyframes rg-geht{from{transform:translateX(0)}to{transform:translateX(110px)}}
+@keyframes rg-tipp{50%{transform:translateY(-6px)}}
+@keyframes rg-tanz{0%,100%{transform:rotate(-16deg) scale(1)}50%{transform:rotate(16deg) scale(1.12) translateY(-14px)}}
+@keyframes rg-wackel{25%{transform:translateX(-10px) rotate(-8deg)}75%{transform:translateX(10px) rotate(8deg)}}
+/* Auto / Kreuzung */
+.art-auto .rg-himmel{background:linear-gradient(#1e3a5f 0 48%, #111827 48%)}
+.art-auto .rg-strasse{display:block;position:absolute;left:0;right:0;bottom:0;height:52%;background:
+  linear-gradient(#f8fafc 0 0) 0 0 / 8px 100% no-repeat,
+  repeating-linear-gradient(90deg,#facc15 0 18px,transparent 18px 36px) 0 48% / 100% 6px no-repeat,
+  #374151}
+.art-auto .rg-akteur{left:12%;bottom:18px;font-size:4rem}
+.art-auto .rg-akteur.akt-fahren{animation:rg-fahrt 1.1s ease-in forwards}
+.art-auto .rg-akteur.akt-bremsen{animation:rg-bremse 1.1s ease-out forwards}
+.art-auto .rg-akteur.akt-halt{animation:rg-halt .5s ease-out forwards}
+.art-auto .rg-akteur.akt-hupen{animation:rg-wackel .35s linear 3}
+.art-auto .rg-akteur.akt-fahren.falsch{animation:rg-crash .9s ease-in forwards}
+@keyframes rg-fahrt{from{transform:translateX(0)}to{transform:translateX(160px)}}
+@keyframes rg-bremse{from{transform:translateX(0)}to{transform:translateX(55px)}}
+@keyframes rg-halt{from{transform:translateX(0)}to{transform:translateX(18px)}}
+@keyframes rg-crash{0%{transform:translateX(0)}55%{transform:translateX(70px)}70%{transform:translateX(62px) rotate(-12deg)}100%{transform:translateX(62px) rotate(-8deg)}}
+/* Wetter */
+.art-wetter .rg-ampel,.art-wetter .rg-strasse{display:none}
+.art-wetter .rg-himmel{background:linear-gradient(#38bdf8,#e0f2fe)}
+.art-wetter .rg-buehne[data-wetter="sonne"] .rg-himmel{background:linear-gradient(#fde047,#fdba74 55%,#86efac)}
+.art-wetter .rg-buehne[data-wetter="sonne"] .rg-himmel::before{content:"☀️";position:absolute;right:16px;top:10px;font-size:3.2rem;filter:drop-shadow(0 0 12px #facc15)}
+.art-wetter .rg-buehne[data-wetter="regen"] .rg-himmel{background:linear-gradient(#475569,#94a3b8)}
+.art-wetter .rg-buehne[data-wetter="regen"] .rg-himmel::before{content:"🌧️";position:absolute;right:14px;top:12px;font-size:3.2rem;z-index:2}
+.art-wetter .rg-buehne[data-wetter="regen"] .rg-himmel::after{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(205deg,transparent 0 14px,rgba(241,245,249,.55) 14px 15px);animation:rg-regen .55s linear infinite;pointer-events:none}
+@keyframes rg-regen{from{background-position:0 0}to{background-position:12px 24px}}
+.art-wetter .rg-akteur{left:42%;bottom:22px}
+.art-wetter .rg-akteur.akt-schirm .rg-acc{top:-1.1em;font-size:2.6rem}
+.art-wetter .rg-akteur.akt-brille .rg-acc{top:.35em;font-size:1.5rem}
+.art-wetter .rg-akteur.akt-badehose .rg-acc{top:auto;bottom:-.15em;font-size:1.7rem}
+.art-wetter .rg-akteur.falsch{animation:rg-wackel .4s linear 3}
+/* Bello */
+.art-bello .rg-ampel,.art-bello .rg-strasse{display:none}
+.art-bello .rg-himmel{background:linear-gradient(#bbf7d0,#fef9c3 55%,#d9f99d)}
+.art-bello .rg-himmel::after{content:"🏠";position:absolute;right:14px;bottom:8px;font-size:3.2rem}
+.art-bello .rg-napf{display:block;position:absolute;left:16px;bottom:18px;font-size:2.6rem;z-index:3}
+.art-bello .rg-akteur{left:40%;bottom:20px}
+.art-bello .rg-akteur.akt-fuettern{animation:rg-friss .7s ease-in-out forwards}
+.art-bello .rg-akteur.akt-spielen{animation:rg-renn 1.1s ease-in-out}
+.art-bello .rg-akteur.akt-schlafen{animation:rg-schlaf .6s ease-out forwards}
+.art-bello .rg-akteur.akt-fuettern .rg-acc{top:auto;bottom:.1em;left:-1.4em;font-size:2.3rem}
+.art-bello .rg-akteur.falsch{animation:rg-wackel .4s linear 3}
+.art-bello .rg-ball{display:none;position:absolute;left:48%;bottom:70px;font-size:1.8rem;z-index:5}
+.art-bello .rg-buehne.aktion .rg-akteur.akt-spielen ~ .rg-ball,
+.art-bello.aktion .rg-ball{display:block} /* fallback */
+.art-bello .rg-buehne.aktion .akt-spielen ~ .rg-ball{display:block;animation:rg-ball 1s ease-out forwards}
+@keyframes rg-friss{30%,100%{transform:translate(-36px,18px) scale(1.05)}}
+@keyframes rg-renn{0%{transform:translateX(0)}45%{transform:translateX(80px) translateY(-16px)}100%{transform:translateX(0)}}
+@keyframes rg-schlaf{to{transform:rotate(70deg) translateY(12px)}}
+@keyframes rg-ball{0%{transform:translate(0,0);opacity:1}100%{transform:translate(90px,-50px);opacity:.3}}
+.art-bello .rg-hunger{display:none}
+.art-bello.mit-hunger .rg-napf{display:none}
+.art-bello.mit-hunger .rg-hunger{display:flex;position:absolute;left:12px;right:12px;top:14px;z-index:4;align-items:center;gap:8px;background:rgba(15,23,42,.82);color:#fff;border-radius:12px;padding:6px 10px;font-weight:800}
+.rg-hunger-k{white-space:nowrap}
+.rg-hunger-bar{flex:1;height:18px;background:#1e293b;border-radius:9px;overflow:hidden;box-shadow:inset 0 0 0 2px #0f172a}
+.rg-hunger-bar i{display:block;height:100%;width:0;background:#22c55e;border-radius:9px;transition:width .6s ease}
+.rg-hunger-bar i.viel{background:#ef4444}
+.rg-hunger-z{font-size:1.3rem;min-width:1.4em;text-align:right}
+.rg-akteur.gut .rg-koerper{filter:drop-shadow(0 0 6px #86efac)}
+.rg-akteur.falsch .rg-koerper{filter:drop-shadow(0 0 6px #f87171)}
+@media (prefers-reduced-motion:reduce){
+  .rg-buehne *,.rg-buehne *::before,.rg-buehne *::after{animation:none!important;transition:none!important}
+  .art-fuss .rg-akteur.akt-gehen{transform:translateX(110px)}
+  .art-auto .rg-akteur.akt-fahren{transform:translateX(160px)}
+  .art-auto .rg-akteur.akt-bremsen{transform:translateX(55px)}
+  .art-auto .rg-akteur.akt-halt{transform:translateX(18px)}
+  .art-bello .rg-akteur.akt-schlafen{transform:rotate(70deg) translateY(12px)}
+}
+@media (max-width:390px){
+  .rg-szene{height:190px}
+  .rg-akteur{font-size:3.6rem}
+  .lampe{width:22px;height:22px}
+  .rg-caption{font-size:1.02rem}
+}
 /* Schildkröte */
 .sk-feld{background:#fff;border-radius:14px;padding:6px;box-shadow:0 1px 3px rgba(0,0,0,.08)}.sk-cv{width:100%;max-width:400px;aspect-ratio:1;display:block;margin:auto;border-radius:10px}
 /* Finale 2 */
