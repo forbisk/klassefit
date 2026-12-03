@@ -30,3 +30,10 @@ body.beamer{background:#0b2a28;color:#fff}
 @media (max-width:1000px){.bm-unten{grid-template-columns:1fr}.bm-st{grid-template-columns:150px 1fr 80px}}
 /* Signale-Overlay in der Beamer-Ansicht nicht in Folien-Pixeln */
 .beamer .sg-overlay{position:fixed}
+.bm-mission button{background:#134e4a;font-size:1.1rem;padding:6px 14px;margin-right:4px}.bm-mission button.an{background:#a78bfa;color:#1e1b4b}
+.karte-btn{background:#f59e0b;color:#1c1917;font-size:1.1rem}
+.bm-karte-ovl{position:fixed;inset:0;background:rgba(2,6,23,.88);display:none;z-index:40;overflow:auto;padding:2vh 2vw}.bm-karte-ovl.an{display:block}
+.bm-karte-box{background:#f8fafc;color:#16302d;border-radius:18px;padding:14px 20px;max-width:1700px;margin:auto}
+.bm-karte-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px}.bm-karte-kopf h2{font-size:2rem;margin:0}
+.bm-karte-ovl .bk-grid{grid-template-columns:repeat(4,1fr);gap:12px}.bm-karte-ovl .bk{padding:12px 14px}.bm-karte-ovl .bk-kopf{font-size:1.35rem}.bm-karte-ovl .bk p{font-size:1.08rem}.bm-karte-ovl .bk .bk-bsp{font-size:1rem}
+@media (max-width:1100px){.bm-karte-ovl .bk-grid{grid-template-columns:repeat(2,1fr)}}

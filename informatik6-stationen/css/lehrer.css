@@ -12,3 +12,5 @@ main.breit{max-width:1500px}
 .warn{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:10px 14px;margin:8px 0}
 
 .loes-sec{margin-top:14px}.loes-sec ol{margin:8px 0 0 1.2em;padding:0}.loes-sec li{margin:6px 0;line-height:1.45}
+.lw-leiste [data-m]{background:#e2ecea;color:var(--ink)}.lw-leiste [data-m].an{background:#7c3aed;color:#fff}.lw-mission{margin-left:8px}
+.loes-mission{margin-top:22px;font-size:1.6rem}.loes-nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
