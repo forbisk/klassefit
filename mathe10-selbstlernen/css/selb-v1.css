@@ -1,0 +1,10 @@
+/* KM-66: Ergänzungen für die Selbstarbeit „Ähnlichkeit · Module 0–5“ (Formeln mit KaTeX, Auswahl-Aufgaben, Theorie-Links) */
+.task .q .katex,.task .hint .katex,.task .sol .katex,.merke .katex,.intro .katex,.bsp .katex,label.chk .katex,.fld .katex,.fb .katex{font-size:1.06em}
+.task .katex-display{overflow-x:auto;overflow-y:hidden}
+label.chk.mc{display:flex;gap:.5rem;align-items:flex-start;margin:.25rem 0;cursor:pointer}
+label.chk.mc input{margin-top:.25rem;flex:none;width:1.1rem;height:1.1rem}
+.figwrap svg{max-width:100%;height:auto}
+.bsp .theo-link{margin:.35rem 0}
+.bsp .theo-link a{font-weight:700}
+/* Gemini-Befund 03.12.: Formeln nicht mitten im Ausdruck umbrechen (nach =, ·, :, <) */
+.task .katex,.merke .katex,.intro .katex,.bsp .katex,label.chk .katex,.fb .katex{white-space:nowrap}
