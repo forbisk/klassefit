@@ -47,7 +47,7 @@ function fromStorage(){
 function line(text, tag){ var m = new RegExp("^"+tag+" (\\{.*\\})$", "m").exec(String(text||"")); try{ return m ? JSON.parse(m[1]) : null; }catch(e){ return null; } }
 function fromText(text){
   var src = {done:{}, slk:0, wdh:0, start:null};
-  [["trig","TRIG"],["trig2","TRIG2"],["pyth","PYTH"],["aehn","AEHN"],["ssk","SSK"],["koerp","KOERP"],["quad","QUAD"],["teil1","TEIL1"],["trig","SINFKT"]].forEach(function(kk){ var l = line(text, kk[1]), o = {}; if(l && l.d) l.d.forEach(function(id){ o[id] = 1; }); src.done[kk[0]] = Object.assign(src.done[kk[0]]||{}, o); });
+  [["trig","TRIG"],["trig2","TRIG2"],["pyth","PYTH"],["aehn","AEHN"],["ssk","SSK"],["koerp","KOERP"],["quad","QUAD"],["teil1","TEIL1"],["trig","SINFKT"],["ka1","KA1"]].forEach(function(kk){ var l = line(text, kk[1]), o = {}; if(l && l.d) l.d.forEach(function(id){ o[id] = 1; }); src.done[kk[0]] = Object.assign(src.done[kk[0]]||{}, o); });
   var s = line(text, "SLK"); if(s) src.slk = s.n || 0;
   var w = line(text, "WDH"); if(w && w.d) src.wdh = w.d.length;
   var st = line(text, "START"); if(st && st.t) src.start = st.t;

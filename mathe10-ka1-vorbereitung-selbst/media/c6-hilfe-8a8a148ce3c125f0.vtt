@@ -1,0 +1,57 @@
+WEBVTT
+
+NOTE Video-Hilfe C6 (KA-Vorbereitung 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:06.436
+Hallo! In Aufgabe C6 ist der Querschnitt
+eines Deiches ein gleichschenkliges Trapez.
+
+2
+00:00:06.636 --> 00:00:14.052
+Die Krone ist 3,5 m breit, der Deich 4,5 m
+hoch, und die Böschungen sind um 37° geneigt.
+
+3
+00:00:14.802 --> 00:00:16.806
+Schritt 1: Zerlege das Trapez.
+
+4
+00:00:16.806 --> 00:00:22.351
+Links und rechts entsteht je ein rechtwinkliges
+Dreieck, in der Mitte ein Rechteck.
+
+5
+00:00:22.551 --> 00:00:29.876
+Im linken Dreieck ist die Höhe 4,5 m die Gegenkathete
+von 37°. Die Böschung ist die Hypotenuse.
+
+6
+00:00:30.626 --> 00:00:44.048
+Schritt 2: sin 37° = 4,5 durch Böschung.
+Umgestellt: Böschung = 4,5 durch sin 37° ≈ 7,48 m.
+
+7
+00:00:44.798 --> 00:00:51.763
+Schritt 3: Der waagerechte
+Überstand x ist die Ankathete.
+
+8
+00:00:51.763 --> 00:00:58.973
+tan 37° = 4,5 durch x, also
+x = 4,5 durch tan 37° ≈ 5,97 m.
+
+9
+00:00:59.173 --> 00:01:08.777
+Die Sohle ist Krone plus zweimal
+x: 3,5 + 2 · 5,97 ≈ 15,44 m.
+
+10
+00:01:09.527 --> 00:01:19.620
+Schritt 4: Trapezfläche ist Sohle plus
+Krone, durch 2, mal Höhe. A ≈ 42,62 m².
+
+11
+00:01:20.270 --> 00:01:24.407
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

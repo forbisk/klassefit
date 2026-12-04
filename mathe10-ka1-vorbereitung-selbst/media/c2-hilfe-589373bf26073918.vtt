@@ -1,0 +1,63 @@
+WEBVTT
+
+NOTE Video-Hilfe C2 (KA-Vorbereitung 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:06.356
+Hallo! In Aufgabe C2 ist das Dreieck
+rechtwinklig, der rechte Winkel liegt bei C.
+
+2
+00:00:06.556 --> 00:00:14.317
+Gegeben sind c = 8,5 cm und α = 33°.
+Gesucht sind die Seiten a und b.
+
+3
+00:00:15.067 --> 00:00:18.221
+Schritt 1: Benenne die
+Seiten aus Sicht von α.
+
+4
+00:00:18.421 --> 00:00:22.068
+c liegt gegenüber dem rechten
+Winkel. Das ist die Hypotenuse.
+
+5
+00:00:22.268 --> 00:00:29.138
+a liegt α gegenüber, also ist a die Gegenkathete.
+b liegt an α an, b ist die Ankathete.
+
+6
+00:00:29.888 --> 00:00:35.225
+Schritt 2: Für a brauchst du Gegenkathete
+und Hypotenuse. Das ist der Sinus.
+
+7
+00:00:35.425 --> 00:00:40.789
+sin α = a durch c. Nimm beide
+Seiten mal c, dann steht a allein.
+
+8
+00:00:40.989 --> 00:00:47.985
+In den Taschenrechner, auf DEG gestellt,
+tippst du: 8,5 mal sin 33 gleich.
+
+9
+00:00:48.185 --> 00:00:55.560
+Er zeigt 4,6294… Auf zwei
+Nachkommastellen gerundet: a ≈ 4,63 cm.
+
+10
+00:00:56.310 --> 00:01:01.763
+Schritt 3: Für b brauchst du Ankathete
+und Hypotenuse. Das ist der Kosinus.
+
+11
+00:01:01.963 --> 00:01:12.556
+b = 8,5 · cos 33°. Das ist
+ungefähr 7,1287, also b ≈ 7,13 cm.
+
+12
+00:01:13.206 --> 00:01:17.992
+Den Rechenweg schreibst du ins Heft. Hier auf
+der Seite trägst du nur die Ergebnisse ein.

@@ -1,0 +1,187 @@
+/* =========================================================
+   Klasse-10-Folien (Körper, Quadratik) – Ergänzungen zum gemeinsamen
+   Folien-Design (_lib/folien/deck.css + slides.css + mathe10.css).
+   Alles unter .k10, damit nichts in andere Decks wirkt. Bühne 1920 × 1080.
+   ========================================================= */
+.k10 .lead{font-size:38px;line-height:1.3;color:var(--ink-2);margin:0 0 22px;max-width:1650px}
+.k10 .slide h2{font-size:72px;margin-bottom:26px}
+.k10 .slide h2 .niv{font-size:30px;vertical-align:middle;margin-left:18px;position:relative;top:-6px}
+.k10 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.8em;line-height:1.05;margin:0 .1em;position:relative;top:-.05em}
+.k10 .fr .nu{border-bottom:.09em solid currentColor;padding:0 .14em .05em}
+.k10 .fr .de{padding:.05em .14em 0}
+.k10 .per{text-decoration:overline;text-decoration-thickness:.08em}
+.k10 .m i,.k10 .st i,.k10 .vk i,.k10 .fk i{font-style:italic;color:var(--xcol);font-weight:800;padding-right:.04em}
+.k10 .u{font-weight:700;color:var(--ink-2)}
+.k10 .hl2{color:#e8590c}
+/* Farbcodes der Größen (gleich in Text und Figur) */
+.k10 .c-h{color:#c2185b!important}.k10 .c-r{color:#e8590c!important}.k10 .c-s{color:#0b7285!important}.k10 .c-a{color:#1d4ed8!important}.k10 .c-g{color:#a16207!important}
+.k10 .m i.c-h,.k10 .st i.c-h{color:#c2185b}.k10 .m i.c-r,.k10 .st i.c-r{color:#e8590c}.k10 .m i.c-s,.k10 .st i.c-s{color:#0b7285}.k10 .m i.c-a,.k10 .st i.c-a{color:#1d4ed8}
+
+/* Karten-Raster (Körper-Galerie, Formelübersicht) */
+.k10 .gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;flex:1;min-height:0}
+.k10 .gal.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.k10 .gal .gc{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:16px 18px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;border-top:12px solid var(--gc,var(--accent));min-height:0}
+.k10 .gal .gc svg{width:100%;height:auto;max-height:250px;flex:1;min-height:0}
+.k10 .gal .gc b{font:600 40px/1.1 var(--font-head);color:var(--gc,var(--accent));margin-top:6px}
+.k10 .gal .gc small{font-size:27px;color:var(--ink-2);text-align:center;line-height:1.25;margin-top:4px}
+.k10 .gal .gc .fk{font-size:32px;font-weight:800;margin-top:6px;white-space:nowrap}
+
+/* Figur + Erklärung nebeneinander */
+.k10 .fx{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;flex:1;min-height:0;align-items:stretch}
+.k10 .fx.w55{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+.k10 .fx.w45{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+.k10 .fig{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:18px;display:flex;align-items:center;justify-content:center;min-height:0;position:relative}
+.k10 .fig svg{width:100%;height:100%;max-height:760px;display:block}
+.k10 .fig .figcap{position:absolute;left:24px;top:16px;font:800 26px var(--font);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.k10 .col{display:flex;flex-direction:column;gap:22px;min-width:0;min-height:0}
+
+/* Schritt-Kette (Lösungswege, Beispiele) */
+.k10 .kette{display:flex;flex-direction:column;gap:14px;min-width:0}
+.k10 .st{display:grid;grid-template-columns:62px minmax(0,1fr);gap:18px;align-items:center;background:#fff;border-radius:20px;padding:14px 22px;box-shadow:inset 0 0 0 3px #e2e8f0;font-size:40px;line-height:1.3;font-weight:700}
+.k10 .st .n{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;font:900 30px/1 var(--font)}
+.k10 .st .w{display:block;font-size:28px;font-weight:700;color:var(--muted);line-height:1.25;margin-bottom:2px}
+.k10 .st .f{font-weight:800;white-space:nowrap}
+.k10 .st.fin{background:color-mix(in srgb,#15803d 12%,white);box-shadow:inset 0 0 0 4px #15803d}
+.k10 .st.fin .n{background:#15803d}
+.k10 .st.warn{background:#fff7d6;box-shadow:inset 0 0 0 3px #f7c948}
+.k10 .kette.sm .st{font-size:34px;padding:10px 18px}.k10 .kette.sm .st .w{font-size:25px}
+.k10 .kette.sm .st .n{width:48px;height:48px;font-size:26px}
+.k10 .antw{font-size:36px;font-weight:800;color:#15803d}
+
+/* Aufgabenfolien (eine Stufe je Folie) */
+.k10 .aufg{display:flex;gap:30px;flex:1;min-height:0}
+.k10 .aufg .alist{flex:1;display:grid;gap:22px;min-width:0;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,1fr)}
+.k10 .aufg .alist.n1,.k10 .aufg .alist.n2{grid-template-columns:minmax(0,1fr)}
+.k10 .aufg .alist.n3>.ak:first-child{grid-column:1/-1}
+.k10 .tbox{position:absolute;top:118px;right:64px;z-index:5}
+.k10 .tbox .twidget{margin:0}
+.k10 .slide.uebung .lead{max-width:calc(100% - 460px)}
+.k10 .ak.nofig{grid-template-columns:minmax(0,1fr)}
+.k10 .ak{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:20px 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;border-left:14px solid var(--lv,#15803d);min-height:0}
+.k10 .ak.soll{--lv:#1d4ed8}.k10 .ak.kann{--lv:#9333ea}
+.k10 .ak .t{font-size:38px;line-height:1.32;font-weight:600}
+.k10 .ak .t .k{display:inline-block;font:900 32px/1 var(--font);color:#fff;background:var(--lv,#15803d);border-radius:12px;padding:8px 14px;margin-right:14px;vertical-align:.12em}
+.k10 .ak .af svg{height:220px;width:auto;max-width:400px;display:block}
+.k10 .ak.big .af svg{height:300px;max-width:520px}
+.k10 .ak .tr{display:inline-block;font:800 24px/1 var(--font);background:#eef2ff;color:#3730a3;border-radius:999px;padding:6px 14px;margin-left:10px;vertical-align:.2em}
+.k10 .aufg .pa-side{width:400px}
+.k10 .aufg .phase{font-size:29px}
+.k10 .ak .opts{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.k10 .ak .opts span{font-size:32px;font-weight:700;background:#f1f5f9;border-radius:14px;padding:6px 16px}
+
+/* Lösungsfolien */
+.k10 .loes{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:36px;flex:1;min-height:0}
+.k10 .loes.nofig{grid-template-columns:minmax(0,1fr)}
+.k10 .loes .fig svg{max-height:700px}
+.k10 .aufgtxt{font-size:30px;line-height:1.3;color:var(--ink-2);background:#f8fafc;border-radius:16px;padding:10px 18px;border-left:8px solid var(--lv,#15803d)}
+.k10 .aufgtxt b.k{color:var(--lv,#15803d);font-weight:900;margin-right:8px}
+.k10 .aufgtxt.soll{--lv:#1d4ed8}.k10 .aufgtxt.kann{--lv:#9333ea}
+
+/* Merkkasten groß */
+.k10 .fbox{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px 26px;box-shadow:var(--shadow);font-size:46px;font-weight:800;white-space:nowrap;border:4px solid var(--accent)}
+.k10 .fbox small{font-size:26px;color:var(--muted);font-weight:800;margin-right:6px;text-transform:uppercase;letter-spacing:.05em}
+.k10 .frow{display:flex;gap:22px;flex-wrap:wrap;align-items:center}
+
+/* Interaktive Demos */
+.k10 .demo3{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:36px;flex:1;min-height:0}
+.k10 .demo3 .stage3{background:#fff;border-radius:28px;box-shadow:var(--shadow);position:relative;min-height:0;overflow:hidden;touch-action:none}
+.k10 .demo3 .stage3 svg{width:100%;height:100%;display:block}
+.k10 .ctrl{display:flex;flex-direction:column;gap:18px;min-width:0}
+.k10 .ctrl .row{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:800}
+.k10 .ctrl .row label{min-width:150px}
+.k10 .ctrl input[type=range]{flex:1;width:auto;height:46px;accent-color:var(--accent)}
+.k10 .ctrl .val{min-width:150px;text-align:right;font-variant-numeric:tabular-nums}
+.k10 .ctrl .seg{flex-wrap:wrap}
+.k10 .ctrl .seg button{font-size:28px;padding:12px 22px}
+.k10 .ctrl .btns{display:flex;gap:14px;flex-wrap:wrap}
+.k10 .anz{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:18px 26px;font-size:38px;font-weight:800;line-height:1.35}
+.k10 .anz .gr{display:flex;justify-content:space-between;gap:18px;white-space:nowrap}
+.k10 .anz .gr span:last-child{font-variant-numeric:tabular-nums}
+.k10 .anz .fakt{font-size:44px;color:#c2185b}
+.k10 .anz.hint{background:#fff7d6;box-shadow:none;border-left:10px solid #f7c948;font-size:32px;font-weight:700}
+.k10 .drag-hint{position:absolute;right:20px;bottom:14px;font:700 24px var(--font);color:var(--muted)}
+.k10 .ctr{display:inline-grid;place-items:center;min-width:64px;height:64px;border-radius:18px;background:var(--accent);color:#fff;font:900 36px var(--font)}
+
+/* Kleine Hilfen */
+.k10 .pill{display:inline-block;border-radius:999px;padding:6px 18px;font:800 28px/1.2 var(--font);background:var(--accent-soft);color:var(--accent)}
+.k10 .gridtab{border-collapse:separate;border-spacing:0;font-size:36px;background:#fff;border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.k10 .gridtab th,.k10 .gridtab td{padding:12px 26px;text-align:center;border-bottom:2px solid #e2e8f0}
+.k10 .gridtab th{background:var(--accent-soft);color:var(--ink);font-weight:900}
+.k10 .gridtab tr:last-child td{border-bottom:0}
+.k10 .ziel{display:flex;flex-direction:column;gap:14px;font-size:36px}
+.k10 .ziel li{list-style:none;background:#fff;border-radius:18px;padding:12px 22px;box-shadow:var(--shadow);display:flex;gap:16px;align-items:center}
+.k10 .ziel li::before{content:"☐";font-size:40px;color:var(--accent)}
+.k10 .slide.title .art{display:flex;align-items:center;justify-content:center}
+.k10 .slide.title .art svg{width:100%;height:auto}
+.k10 .slide.chapter .bigicon svg{width:100%;height:100%}
+
+/* Handy-Ansicht: alles untereinander */
+html.kf-mobil .k10 .fx,html.kf-mobil .k10 .loes,html.kf-mobil .k10 .demo3,html.kf-mobil .k10 .aufg{display:flex;flex-direction:column}
+html.kf-mobil .k10 .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.kf-mobil .k10 .ak{grid-template-columns:minmax(0,1fr)}
+html.kf-mobil .k10 .st .f{white-space:normal}
+.k10 .tbox .twidget{padding:12px 18px;gap:16px;border-radius:24px}
+.k10 .tbox .twidget .tw-ring{width:118px;height:118px}
+.k10 .tbox .twidget .tw-time{font-size:38px}
+.k10 .tbox .twidget button{padding:8px 18px;font-size:24px}
+.k10 .tbox{top:100px}
+.k10 .st .f{white-space:normal}.k10 .st .f .m{white-space:nowrap}
+.k10 .loes .st{font-size:44px}.k10 .loes .st .w{font-size:29px}
+.k10 .loes .kette.sm .st{font-size:38px}
+.k10 .aufgtxt{font-size:31px}
+.k10 .loes{grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr)}
+.k10 .aufg .alist.n3{grid-template-rows:minmax(0,.85fr) minmax(0,1.15fr)}
+.k10 .ak{padding:16px 24px}
+.k10 .ak .opts{margin-top:8px;gap:10px}.k10 .ak .opts span{font-size:30px;padding:4px 14px}
+.k10 .slide.chapter .goals span span::before{content:none}
+.k10 .slide.chapter .goals{font-size:38px}
+.k10 .roadmap{grid-template-columns:repeat(3,1fr);gap:26px}
+.k10 .roadmap .stop{height:210px}.k10 .roadmap .stop b{font-size:42px}.k10 .roadmap .stop small{font-size:26px}
+.k10 .roadmap .stop .emoji{font-size:72px}
+.k10 .kons{display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;min-height:0}
+.k10 .kons .kc{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:18px 26px;display:flex;flex-direction:column;min-height:0}
+.k10 .kons h3{font:600 40px var(--font-head);margin:0 0 8px;color:var(--accent)}
+.k10 .kons svg{flex:1;min-height:0;width:100%}
+.k10 .kons .kt{font-size:32px;line-height:1.35;font-weight:700;margin:8px 0 0}
+.k10 .kons ol.kt{padding-left:40px}
+.k10 .loes .kette.sm{gap:10px}.k10 .loes .kette.sm .st{font-size:36px;padding:8px 18px}
+.k10 .loes .col{gap:14px}.k10 .antw{font-size:34px}
+.k10 .kons2{display:flex;flex-direction:column;gap:18px;height:100%}
+.k10 .kons2 svg{flex:1;min-height:0;width:100%;background:#fff;border-radius:20px}
+.k10 .stage3{overflow:hidden}
+.k10 .endlink{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:800;border-radius:999px;padding:14px 34px;font-size:40px}
+.k10 .gridtab{display:grid;grid-template-columns:auto auto;gap:0;background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden;font-size:34px;align-self:start}
+.k10 .gridtab>div{padding:10px 26px;border-bottom:2px solid #e2e8f0}
+.k10 .gridtab>div:nth-child(4n+3),.k10 .gridtab>div:nth-child(4n+4){background:#f8fafc}
+.k10 .gridtab.check{grid-template-columns:minmax(0,1fr) auto;font-size:36px;align-self:stretch}
+.k10 .gridtab.check>div:nth-child(2n){font-size:44px;white-space:nowrap}
+/* Quadratik-Demos */
+.k10 .gleichung{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:14px 26px;font:800 50px/1.2 var(--font);text-align:center;white-space:nowrap}
+.k10 .gleichung i{font-style:italic}
+.k10 .c-a{color:#1d4ed8}.k10 .c-d{color:#c2185b}.k10 .c-e{color:#e8590c}
+.k10 .wtab{background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:hidden;font-size:36px;font-weight:800}
+.k10 .wtab .r{display:grid;grid-template-columns:150px repeat(7,1fr);text-align:center}
+.k10 .wtab .r+.r{border-top:3px solid #e2e8f0}
+.k10 .wtab .r>*{padding:10px 4px}.k10 .wtab b{background:#eff6ff;font-size:32px}
+.k10 .wtab span{color:#cbd5e1}.k10 .wtab span.on{color:#c2185b}
+.k10 .pq-steps{display:flex;flex-direction:column;gap:10px}
+.k10 .pq-steps .fbox.sm{font-size:38px;padding:10px 18px}
+.k10 .pq-steps .st{font-size:34px;padding:8px 16px}.k10 .pq-steps .st .w{font-size:24px}
+.k10 .pq-steps .st.off{opacity:.45}
+.k10 .anz .gr.big{font-size:42px}
+.k10 .pt{white-space:nowrap}
+.k10 .btn i{font-style:italic}
+.k10 .aufg .alist.nofigs{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-rows:auto;align-content:start;gap:26px}
+.k10 .aufg .alist.nofigs>.ak:first-child{grid-column:auto}
+.k10 .alist.nofigs .ak .t{font-size:46px}
+.k10 .alist.nofigs .ak .opts span{font-size:40px;padding:6px 20px}
+.k10 .alist.nofigs .ak{padding:24px 32px}
+.k10 .pqs+.ctrl{gap:10px}
+.k10 .pq-steps .st{font-size:30px;padding:6px 14px;gap:12px;grid-template-columns:44px minmax(0,1fr)}.k10 .pq-steps .st .n{width:40px;height:40px;font-size:22px}
+.k10 .pq-steps .st .w{font-size:22px}
+.k10 .pqs+.ctrl .gleichung{font-size:42px;padding:8px 20px}
+.k10 .gal.kompakt .gc small{font-size:31px}.k10 .gal.kompakt .gc .fk{font-size:36px}.k10 .gal.kompakt .gc b{font-size:38px}
+.k10 .gal.gross .gc{padding:22px 24px}.k10 .gal.gross .gc b{font-size:44px}.k10 .gal.gross .gc small{font-size:34px;margin-top:10px}
+
+/* SSK-Farbcode: Gegenüber-Paare */
+.k10 .c-sa{color:#dc2626}.k10 .c-sb{color:#2563eb}.k10 .c-sc{color:#15803d}

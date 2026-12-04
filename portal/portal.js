@@ -276,7 +276,8 @@
     if (!grob) user.focus();
   }
 
-  var LEHRER_WERKZEUG = { "informatik6-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]] };
+  var LEHRER_WERKZEUG = { "informatik6-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10-ka1-vorbereitung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]] };   // 03.12.2026: Mathe-Selbstarbeit mit Beamer-Ansicht (Muster: KF_BEAMER); weitere Seiten = eine Zeile hier + "beamer": true in js/selb-cfg.js
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
   function card(s) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material;

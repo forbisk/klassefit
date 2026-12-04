@@ -87,8 +87,9 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));scroll-p
   .task .figwrap{margin:.25rem 0}
   .task .figwrap svg{max-height:24vh;width:auto;max-width:100%}
   .task .btns{position:sticky;bottom:calc(43px + env(safe-area-inset-bottom,0px));z-index:5;background:#fffffff2;margin:.4rem -.85rem 0;padding:.4rem .85rem;box-shadow:0 -6px 14px #3b2a9912}
-  .task .btns{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
-  .task .btns button{flex:none;padding:.4rem .65rem;font-size:.88rem;white-space:nowrap}
+  /* 03.12.2026: umbrechen statt seitlich scrollen – bei 360–414 px war „Lösungsweg“/„Frage“ rechts abgeschnitten */
+  .task .btns{flex-wrap:wrap;overflow:visible;gap:.35rem}
+  .task .btns>button,.task .btns>a{flex:1 1 auto;padding:.4rem .55rem;font-size:.88rem;white-space:nowrap;text-align:center;justify-content:center}
   body:has(.task input:focus) .task .btns{bottom:0}
   .task.solved .btns{position:static;box-shadow:none;background:transparent}
 }

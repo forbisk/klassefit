@@ -22,6 +22,7 @@ var ANDERE = {   /* Präfix der Aufgaben-ID bzw. Seite -> [Ordner, Anzeigename] 
   koerp:["mathe10-koerper-selbst","Körper: Volumen und Oberfläche – Selbstlernen"], "koerper-selbst":["mathe10-koerper-selbst","Körper: Volumen und Oberfläche – Selbstlernen"],
   quad:["mathe10-quadratik-selbst","Quadratische Funktionen und Gleichungen – Selbstlernen"], "quadratik-selbst":["mathe10-quadratik-selbst","Quadratische Funktionen und Gleichungen – Selbstlernen"],
   teil1:["mathe10-teil1-selbst","Prüfung Teil 1: ohne Taschenrechner – Selbstlernen"], "teil1-selbst":["mathe10-teil1-selbst","Prüfung Teil 1: ohne Taschenrechner – Selbstlernen"],
+  ka1:["mathe10-ka1-vorbereitung-selbst","KA-Vorbereitung 10a – Selbstarbeit"], "ka1-vorbereitung":["mathe10-ka1-vorbereitung-selbst","KA-Vorbereitung 10a – Selbstarbeit"],
   aehn:["mathe10-aehnlichkeit-abschluss","Ähnlichkeit – Abschluss"], "aehnlichkeit-abschluss":["mathe10-aehnlichkeit-abschluss","Ähnlichkeit – Abschluss"],
   tbk:["mathe10-testberichtigung-aehnlichkeit","Testberichtigung Ähnlichkeit"], "mathe10a-testberichtigung-aehnlichkeit":["mathe10-testberichtigung-aehnlichkeit","Testberichtigung Ähnlichkeit"],
   kk:["mathe10-karteikarten","Karteikarten"],

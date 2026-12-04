@@ -1,0 +1,54 @@
+WEBVTT
+
+NOTE Video-Hilfe D5 (KA-Vorbereitung 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:11.546
+Hallo! In Aufgabe D5 kennst du alle drei
+Seiten: a = 9 cm, b = 11 cm und c = 13 cm.
+
+2
+00:00:12.296 --> 00:00:18.272
+Schritt 1: Der größte Winkel liegt gegenüber
+der längsten Seite. Das ist c, also γ.
+
+3
+00:00:18.472 --> 00:00:22.793
+Drei Seiten bekannt: Kosinussatz,
+nach dem Winkel umgestellt.
+
+4
+00:00:22.993 --> 00:00:29.977
+cos γ = a² + b² − c², geteilt durch 2ab.
+
+5
+00:00:30.177 --> 00:00:39.790
+Einsetzen: 81 + 121 − 169 = 33 im
+Zähler, 2 · 9 · 11 = 198 im Nenner.
+
+6
+00:00:39.990 --> 00:00:47.110
+cos γ ≈ 0,1667. Mit SHIFT cos: γ ≈ 80,4°.
+
+7
+00:00:47.860 --> 00:01:03.508
+Schritt 2: α genauso. cos α = 11² + 13² − 9²,
+geteilt durch 2 · 11 · 13 = 209 durch 286.
+
+8
+00:01:03.708 --> 00:01:07.883
+Mit SHIFT cos: α ≈ 43,0°.
+
+9
+00:01:08.633 --> 00:01:15.158
+Schritt 3: Der größte Winkel γ ist kleiner
+als 90°. Also sind alle Winkel spitz:
+
+10
+00:01:15.158 --> 00:01:17.523
+Das Dreieck ist spitzwinklig.
+
+11
+00:01:18.173 --> 00:01:22.310
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

@@ -1,0 +1,52 @@
+WEBVTT
+
+NOTE Video-Hilfe B4 (KA-Vorbereitung 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:10.625
+Hallo! In Aufgabe B4 geht es um einen Karton:
+60 cm lang, 33 cm breit und 23 cm hoch.
+
+2
+00:00:10.825 --> 00:00:16.631
+Passt ein 75 cm langer Stab hinein? Der
+längste Stab liegt auf der Raumdiagonale.
+
+3
+00:00:17.381 --> 00:00:23.775
+Schritt 1: Zuerst die Diagonale e der
+Bodenfläche. Länge und Breite sind die Katheten.
+
+4
+00:00:23.975 --> 00:00:38.061
+e² = 60² + 33² = 3600 + 1089 = 4689.
+Also e ≈ 68,48 cm.
+
+5
+00:00:38.811 --> 00:00:43.433
+Schritt 2: e und die Höhe bilden
+ein neues rechtwinkliges Dreieck.
+
+6
+00:00:43.433 --> 00:00:46.304
+Seine Hypotenuse ist die Raumdiagonale d.
+
+7
+00:00:46.504 --> 00:01:01.227
+d² = e² + 23² = 4689 + 529 = 5218.
+Also d ≈ 72,24 cm.
+
+8
+00:01:01.427 --> 00:01:08.975
+Tipp: Nimm für e² gleich 4689 statt der
+gerundeten Zahl. Dann bleibt das Ergebnis genau.
+
+9
+00:01:09.725 --> 00:01:18.116
+Schritt 3: 75 cm ist länger als 72,24 cm.
+Der Stab passt also nicht hinein.
+
+10
+00:01:18.766 --> 00:01:22.903
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

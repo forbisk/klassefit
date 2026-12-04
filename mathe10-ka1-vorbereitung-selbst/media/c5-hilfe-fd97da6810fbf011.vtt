@@ -1,0 +1,52 @@
+WEBVTT
+
+NOTE Video-Hilfe C5 (KA-Vorbereitung 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:06.181
+Hallo! In Aufgabe C5 steht Lena
+74 m vom Fuß eines Turmes entfernt.
+
+2
+00:00:06.381 --> 00:00:13.325
+Ihr Messgerät ist in Augenhöhe, 1,8 m über
+dem Boden. Sie misst den Höhenwinkel 43°.
+
+3
+00:00:14.075 --> 00:00:18.911
+Schritt 1: Das rechtwinklige Dreieck
+beginnt in Augenhöhe, nicht am Boden!
+
+4
+00:00:19.111 --> 00:00:28.081
+Aus Sicht von 43° sind die 74 m die Ankathete. Die
+Höhe x über der Augenhöhe ist die Gegenkathete.
+
+5
+00:00:28.831 --> 00:00:38.464
+Schritt 2: Gegenkathete und Ankathete:
+Das ist der Tangens. tan 43° = x durch 74.
+
+6
+00:00:38.664 --> 00:00:50.109
+Mal 74: x = 74 · tan 43°. Taschenrechner
+auf DEG: 74 mal tan 43 gleich.
+
+7
+00:00:50.309 --> 00:00:57.211
+Er zeigt 69,0061… Also x ≈ 69,01 m.
+
+8
+00:00:57.961 --> 00:01:09.721
+Schritt 3: Jetzt kommt die Augenhöhe
+dazu. H = 69,01 m + 1,8 m ≈ 70,81 m.
+
+9
+00:01:09.921 --> 00:01:16.700
+Typischer Fehler: die Augenhöhe vergessen.
+Dann wäre der Turm nur 69,01 m hoch.
+
+10
+00:01:17.350 --> 00:01:21.487
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

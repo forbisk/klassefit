@@ -1,0 +1,47 @@
+WEBVTT
+
+NOTE Video-Hilfe C3 (KA-Vorbereitung 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:06.016
+Hallo! In Aufgabe C3 ist das Dreieck
+rechtwinklig, der rechte Winkel liegt bei C.
+
+2
+00:00:06.216 --> 00:00:13.758
+Gegeben sind die beiden Katheten a = 7 cm und
+b = 8 cm. Gesucht sind die Winkel α und β.
+
+3
+00:00:14.508 --> 00:00:19.539
+Schritt 1: Aus Sicht von α ist a die
+Gegenkathete und b die Ankathete.
+
+4
+00:00:19.739 --> 00:00:27.564
+Gegenkathete und Ankathete stecken im
+Tangens: tan α = a durch b = 7 durch 8.
+
+5
+00:00:28.314 --> 00:00:35.247
+Schritt 2: Den Winkel holst du mit der
+Umkehrtaste. Taschenrechner auf DEG:
+
+6
+00:00:35.247 --> 00:00:38.760
+SHIFT, tan, 7 geteilt durch 8, gleich.
+
+7
+00:00:38.960 --> 00:00:46.491
+Er zeigt 41,1859… Auf
+0,1 Grad gerundet: α ≈ 41,2°.
+
+8
+00:00:47.241 --> 00:01:00.628
+Schritt 3: Die Winkelsumme im Dreieck
+ist 180°. β = 180° − 90° − 41,2° ≈ 48,8°.
+
+9
+00:01:01.278 --> 00:01:05.415
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

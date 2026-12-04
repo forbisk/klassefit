@@ -85,6 +85,8 @@ table.plan{border-collapse:collapse;margin:.6rem 0 0;font-size:.92rem}table.plan
 .task .fr,.sol .fr,.hint .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em;font-size:.95em;white-space:nowrap}
 .task .fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .2em}.task .fr>span:last-child{padding:0 .2em}
 .ovl{text-decoration:overline;text-decoration-thickness:1.5px}
+/* 03.12.2026: Wurzel bricht nie um; steht ein Bruch unter der Wurzel, erreicht der Überstrich ihn nicht (inline-flex) – dann Klammern: √(h² + (a/2)²) */
+.ovl{white-space:nowrap}.ovl:has(.fr){text-decoration:none}.ovl:has(.fr)::before{content:"("}.ovl:has(.fr)::after{content:")"}
 .sol ol.weg{margin:.3rem 0 .2rem;padding-left:1.4rem}.sol ol.weg li{margin:.15rem 0}
 .sol .erg{margin-top:.3rem}
 /* 29.11.2026 (KI-Review 18): „Abmelden“ mit Abstand zu „Abgeben“ (nicht versehentlich verwechseln) */
