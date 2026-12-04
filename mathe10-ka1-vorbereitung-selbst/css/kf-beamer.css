@@ -6,6 +6,8 @@ body.kfb-body{margin:0;min-height:100vh;background:radial-gradient(1100px 700px 
 #kfb{display:grid;grid-template-rows:auto 1fr auto;gap:.7rem;min-height:100vh;padding:.8rem 1.2rem 1rem}
 h1,h2{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;margin:0}
 .kfb-kopf{display:flex;flex-wrap:wrap;gap:.5rem 1.2rem;align-items:center;justify-content:space-between}
+/* Zurück/Start-Leiste (kf-zurueck.js): Kopfzeile ist sticky, dann setzt kf-zurueck.js links Platz (kf-navpad) statt 52 px Abstandshalter → Beamer passt ohne Scrollen (KM-75). Nur Beamer-Ansicht, nur Breitbild (Handy: Abstandshalter wie bisher, Seite scrollt dort ohnehin). */
+@media (min-width:1001px){.kfb-body .kfb-kopf{position:sticky;top:0}}
 .kfb-titel small{display:block;color:var(--mut);font-size:.85rem}.kfb-titel h1{font-size:1.75rem;line-height:1.1}
 .kfb-chips{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center}
 .kfb-chip{background:var(--karte);border:1px solid var(--rand);border-radius:99px;padding:.3rem .8rem;font-size:.9rem;color:#fff;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
@@ -50,3 +52,7 @@ button.hell{background:#ffffff26}
 @media (max-width:1000px){html{font-size:15.5px}.kfb-main{grid-template-columns:1fr}.kfb-unten{grid-template-columns:1fr}.kfb-sec{grid-template-columns:7rem 1fr 6rem}.kfb-tiles{grid-template-columns:repeat(6,1fr)}}
 /* Signal-Overlay (Gong-Bild, 3-2-1) füllt hier den ganzen Bildschirm (Lib ist für 1920×1080-Folien gebaut) */
 .kfb-body .sg-overlay{position:fixed}
+
+/* KM-75 Gemini: Zurück/Start während Ruhe-Modus ausblenden (Lehrkraft verlässt die Seite nicht versehentlich, solange Geräte gesperrt sind); Legende für den Punkt */
+html.kfb-beamer-ruhe #kfNav{visibility:hidden!important}
+.kfb-leg{flex-wrap:wrap}.kfb-leg .hg{border:0;border-radius:50%;width:.55rem;height:.55rem;background:var(--gelb);box-shadow:0 0 0 2px #0006;vertical-align:.05rem}
