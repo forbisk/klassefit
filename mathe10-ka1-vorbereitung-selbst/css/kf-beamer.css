@@ -31,9 +31,9 @@ button.hell{background:#ffffff26}
 .kfb-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:.35rem}
 .kfb-tile{position:relative;border-radius:12px;padding:.25rem .3rem .3rem;text-align:center;overflow:hidden;background:linear-gradient(to top,#34d399cc var(--p),#ffffff1c var(--p));border:2px solid var(--rand);min-height:2.7rem}
 .kfb-tile .id{display:block;font-size:.85rem;color:var(--mut)}.kfb-tile b{font:600 1.2rem/1.1 "Fredoka",sans-serif}
-.kfb-tile.a1{border-color:#34d399;border-style:solid}.kfb-tile.a2{border-color:#fbbf24;border-style:dashed}.kfb-tile.a3{border-color:#fb7185;border-style:dotted}
+.kfb-tile.a1{border-color:#34d399}.kfb-tile.a2{border-color:#fbbf24}.kfb-tile.a3{border-color:#fb7185}
 .kfb-tile.hang::after{content:"";position:absolute;top:.25rem;right:.3rem;width:.55rem;height:.55rem;border-radius:50%;background:var(--gelb);box-shadow:0 0 0 2px #0006}
-.kfb-leg{display:flex;gap:1rem;margin-top:.5rem;font-size:.9rem;color:var(--mut)}.kfb-leg i{display:inline-block;width:.9rem;height:.9rem;border-radius:4px;margin-right:.3rem;vertical-align:-.1rem;border:2px solid}.kfb-leg .a1{border-color:#34d399;border-style:solid}.kfb-leg .a2{border-color:#fbbf24;border-style:dashed}.kfb-leg .a3{border-color:#fb7185;border-style:dotted}
+.kfb-leg{display:flex;gap:1rem;margin-top:.5rem;font-size:.9rem;color:var(--mut)}.kfb-leg i{display:inline-block;width:.9rem;height:.9rem;border-radius:4px;margin-right:.3rem;vertical-align:-.1rem;border:2px solid}.kfb-leg .a1{border-color:#34d399}.kfb-leg .a2{border-color:#fbbf24}.kfb-leg .a3{border-color:#fb7185}
 .kfb-hot{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}.kfb-hot ol{margin:0;padding:0;list-style:none;font-size:1.1rem;display:flex;flex-direction:column;gap:.25rem}.kfb-hot li b{color:var(--gelb);font-size:1.2em}.kfb-hot li.leer{color:var(--mut);font-weight:600;font-size:.9rem}
 .kfb-hinweis{grid-column:1/-1;color:var(--mut);margin:0;font-weight:600}
 .kfb-unten{display:grid;grid-template-columns:1.3fr 1fr .8fr;gap:.8rem}
@@ -56,24 +56,3 @@ button.hell{background:#ffffff26}
 /* KM-75 Gemini: Zurück/Start während Ruhe-Modus ausblenden (Lehrkraft verlässt die Seite nicht versehentlich, solange Geräte gesperrt sind); Legende für den Punkt */
 html.kfb-beamer-ruhe #kfNav{visibility:hidden!important}
 .kfb-leg{flex-wrap:wrap}.kfb-leg .hg{border:0;border-radius:50%;width:.55rem;height:.55rem;background:var(--gelb);box-shadow:0 0 0 2px #0006;vertical-align:.05rem}
-
-/* 8b Kreise (66 Aufgaben, 8 Themen): viele Kacheln/Abschnitte → dichteres Raster, bleibt ohne Scrollen (Klasse kfb-viele setzt kf-beamer.js; 10a-Seite unverändert) */
-.kfb-viele{gap:.5rem;padding-top:.6rem;padding-bottom:.7rem}
-.kfb-viele .kfb-titel h1{font-size:1.5rem}
-.kfb-viele .kfb-karte{padding:.5rem .8rem}
-.kfb-viele .kfb-gross{gap:.4rem}
-.kfb-viele .kfb-satz{font-size:1.75rem}.kfb-viele .kfb-bar{height:1.4rem}
-.kfb-viele .kfb-secs{gap:.2rem;justify-content:space-between;margin-top:.1rem}
-.kfb-viele .kfb-sec{font-size:1rem;gap:.55rem;grid-template-columns:minmax(8.5rem,15rem) 1fr minmax(5rem,10rem)}
-.kfb-viele .kfb-sec-bar{height:1.2rem}.kfb-viele .kfb-sec-k b{display:block;line-height:1.1}
-.kfb-viele .kfb-sec-z small{display:none}
-.kfb-viele .kfb-rechts{gap:.5rem}
-.kfb-viele .kfb-tiles{grid-template-columns:repeat(11,1fr);gap:.22rem}
-.kfb-viele .kfb-tile{min-height:2.35rem;padding:.1rem .1rem .15rem;border-radius:9px}.kfb-viele .kfb-tile .id{font-size:.86rem;line-height:1.1}.kfb-viele .kfb-tile b{font-size:1rem}
-.kfb-viele .kfb-leg{margin-top:.3rem}
-.kfb-viele .kfb-hot ol{font-size:1rem;gap:.1rem}.kfb-viele .kfb-hot{gap:.5rem}.kfb-viele .kfb-karte h2{margin-bottom:.3rem;font-size:1.05rem}
-.kfb-viele .kfb-unten{gap:.5rem;grid-template-columns:1.35fr 1fr .8fr}
-.kfb-viele .kfb-cd-zeit{font-size:2.7rem}.kfb-viele .kfb-cd-k{margin:.3rem 0 .2rem;gap:.25rem}.kfb-viele .kfb-cd-k button{padding:.22rem .5rem;font-size:.86rem}
-.kfb-viele .kfb-ruhe-btn{font-size:1.5rem;padding:.55rem .5rem}.kfb-viele .kfb-ton-k button{font-size:.88rem;padding:.3rem .55rem}
-@media (max-width:1000px){.kfb-viele .kfb-tiles{grid-template-columns:repeat(8,1fr)}.kfb-viele .kfb-sec{grid-template-columns:8rem 1fr 5rem}.kfb-viele .kfb-satz{font-size:1.6rem}.kfb-viele .kfb-unten{grid-template-columns:1fr}}
-.kfb-leg[hidden]{display:none}
