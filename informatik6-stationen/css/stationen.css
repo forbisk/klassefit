@@ -362,3 +362,11 @@ html.ruhe body{overflow:hidden}
 @media (max-width:420px){.rg-z.ein2{margin-left:30px}.rg-z.ein{margin-left:14px}.ga-pf{font-size:1.6rem}.ra-ic{font-size:3rem}.ra-zahl{font-size:2.2rem}}
 @media (prefers-reduced-motion:reduce){.ra-rakete,.ga-robo,.ga-uk,.ga-pf{transition:none}.ga-robo .ga-fx,.ra-rakete.start .ra-feuer,.iso-buehne.wackel,.ra-rakete.wackel,.ga-robo.jubel{animation:none}}
 .ga .rg-prog,.ra .rg-prog{grid-area:auto}
+
+.ll-mission{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ll-mission .btnlink{padding:6px 10px;font-size:.92rem}
+.ll-mission .btnlink.an{background:#0f766e;color:#fff;border-color:#0f766e}
+.st-mwahl{display:inline-flex;flex-wrap:wrap;gap:4px;align-items:center}
+.st-mwahl[hidden]{display:none!important}
+.st-mwahl a{display:inline-block;padding:2px 8px;border-radius:8px;background:#e2ecea;color:var(--ink);text-decoration:none;font-size:.85rem;font-weight:800}
+.st-mwahl a.an{background:#0f766e;color:#fff}
