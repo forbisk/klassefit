@@ -328,7 +328,8 @@
     var top = el("div", "kfg-top"); top.appendChild(el("h3", "", "🔔 Fragen, Meldungen & Wünsche"));
     var r = el("div", "kfg-topr"); r.appendChild(el("span", "muted kfg-stand", ""));
     var re = el("button", "btn ghost small", "↻"); re.type = "button"; re.title = "Aktualisieren"; re.onclick = function () { load(true); };
-    var x = el("button", "btn ghost small", "Schließen"); x.type = "button"; x.onclick = function () { closePanel(); }; r.appendChild(re); r.appendChild(x); top.appendChild(r);
+    var fb = el("button", "btn ghost small", "Alle Fragen ›"); fb.type = "button"; fb.title = "Übersicht aller Schülerfragen mit Antworten (Tab „Fragen“)"; fb.onclick = function () { closePanel(); G.ctx.openTab("fragen"); };
+    var x = el("button", "btn ghost small", "Schließen"); x.type = "button"; x.onclick = function () { closePanel(); }; r.appendChild(re); r.appendChild(fb); r.appendChild(x); top.appendChild(r);
     sh.appendChild(top); sh.appendChild(el("p", "muted kfg-hint", "Hier steht nur Neues. Was du hier gesehen hast, gilt als gelesen und kommt nicht wieder. Offene Fragen und neue Wünsche/Fehler bleiben unten unter „Gelesen, noch offen“."));
     sh.appendChild(el("div", "kfg-body")); bg.appendChild(sh);
     bg.addEventListener("click", function (e) { if (e.target === bg) closePanel(); });

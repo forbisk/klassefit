@@ -478,3 +478,16 @@ details.testkonto-vor .list{margin-top:10px}
 body:has(.login) #tfgs-pwa-hint,html.kf-wv #tfgs-pwa-hint{display:none!important}
 /* 29.11.2026 (KI-Review 15): weitere Tabs rechts andeuten */
 .tabs.mehr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 36px),transparent)}
+
+/* KM-79: Lehrer-Tab „Fragen“ (fragen.js) */
+.fr .fr-top{padding:10px 14px;margin-bottom:10px}.fr .fr-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:6px 0}
+.fr .fr-chips{margin:6px 0}.fr .fr-s{flex:1 1 220px;min-width:0;font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line,#8884);background:var(--glass);color:var(--ink)}
+.fr .fr-test{display:inline-flex;align-items:center;gap:4px;font-size:13px;cursor:pointer;min-height:44px;padding:6px 4px;box-sizing:border-box}.fr .fr-hinweis{font-size:12px;margin-top:6px}
+.fr .fr-it{padding:12px 14px;margin-bottom:10px}.fr .fr-it.offen{border-left:4px solid #c2410c}
+.fr .fr-kopf{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.fr .fr-auf{margin-top:6px;font-weight:700;overflow-wrap:anywhere}.fr .fr-auf .muted{font-weight:400;font-size:13px}
+.fr .fr-b{font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;background:#868e96;color:#fff}.fr .fr-b.o{background:#c2410c}.fr .fr-b.b{background:#2f9e44}.fr .fr-b.m{background:#c92a2a}.fr .fr-b.t{background:#7048e8}
+.fr .fr-task{margin-top:4px;font-size:13px}.fr .fr-task summary{cursor:pointer;color:var(--ink2);min-height:44px;padding:6px 4px;display:flex;align-items:center;box-sizing:border-box}.fr .fr-task .muted{margin-top:4px;overflow-wrap:anywhere}
+.fr .fr-fr{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fr .fr-an{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--glass-b,#8881);font-size:14px}.fr .fr-anh{font-size:13px}.fr .fr-at{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
+.fr .fr-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fr .fr-mehr{text-align:center;margin:10px 0}
+@media (max-width:520px){.fr .fr-it{padding:10px 12px}}
