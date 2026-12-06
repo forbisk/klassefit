@@ -138,7 +138,7 @@ html.ruhe body{overflow:hidden}
 @media (max-width:640px){body{font-size:16px}main{padding:8px}.abc-tab{grid-template-columns:repeat(7,1fr)}.lk-loch{width:26px;height:26px}.lk-werte span{height:26px;line-height:26px}.px-p{width:28px;height:28px}.status{position:static}}
 /* ---------- Mission 2 ---------- */
 .st-mission{background:#ccfbf1;color:var(--accent);border-radius:8px;padding:1px 8px;font-size:.85rem;font-weight:800}
-.mission-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.mission-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}@media (max-width:640px){.mission-tabs{grid-template-columns:1fr;gap:6px}.mission-tabs .mt{padding:8px 12px}}
 .mission-tabs .mt{display:block;background:#fff;border-radius:16px;padding:12px 14px;text-decoration:none;color:var(--ink);font:800 1.15rem var(--head);border:3px solid transparent;box-shadow:0 1px 3px rgba(0,0,0,.08)}
 .mission-tabs .mt small{display:block;font:600 .85rem var(--font);color:var(--muted)}
 .mission-tabs .mt.cur{border-color:var(--accent);background:#f0fdfa}
@@ -300,3 +300,65 @@ html.ruhe body{overflow:hidden}
 .z2-werte{display:none}
 .ta-buehne,.sk-feld{flex:1 1 300px;min-width:260px}
 #toast{visibility:hidden}#toast.an{visibility:visible}
+/* ===== Mission 3 ===== */
+.iso-wrap{flex:1 1 340px;min-width:260px;max-width:560px}
+.iso-buehne{background:#fff;border-radius:14px;box-shadow:0 1px 4px rgba(0,0,0,.1);overflow:hidden;scroll-margin-top:90px}
+.iso-cv{display:block;width:100%}
+.iso-buehne.wackel{animation:m3wackel .45s 2}
+.iso-buehne.jubel{box-shadow:0 0 0 4px #86efac,0 4px 18px rgba(22,163,74,.35)}
+@keyframes m3wackel{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.iso-hud{font-weight:700;font-size:.95rem;margin:6px 2px;color:#1e3a8a;font-variant-numeric:tabular-nums}
+.iso-i{background:#fde68a;color:#78350f;border-radius:6px;padding:0 6px}
+.iso-leiste{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.iso-leiste button{padding:6px 10px;font-size:.92rem}
+.iso-legende{font-size:.82rem;color:var(--muted);margin:4px 2px}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px}.lg-geist{border:2px dashed #2563eb;background:rgba(59,130,246,.12)}.lg-block{background:#fb923c}.lg-rot{background:#ef4444}
+.lg-h{background:#facc15;color:#713f12;border-radius:50%;padding:0 5px}
+.rb-cmd.k-setze,.rb-cmd.k-seti{background:#ffedd5;color:#7c2d12}.rb-cmd.k-zrep{background:#fef9c3;color:#713f12}
+.rb-cmd.k-hoch,.rb-cmd.k-runter,.rb-cmd.k-landen{background:#dbeafe;color:#1e3a8a}.rb-cmd.k-wennH,.rb-cmd.k-wennF{background:#fef3c7;color:#78350f}
+.blk-zrep>.blk-kopf{background:#fef9c3}.blk-bis>.blk-kopf{background:#e0e7ff}
+/* RA Rakete */
+.ra{display:grid;grid-template-columns:minmax(220px,1fr) 1.3fr;gap:12px}@media (max-width:700px){.ra{grid-template-columns:1fr}}
+.ra-buehne{position:relative;min-height:300px;border-radius:14px;overflow:hidden;background:linear-gradient(#0b1026,#1e1b4b 60%,#312e81);color:#fff}
+.ra-sterne{position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 15%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 60%,#c7d2fe,transparent),radial-gradient(2px 2px at 85% 45%,#fff,transparent),radial-gradient(1px 1px at 10% 80%,#fff,transparent)}
+.ra-anzeige{position:absolute;top:12px;left:12px;background:#111827;border:3px solid #374151;border-radius:12px;padding:4px 14px;text-align:center;min-width:92px}
+.ra-zahl{display:block;font:800 2.8rem/1.1 ui-monospace,Consolas,monospace;color:#f87171;text-shadow:0 0 10px #ef4444}.ra-anzeige small{color:#9ca3af}
+.ra-buehne.tick .ra-zahl{animation:m3tick .35s}@keyframes m3tick{0%{transform:scale(1.4)}100%{transform:scale(1)}}
+.ra-var{position:absolute;top:12px;right:12px;background:#fef3c7;color:#78350f;border-radius:10px;padding:6px 10px;font-size:1.05rem;border:2px solid #f59e0b}
+.ra-var.blink{animation:m3blink .5s}@keyframes m3blink{50%{background:#fde047;transform:scale(1.08)}}
+.ra-wert{font:800 1.3rem ui-monospace,Consolas,monospace}
+.ra-rakete{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;transition:transform 2.2s cubic-bezier(.5,0,.9,.4)}
+.ra-ic{font-size:4rem;transform:rotate(-45deg);display:block}.ra-feuer{font-size:2rem;transform:rotate(180deg);opacity:0;margin-top:-14px}
+.ra-buehne.laeuft .ra-feuer{opacity:.35}.ra-rakete.start{transform:translate(-50%,-420px)}.ra-rakete.start .ra-feuer{opacity:1;animation:m3flamme .15s infinite alternate}
+@keyframes m3flamme{to{transform:rotate(180deg) scale(1.3)}}
+.ra-rakete.wackel{animation:m3wackel2 .4s 3}@keyframes m3wackel2{0%,100%{margin-left:0}25%{margin-left:-6px}75%{margin-left:6px}}
+.ra-buehne.heiss{background:linear-gradient(#450a0a,#7f1d1d 60%,#b91c1c)}.ra-buehne.heiss .ra-feuer{opacity:1}
+.ra-rampe{position:absolute;bottom:0;left:0;right:0;height:26px;background:repeating-linear-gradient(90deg,#374151 0 18px,#4b5563 18px 36px)}
+.ra-ziel,.ra-ist{background:#eef2ff;border-radius:12px;padding:6px 10px;margin-bottom:8px}.ra-reihe{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
+.ra-z{display:inline-block;min-width:2em;text-align:center;font:800 1.1rem ui-monospace,Consolas,monospace;background:#fff;border:2px solid #c7d2fe;border-radius:8px;padding:2px 4px}
+.ra-z.ok{border-color:#86efac;background:#f0fdf4}.ra-z.bad{border-color:#f87171;background:#fef2f2}
+.ra-sel{font-size:1rem;padding:4px 6px;border-radius:8px;min-width:3.2em}.ra-prog .rg-z.now{background:#fef9c3;border-radius:8px;outline:2px solid #facc15}
+.kw-v{background:#ea580c}
+/* GA Garten */
+.ga{display:grid;gap:12px}
+.ga-buehne{position:relative;border-radius:14px;padding:46px 10px 10px;background:linear-gradient(#bae6fd,#e0f2fe 45%,#bbf7d0 45%,#86efac);overflow:hidden;scroll-margin-top:90px}
+.ga-sonne{position:absolute;top:6px;right:12px;font-size:2rem}
+.ga-robo{position:absolute;top:6px;left:0;transform:translateX(-50%);transition:left .6s ease-in-out;font-size:2.2rem;z-index:2;white-space:nowrap}
+.ga-robo .ga-strahl{position:absolute;left:50%;top:100%;width:4px;height:0;background:linear-gradient(#f59e0b,transparent);transform:translateX(-50%);transition:height .3s}
+.ga-robo.misst .ga-strahl{height:44px}.ga-robo .ga-fx{position:absolute;left:62%;top:60%;font-size:1.6rem}
+.ga-robo.akt-giessen .ga-fx{animation:m3tropf .9s}.ga-robo.akt-zupfen .ga-fx{animation:m3schnipp .6s 2}
+@keyframes m3tropf{0%{transform:translateY(0);opacity:1}100%{transform:translateY(50px);opacity:0}}@keyframes m3schnipp{50%{transform:rotate(-30deg)}}
+.ga-robo.jubel{animation:m3hops .5s 3}@keyframes m3hops{50%{transform:translate(-50%,-12px)}}
+.ga-reihe{display:flex;gap:8px;justify-content:space-between;margin-top:34px}
+.ga-beet{flex:1;min-width:0;position:relative;display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,.35);border-radius:12px;padding:6px 2px;border:3px solid transparent;transition:border-color .2s}
+.ga-beet.dran{border-color:#f59e0b}.ga-beet.ok{border-color:#22c55e}.ga-beet.bad{border-color:#ef4444}
+.ga-pf{font-size:2.1rem;transition:transform .4s}.ga-beet.gegossen .ga-pf{transform:scale(1.25)}
+.ga-uk{position:absolute;left:8%;top:22px;font-size:1.3rem;transition:transform .7s,opacity .7s}.ga-beet.gezupft .ga-uk{transform:translate(-30px,-60px) rotate(-90deg);opacity:0}
+.ga-erde{width:80%;height:12px;border-radius:0 0 8px 8px;background:#a16207}.beet-nass .ga-erde{background:#57340a}.beet-trocken .ga-erde{background:#d6a35c}
+.ga-beet.flut .ga-erde{background:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.4)}
+.ga-lbl{font-size:.78rem;font-weight:700;color:#14532d;text-align:center}.ga-ok{font-weight:800;min-height:1.2em}.ga-beet.ok .ga-ok{color:#15803d}.ga-beet.bad .ga-ok{color:#b91c1c}
+.ga-caption{margin-top:8px;background:rgba(255,255,255,.85);border-radius:10px;padding:6px 10px;font-weight:700;min-height:1.5em}
+.ga-buehne.jubel{box-shadow:0 0 0 4px #86efac}
+.rg-z.ein2{margin-left:52px}
+@media (max-width:420px){.rg-z.ein2{margin-left:30px}.rg-z.ein{margin-left:14px}.ga-pf{font-size:1.6rem}.ra-ic{font-size:3rem}.ra-zahl{font-size:2.2rem}}
+@media (prefers-reduced-motion:reduce){.ra-rakete,.ga-robo,.ga-uk,.ga-pf{transition:none}.ga-robo .ga-fx,.ra-rakete.start .ra-feuer,.iso-buehne.wackel,.ra-rakete.wackel,.ga-robo.jubel{animation:none}}
+.ga .rg-prog,.ra .rg-prog{grid-area:auto}
