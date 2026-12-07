@@ -1,0 +1,22 @@
+/* Lehrkraft-Übersicht Kreise 8b (nur Lehrkraft). Alle Klassen mit Präfix lw-. */
+*{box-sizing:border-box}
+body{margin:0;background:#f4f2ff;color:#1f1a4d;font-family:"Nunito",system-ui,sans-serif;font-weight:700;font-size:16px}
+h1{font-family:"Fredoka","Nunito",sans-serif;font-weight:600;margin:.1em 0 .4em;font-size:1.7rem}
+.lw{max-width:1280px;margin:0 auto;padding:1rem 1rem 3rem}
+.lw-kopf{background:linear-gradient(135deg,#6d4aff,#e8459f);color:#fff;border-radius:18px;padding:.9rem 1.2rem;margin-bottom:1rem}.lw-kopf h1{margin:0;color:#fff}.lw-k{font-size:.9rem;opacity:.9}
+.lw-leiste{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:.7rem}
+button,.lw-btn{font:inherit;font-weight:800;color:#fff;background:#6d4aff;border:0;border-radius:12px;padding:.45rem .9rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.hell,.lw-btn.hell{background:#fff;color:#4b34c4;border:2px solid #d9d2ff}
+button:focus-visible,a:focus-visible{outline:3px solid #e8459f;outline-offset:2px}
+.lw-tip{color:#5b5690;font-size:.9rem;font-weight:600}
+.warn{background:#fff7d6;border:2px solid #fbbf24;border-radius:12px;padding:.6rem .9rem;margin:.5rem 0;font-weight:700}
+.lw-wrap{overflow-x:auto;background:#fff;border-radius:16px;border:1px solid #ded8ff}
+.lw-tab{border-collapse:collapse;width:100%;min-width:900px}
+.lw-tab th,.lw-tab td{padding:.4rem .5rem;text-align:center;border-bottom:1px solid #eeeaff;font-size:.95rem}
+.lw-tab th{background:#efeaff;position:sticky;top:0;z-index:2;font-size:.85rem;vertical-align:bottom}.lw-tab th small{display:block;font-weight:600;color:#5b5690;font-size:.72rem}
+.lw-tab th:first-child,.lw-tab td:first-child{text-align:left;position:sticky;left:0;background:#fff;min-width:9rem}.lw-tab td:first-child{z-index:1}.lw-tab th:first-child{background:#efeaff;z-index:3}
+.lw-tab td.c{font-variant-numeric:tabular-nums}
+.lw-tab td.c0{color:#aaa}.lw-tab td.c1{background:#fff3c4}.lw-tab td.c2{background:#c9f5df;color:#0b6b3a}
+.lw-tab td.zu{font-size:.85rem;color:#5b5690;white-space:nowrap}.lw-tab td.hilf{color:#b45309}
+.lw-tab tfoot td{background:#efeaff;font-weight:800}
+@media (max-width:600px){.lw-kopf h1{font-size:1.3rem}.lw{padding:.6rem .5rem 2rem}}
