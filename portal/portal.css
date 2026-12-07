@@ -491,3 +491,14 @@ body:has(.login) #tfgs-pwa-hint,html.kf-wv #tfgs-pwa-hint{display:none!important
 .fr .fr-an{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--glass-b,#8881);font-size:14px}.fr .fr-anh{font-size:13px}.fr .fr-at{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
 .fr .fr-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fr .fr-mehr{text-align:center;margin:10px 0}
 @media (max-width:520px){.fr .fr-it{padding:10px 12px}}
+/* 07.12.2026 (KM-82): Dashboard-Spalte „Gesamtzeit“ (letzte Spalte, sortierbar) */
+.heat th.zth{text-align:center;vertical-align:bottom;min-width:96px;max-width:168px;white-space:normal;color:var(--ink);padding:4px 6px;border-bottom:2px solid var(--line)}
+.heat th.zth .zb{font:inherit;font-weight:700;color:var(--ink);background:none;border:0;padding:2px 4px;min-height:32px;cursor:pointer;line-height:1.2;display:inline-flex;flex-direction:column;align-items:center;gap:1px;max-width:100%;touch-action:manipulation}
+.heat th.zth .zb:hover,.heat th.zth .zb:focus-visible{text-decoration:underline;outline:none;color:inherit}
+.heat th.zth .zb[data-zsort]:not([data-zsort=""]) .zl{color:var(--acc);text-decoration:none}
+.heat th.zth .zs{display:block;font-size:10px;font-weight:600;color:var(--ink2);white-space:normal;max-width:100%;line-height:1.25;overflow:visible;hyphens:auto;-webkit-hyphens:auto}
+.heat td.zt{min-width:78px;background:none;color:var(--ink);font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}
+.heat td.zt.z0{color:var(--ink2);font-weight:600}
+.tb-zwisch{margin:4px 4px 2px;font-size:12px}
+.tabbox .heat.tb-zscroll{box-shadow:inset -14px 0 10px -8px rgba(15,23,42,.22)}
+@media (max-width:520px){.heat th.zth{min-width:88px;max-width:132px;padding:4px 6px}.heat td.zt{min-width:66px;font-size:11px}.heat td.lt{min-width:60px}}
