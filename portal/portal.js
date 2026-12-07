@@ -276,13 +276,14 @@
     if (!grob) user.focus();
   }
 
+  function istLehrkraft() { return !!(S.sess && (S.sess.rolle === "lehrer" || S.sess.rolle === "superuser")); }   // 07.12.2026: Superuser sieht dieselben Lehrkraft-Werkzeuge (Beamer-Ansicht)
   var LEHRER_WERKZEUG = { "informatik6-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe10-ka1-vorbereitung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe8-kreise-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]] };   // 03.12.2026: Mathe-Selbstarbeit mit Beamer-Ansicht (Muster: KF_BEAMER); weitere Seiten = eine Zeile hier + "beamer": true in js/selb-cfg.js
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
   function card(s) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material;
-    var vor = !!(S.sess && S.sess.rolle === "lehrer" && VORSCHAU_ART[s.art] && okFolder(s.ordner));
+    var vor = !!(istLehrkraft() && VORSCHAU_ART[s.art] && okFolder(s.ordner));
     if (S.sv) return svCard(s, vor);
     var setGate = function () {
       if (!(S.gates && S.gates[s.ordner])) return;
@@ -296,7 +297,7 @@
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
       onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
     /* 02.12.2026: Lehrkraft-Werkzeuge direkt an der Karte (Beamer-Ansicht/Übersicht der Informatik-6-Stationen), gleiche Sitzung, kein eigener Link/Passwort */
-    var werkzeuge = (S.sess && S.sess.rolle === "lehrer" && LEHRER_WERKZEUG[s.key] && okFolder(s.ordner)) ? LEHRER_WERKZEUG[s.key].map(function (w) {
+    var werkzeuge = (istLehrkraft() && LEHRER_WERKZEUG[s.key] && okFolder(s.ordner)) ? LEHRER_WERKZEUG[s.key].map(function (w) {
       return h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: w[0],
         onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/" + w[1]; } }); }) : [];
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: dupText(s) }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
