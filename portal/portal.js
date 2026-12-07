@@ -480,6 +480,8 @@
     [/sinusfunktion/i, "Sinusfunktion"],
     [/trigonometrie/i, "Trigonometrie", "Sinus, Kosinus, Tangens"],   // KM-68: Paulius 01.12 20:11 – Überschrift + Unterschrift sin/cos/tan
     /* KM-67b: 8g Ausmultiplizieren/Ausklammern ist ein Teil unter „Terme & binomische Formeln“, kein eigenes Thema. */
+    /* 07.12.2026: „Beweisen mit Termen“ (8g) ist ein eigener Teil – steht vor /terme/, sonst landet es im Teil „Terme & binomische Formeln“. */
+    [/beweisen\s+mit\s+termen/i, "Beweisen mit Termen"],
     [/terme|binomisch/i, "Terme & binomische Formeln"],
     [/ausmultiplizieren\s+und\s+ausklammern/i, "Ausmultiplizieren und Ausklammern"]];
   /* 01.12.2026: KM-47-Seiten „Sinussatz, Kosinussatz, Flächensatz“ sind Duplikate von Trigonometrie Teil 2.

@@ -1,0 +1,7 @@
+/* Beweisen mit Termen (Gym 8): Beweistabellen in Lösungswegen der Selbstarbeit */
+table.bwtab{border-collapse:collapse;margin:.4em 0;max-width:100%;font-size:.95em}
+table.bwtab th,table.bwtab td{border:2px solid #4338ca;padding:.25em .6em;text-align:left;vertical-align:top}
+table.bwtab th{background:#e0e7ff;color:#312e81}
+table.bwtab td:first-child{font-weight:800;white-space:nowrap}
+table.bwtab td:last-child{color:#6d28d9}
+@media (max-width:420px){table.bwtab{font-size:.85em}table.bwtab td:first-child{white-space:normal}}
