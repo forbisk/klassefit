@@ -8,7 +8,7 @@
 .ka-heft b{color:#c2410c}
 .ka-schluessel{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .2rem;padding:0;list-style:none}
 .ka-schluessel li{border-radius:10px;padding:.2rem .6rem;font-size:.92rem;font-weight:700;color:#fff}
-.ka-schluessel li:nth-child(1){background:#15803d}.ka-schluessel li:nth-child(2){background:#4d7c0f}.ka-schluessel li:nth-child(3){background:#a16207}.ka-schluessel li:nth-child(4){background:#c2410c}.ka-schluessel li:nth-child(5){background:#b91c1c}
+.ka-schluessel li:nth-child(1){background:#15803d}.ka-schluessel li:nth-child(2){background:#4d7c0f}.ka-schluessel li:nth-child(3){background:#a16207}.ka-schluessel li:nth-child(4){background:#c2410c}.ka-schluessel li:nth-child(5){background:#b91c1c}.ka-schluessel li:nth-child(6){background:#7f1d1d}
 .kw{margin:.55rem 0 .2rem}
 .kw-auf{background:#eef2ff;color:#3730a3;border:2px solid #c7d2fe;border-radius:999px;padding:.35rem .9rem;font-weight:800;cursor:pointer;font-size:.98rem}
 .kw-box{background:#fff;border:2px solid #e0e7ff;border-left:6px solid #6d4aff;border-radius:14px;padding:.6rem .8rem;margin-top:.45rem}
@@ -28,3 +28,7 @@
 .ka-neu{margin:1rem 0 .3rem;text-align:center}.ka-neu .btn{font-size:1.08rem}
 .ka-runde{background:#fef3c7;color:#92400e;border-radius:999px;padding:.05rem .5rem;font-weight:800}
 .m{white-space:normal}
+/* Gemini-Triage 08.12.: Formeln im Aufgabentext nicht mitten im Ausdruck umbrechen, Kartenkopf (Titel · Punkte · ⚑) bleibt eine Zeile, Sprungziele unter der fixierten Leiste */
+.task .q .m,.task .tipp code,.task .fz-hilfe code,.notice code,.card li code{white-space:nowrap}
+.task .meta{flex-wrap:nowrap}.task .meta .nr{flex:0 1 auto;min-width:0}.task .meta .pts{flex:none}.task .meta .rp-flag{margin-left:4px;flex:none}
+.task,.teilhead,#teilB,#abgabe,#ergebnis{scroll-margin-top:3.8rem}
