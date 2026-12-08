@@ -1,0 +1,30 @@
+/* Probe-KA-Training 8b – nur diese Seite */
+.gl{font-size:1.25rem;margin:.4rem 0 .2rem}.gl .m i,.formel i,.q .m i{font-family:Georgia,serif}
+.schritte{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 0;padding:0;list-style:none}
+.schritte li{background:#f5f3ff;border:1px solid #ddd6fe;border-radius:999px;padding:.15rem .6rem;font-size:.92rem}
+.schritte li.hl{background:#6d4aff;color:#fff;border-color:#6d4aff}
+.kafig{display:block;width:100%;max-width:360px;height:auto;margin:.5rem auto .7rem}
+.ka-heft{background:#fff7ed;border:2px solid #fb923c;border-radius:14px;padding:.7rem .9rem;margin:.6rem 0}
+.ka-heft b{color:#c2410c}
+.ka-schluessel{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 .2rem;padding:0;list-style:none}
+.ka-schluessel li{border-radius:10px;padding:.2rem .6rem;font-size:.92rem;font-weight:700;color:#fff}
+.ka-schluessel li:nth-child(1){background:#15803d}.ka-schluessel li:nth-child(2){background:#4d7c0f}.ka-schluessel li:nth-child(3){background:#a16207}.ka-schluessel li:nth-child(4){background:#c2410c}.ka-schluessel li:nth-child(5){background:#b91c1c}
+.kw{margin:.55rem 0 .2rem}
+.kw-auf{background:#eef2ff;color:#3730a3;border:2px solid #c7d2fe;border-radius:999px;padding:.35rem .9rem;font-weight:800;cursor:pointer;font-size:.98rem}
+.kw-box{background:#fff;border:2px solid #e0e7ff;border-left:6px solid #6d4aff;border-radius:14px;padding:.6rem .8rem;margin-top:.45rem}
+.kw-fig{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center}.kw-fig .kafig{max-width:330px;margin:.2rem}
+.kw-st{margin:.3rem 0 .4rem 1.2rem;padding:0}.kw-st li{margin:.3rem 0;line-height:1.5;font-size:1.02rem}
+.kw-st li.neu{background:#fef9c3;border-radius:8px;box-shadow:0 0 0 4px #fef9c3;animation:kwneu .5s ease-out}
+@keyframes kwneu{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.kw-st li.neu{animation:none}}
+.kw-st .umf{color:#7c3aed;font-weight:700;white-space:nowrap}
+.kw-knopf{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
+.kw-knopf button{border-radius:999px;padding:.3rem .8rem;font-weight:800;border:2px solid #6d4aff;background:#6d4aff;color:#fff;cursor:pointer}
+.kw-knopf button.ghost{background:#fff;color:#6d4aff}.kw-knopf button:disabled{opacity:.45;cursor:default}
+.kw-z{font-size:.9rem;color:#475569}.kw-heft{font-size:.9rem;color:#9a3412;margin:.4rem 0 0}
+.ka-orient{background:#f0fdf4;border:2px solid #86efac;border-radius:14px;padding:.6rem .8rem;margin:.5rem 0 .8rem}
+.ka-skala{display:flex;flex-wrap:wrap;gap:.3rem;margin:.4rem 0}.ka-skala span{border:2px solid #bbf7d0;border-radius:999px;padding:.1rem .55rem;font-size:.9rem;color:#166534;background:#fff}
+.ka-skala span.an{background:#16a34a;color:#fff;border-color:#16a34a}
+.ka-neu{margin:1rem 0 .3rem;text-align:center}.ka-neu .btn{font-size:1.08rem}
+.ka-runde{background:#fef3c7;color:#92400e;border-radius:999px;padding:.05rem .5rem;font-weight:800}
+.m{white-space:normal}
