@@ -483,6 +483,8 @@
     /* KM-67b: 8g Ausmultiplizieren/Ausklammern ist ein Teil unter „Terme & binomische Formeln“, kein eigenes Thema. */
     /* 07.12.2026: „Beweisen mit Termen“ (8g) ist ein eigener Teil – steht vor /terme/, sonst landet es im Teil „Terme & binomische Formeln“. */
     [/beweisen\s+mit\s+termen/i, "Beweisen mit Termen"],
+    /* 08.12.2026: „Folien Verhältnisgleichungen“ (8g) steht im Thema „Gleichungen lösen“ (Titel enthält „gleichungen“) – eigener Teil mit Namen. */
+    [/verh(ä|ae)ltnisgleichung/i, "Verhältnisgleichungen", "Über Kreuz multiplizieren"],
     [/terme|binomisch/i, "Terme & binomische Formeln"],
     [/ausmultiplizieren\s+und\s+ausklammern/i, "Ausmultiplizieren und Ausklammern"]];
   /* 01.12.2026: KM-47-Seiten „Sinussatz, Kosinussatz, Flächensatz“ sind Duplikate von Trigonometrie Teil 2.
