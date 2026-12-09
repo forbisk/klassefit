@@ -17,7 +17,7 @@
 .kw-st li.neu{background:#fef9c3;border-radius:8px;box-shadow:0 0 0 4px #fef9c3;animation:kwneu .5s ease-out}
 @keyframes kwneu{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.kw-st li.neu{animation:none}}
-.kw-st .umf{color:#7c3aed;font-weight:700;white-space:nowrap}
+.kw-st .umf{color:#7c3aed;font-weight:700;white-space:normal;overflow-wrap:anywhere}
 .kw-knopf{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center}
 .kw-knopf button{border-radius:999px;padding:.3rem .8rem;font-weight:800;border:2px solid #6d4aff;background:#6d4aff;color:#fff;cursor:pointer}
 .kw-knopf button.ghost{background:#fff;color:#6d4aff}.kw-knopf button:disabled{opacity:.45;cursor:default}
@@ -48,3 +48,18 @@
 .kp-ok{color:#166534}.kp-bad{color:#b91c1c}.kp-leer{color:#475569}
 .kp-tipp{margin-top:.4rem;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:.4rem .6rem;color:#78350f}
 .kp-hin{margin-top:.3rem;color:#475569}
+/* „💡 Tipp“ gestuft (js/ka-pruefen.js) */
+.kp-row{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.kp-tipp-btn{font:inherit;font-weight:800;border:2px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:12px;padding:.45rem 1rem;min-height:44px;cursor:pointer}
+.kp-tipp-btn:disabled{opacity:.55;cursor:default}
+.kp-tipps:empty{display:none}
+.kp-t{margin-top:.5rem;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:.45rem .7rem;color:#78350f;line-height:1.5}
+.kp-t .umf{color:#7c3aed;font-weight:700;white-space:normal;overflow-wrap:anywhere}
+/* Übungsmodus (uebung.html) */
+.ue-banner{background:#ecfeff;border:2px solid #67e8f9;color:#155e75;border-radius:14px;padding:.6rem .9rem;margin:.6rem 0}
+.ue-banner a{color:#0e7490;font-weight:800;white-space:nowrap}
+.ue-aus{display:none!important}
+html.ue-zu #main>*:not(.hero):not(#ueZu):not(.ue-banner){display:none!important}
+.ue-neu{margin:1rem 0 .4rem;text-align:center}.ue-neu .btn{font-size:1.08rem}
+.ka-uebung{background:#ecfeff;border:2px solid #67e8f9;border-radius:14px;padding:.7rem .9rem;margin:.8rem 0}
+.ka-uebung .btn{margin-top:.3rem}
