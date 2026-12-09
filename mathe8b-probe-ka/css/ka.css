@@ -32,3 +32,19 @@
 .task .q .m,.task .tipp code,.task .fz-hilfe code,.notice code,.card li code{white-space:nowrap}
 .task .meta{flex-wrap:nowrap}.task .meta .nr{flex:0 1 auto;min-width:0}.task .meta .pts{flex:none}.task .meta .rp-flag{margin-left:4px;flex:none}
 .task,.teilhead,#teilB,#abgabe,#ergebnis{scroll-margin-top:3.8rem}
+/* Fix 09.12.2026: „❓ Frage stellen“ (.kfq) sitzt im Kartenkopf; mit nowrap wurde der Titel-Badge zu einem schmalen Streifen (Buchstaben untereinander).
+   Jetzt wieder flex-wrap:wrap (wie test-extra.css): reicht der Platz nicht, rutschen Punkte/⚑/Frage stellen in die nächste Zeile; der Titel bricht notfalls normal um. */
+.task .meta{flex-wrap:wrap;row-gap:.35rem}.task .meta .nr{flex:0 1 auto;min-width:0;overflow-wrap:break-word}
+/* „Prüfen“ je Aufgabe (js/ka-pruefen.js) */
+.kp{margin:.7rem 0 .1rem}
+.kp-btn{font:inherit;font-weight:800;border:2px solid #6d4aff;background:#6d4aff;color:#fff;border-radius:12px;padding:.45rem 1.1rem;min-height:44px;cursor:pointer}
+.kp-btn:hover{background:#5b3ae6}
+.kp-out:empty{display:none}
+.kp-out{margin-top:.5rem;border-radius:12px;padding:.55rem .8rem;border:2px solid #e2e8f0;background:#f8fafc}
+.kp-out ul{margin:.3rem 0 0;padding:0;list-style:none}.kp-out li{margin:.15rem 0}
+.kp-gut{background:#f0fdf4;border-color:#86efac;color:#166534}
+.kp-falsch{background:#fef2f2;border-color:#fca5a5;color:#7f1d1d}
+.kp-info{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}
+.kp-ok{color:#166534}.kp-bad{color:#b91c1c}.kp-leer{color:#475569}
+.kp-tipp{margin-top:.4rem;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:.4rem .6rem;color:#78350f}
+.kp-hin{margin-top:.3rem;color:#475569}
