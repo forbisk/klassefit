@@ -54,6 +54,8 @@
 .kp-tipp-btn:disabled{opacity:.55;cursor:default}
 .kp-tipps:empty{display:none}
 .kp-t{margin-top:.5rem;background:#fffbeb;border:1px solid #fcd34d;border-radius:10px;padding:.45rem .7rem;color:#78350f;line-height:1.5}
+/* 09.12.2026: Formel im Tipp bleibt zusammen (springt als Ganzes in die nächste Zeile; nur wenn sie breiter als die Karte ist, bricht sie intern) */
+.kp-t .m{display:inline-block;max-width:100%;vertical-align:baseline}
 .kp-t .umf{color:#7c3aed;font-weight:700;white-space:normal;overflow-wrap:anywhere}
 /* Übungsmodus (uebung.html) */
 .ue-banner{background:#ecfeff;border:2px solid #67e8f9;color:#155e75;border-radius:14px;padding:.6rem .9rem;margin:.6rem 0}
