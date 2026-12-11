@@ -1,0 +1,27 @@
+/* KA-Vorbereitung 10a (nur diese Seite): gestapelte Brüche, AFB-Etiketten, Zeitangaben, Skizzen in Tipps */
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .15em;font-size:.95em}
+.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 .2em}
+.fr>span:last-child{padding:0 .2em}
+.rund{display:block;margin-top:.4em;font-size:.9em;color:#2b8a3e;font-weight:700}
+.kazeit{display:block;margin-bottom:.35em;font-weight:700;color:#1c3d5a}
+.kahead{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.45rem}
+.afb{display:inline-block;padding:.05rem .55rem;border-radius:999px;font-size:.78rem;font-weight:800;letter-spacing:.02em;white-space:nowrap;vertical-align:middle}
+.afb1{background:#d3f9d8;color:#2b8a3e;border:1px solid #8ce99a}
+.afb2{background:#fff3bf;color:#a15c00;border:1px solid #ffd43b}
+.afb3{background:#ffe3e3;color:#c92a2a;border:1px solid #ffa8a8}
+.kmin{display:inline-block;padding:.05rem .55rem;border-radius:999px;font-size:.78rem;font-weight:700;background:#e7f5ff;color:#1864ab;border:1px solid #a5d8ff;white-space:nowrap}
+svg.fig.sk{max-width:560px;width:100%;height:auto}
+.hfig{margin:.5rem 0 .2rem}.hfig svg.fig{max-width:340px;width:100%;height:auto}
+.sol .hfig svg.fig{max-width:420px}
+.kaleg{display:flex;flex-wrap:wrap;gap:.3rem .9rem;font-size:.85rem;margin:.2rem 0}
+.kaleg i{display:inline-block;width:1.4em;height:.35em;border-radius:3px;margin-right:.35em;vertical-align:middle}
+.ka-band{background:#5f3dc4;color:#fff;font-weight:800;text-align:center;padding:.3rem .6rem;font-size:.88rem;letter-spacing:.01em;line-height:1.3}
+@media (min-width:720px){html[style*="--kfnav-w"] .ka-band{padding-left:calc(var(--kfnav-w,0px) + 14px);padding-right:calc(var(--kfnav-w,0px) + 14px);min-height:calc(var(--kfnav-h,0px) + 16px);display:flex;align-items:center;justify-content:center}}
+@media (max-width:719px){html[style*="--kfnav-h"] .ka-band{padding-top:calc(var(--kfnav-h,0px) + 14px)}}
+
+/* kein Umbruch in Formelteilen (KM 03.12.) */
+.nbw{white-space:nowrap}
+
+/* KA1 verbessern (11.12.2026) */
+.kv-heft{display:block;margin-top:.4em;font-weight:800;color:#c2255c}
+.kv-bsp .kv-not{margin:.5rem 0 0;font-size:.92em;color:#495057}
