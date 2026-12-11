@@ -218,3 +218,84 @@ html.kf-mobil #stage .kon-m{display:flex;flex-direction:column;gap:18px}
 .kon:has(.kl12.visible) .ks12{opacity:1;visibility:visible}
 .kon:has(.kl12.visible):not(:has(.kl13.visible)) .kt12{opacity:1;visibility:visible}
 .kon:has(.kl12.visible):not(:has(.kl13.visible)) li.kl12{background:#fff3c4;box-shadow:0 0 0 4px #f2b01e}
+
+/* ===== Einzel-Lösungsfolien + Rückwärtsrechnen (11.12.2026, Stil wie Informatik 8 Binär Folie 18) ===== */
+/* Datum (folien-datum.js) lag auf dem blauen Abzeichen, wenn die Kopfzeile 2 Etiketten hat: Abzeichen dann ausblenden (wie .kfd-eng im Datum-Skript) */
+html:not(.kf-mobil) body:not(.embed) #stage.kfd-eng .slide.active>.tagbar>.badge:has(~ .auftrag){display:none}
+.slide h2 .lvl{font-size:.5em;vertical-align:middle;margin-left:14px;padding:6px 20px;border-radius:999px;color:#fff;background:#2f6fe0;white-space:nowrap}
+.slide h2 .lvl.n2{background:#8e4fd8}.slide h2 .lvl.n3{background:#d9483b}
+.lsg{display:grid;grid-template-columns:500px 1fr;gap:30px;height:730px;margin-top:-6px}
+.lsg .lfig{background:#fff;border-radius:30px;box-shadow:var(--shadow);padding:22px 22px 20px;display:flex;flex-direction:column;gap:14px;min-height:0}
+.lsg .lfig svg.lsk{flex:1;min-height:0;width:100%;height:auto}
+.lsg .lgeg{font-size:30px;line-height:1.35;background:#f4f6fb;border-radius:18px;padding:12px 18px}
+.va{color:#e8772e}.vc{color:#2f6fe0}.vh{color:#d9483b}.ve{color:#d9483b}.vf{color:#8e4fd8}.vA{color:#1f9d55}
+.vq{color:#d9483b;text-decoration:underline dashed 3px;text-underline-offset:6px}
+.lw{display:flex;flex-direction:column;gap:14px;position:relative;padding-left:70px;min-width:0}
+.lsx{--k:#2f6fe0;position:relative;display:grid;grid-template-columns:236px 1fr auto;align-items:center;gap:14px;background:#fff;border-radius:22px;
+  padding:8px 20px 8px 16px;border-left:16px solid var(--k);box-shadow:var(--shadow);min-height:86px;font-size:38px;line-height:1.2}
+.lsx .lk{display:flex;align-items:center;gap:10px;font:600 25px/1.05 var(--font-head);color:var(--k);text-transform:uppercase;letter-spacing:.02em}
+.lsx .lk i{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--k);color:#fff;font-style:normal;font-size:28px}
+.lsx .lf{font-weight:800;white-space:nowrap;min-width:0}
+.lsx .lf.txt{white-space:normal;font-size:36px}
+.lsx.k-satz .lf,.lsx.k-achtung .lf{white-space:normal;font-size:36px;font-weight:700}
+.lsx .op{background:var(--k);color:#fff;border-radius:999px;padding:6px 18px;font:800 30px/1.15 var(--font);white-space:nowrap}
+.lsx .op.ghost{background:color-mix(in srgb,var(--k) 14%,white);color:var(--k)}
+.k-formel{--k:#2f6fe0}.k-ein{--k:#e8772e}.k-rech,.k-klam{--k:#8e4fd8}.k-um{--k:#d9483b}.k-erg{--k:#1f9d55}.k-probe{--k:#0d8f9c}.k-satz{--k:#1b9a64}.k-achtung{--k:#e0a614}
+.lsx.k-erg,.lsx.k-satz{background:#eefaf3}.lsx.k-um{background:#fff5f4}.lsx.k-achtung{background:#fff8e1}
+.lsx .res{color:#fff;background:#1f9d55;border-radius:14px;padding:0 14px}
+.lsx .hk{color:#1f9d55;font-weight:900}
+.lsg.dense .lsx{min-height:76px;font-size:36px;padding-top:5px;padding-bottom:5px}
+.lsg.dense .lw{gap:11px}
+/* aktueller Schritt: Ring + Pfeil */
+html:not(.kf-mobil) .lw .lsx.step.visible:not(:has(~ .lsx.step.visible)){outline:6px solid color-mix(in srgb,var(--k) 45%,transparent);outline-offset:3px}
+html:not(.kf-mobil) .lw .lsx.step.visible:not(:has(~ .lsx.step.visible))::before{content:"➜";position:absolute;left:-74px;top:50%;translate:0 -50%;font:900 56px/1 var(--font);color:var(--k)}
+/* Rechenkette */
+.kw{display:flex;flex-direction:column;gap:20px;min-width:0}
+.kq{font-size:34px;line-height:1.35;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px 22px;border-left:16px solid #2f6fe0}
+.krow{display:grid;grid-template-columns:200px 130px 190px 130px 190px 130px;align-items:center;gap:0;background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:16px 18px}
+.krow .kt{font:600 28px var(--font-head);text-transform:uppercase;color:#2f6fe0}
+.krow.rueck .kt{color:#d9483b}
+.krow.rueck{background:#fff5f4}
+.kb{display:grid;place-items:center;height:96px;min-width:116px;padding:0 16px;border-radius:20px;background:#f1f4fa;border:4px solid #c9d3e6;font:800 46px var(--font)}
+.kb.vA{background:#e6f7ee;border-color:#1f9d55}.kb.vq{background:#fff;border-color:#d9483b;text-decoration:none}.kb.res{background:#1f9d55;border-color:#1f9d55;color:#fff}
+.ka{position:relative;display:grid;place-items:center;height:96px}
+.ka::before{content:"";position:absolute;left:8px;right:22px;top:66px;height:7px;border-radius:4px;background:#2f6fe0}
+.ka::after{content:"";position:absolute;right:8px;top:58px;border:12px solid transparent;border-left:20px solid #2f6fe0;border-right:0}
+.ka b{font:800 34px var(--font);color:#2f6fe0;translate:0 -18px;white-space:nowrap}
+.ka.r::before{background:#d9483b}.ka.r::after{border-left-color:#d9483b}.ka.r b{color:#d9483b}
+.kgap{display:block}
+.kmerk{font-size:34px;line-height:1.45;background:#eefaf3;border-radius:22px;padding:16px 22px;border-left:16px solid #1f9d55}
+.pair{display:inline-block;background:#d9483b;color:#fff;border-radius:999px;padding:2px 18px;font-weight:900;margin:0 4px;white-space:nowrap}
+.op .pair{background:transparent;color:inherit;padding:0 6px}
+/* Merke */
+.lsg.merk1 .lfig.mk{justify-content:center;gap:30px;background:linear-gradient(160deg,#1b2536,#2f3f5e);color:#fff}
+.mkbig{font:600 50px/1.25 var(--font-head);text-align:center}
+.mktip{font-size:32px;line-height:1.4;background:rgba(255,255,255,.12);border-radius:18px;padding:16px 20px}
+.lsg.merk1 .lsx{grid-template-columns:70px 1fr auto;min-height:104px}
+/* Handy / schmale Ansicht */
+html.kf-mobil #stage .lsg{display:flex;flex-direction:column;height:auto;gap:16px;margin-top:0}
+html.kf-mobil #stage .lsg .lfig svg.lsk{max-height:300px}
+html.kf-mobil #stage .lw{padding-left:0}
+html.kf-mobil #stage .lsx{grid-template-columns:1fr;gap:6px;font-size:25px;min-height:0;padding:10px 14px;border-left-width:10px}
+html.kf-mobil #stage .lsx .lf{white-space:normal}
+html.kf-mobil #stage .lsx .lk{font-size:17px}html.kf-mobil #stage .lsx .lk i{width:34px;height:34px;font-size:20px}html.kf-mobil #stage .lsx.k-satz .lf,html.kf-mobil #stage .lsx.k-achtung .lf,html.kf-mobil #stage .lsx .lf.txt{font-size:22px}
+html.kf-mobil #stage .lsx .op{justify-self:start;font-size:19px}
+html.kf-mobil #stage .krow{grid-template-columns:repeat(6,auto);overflow-x:auto;padding:10px}
+html.kf-mobil #stage .kb{height:52px;min-width:52px;font-size:24px}
+html.kf-mobil #stage .ka{height:52px;min-width:64px}
+html.kf-mobil #stage .ka::before{top:36px}html.kf-mobil #stage .ka::after{top:28px}
+html.kf-mobil #stage .ka b{font-size:18px;translate:0 -12px}
+html.kf-mobil #stage .krow .kt{font-size:15px}
+html.kf-mobil #stage .kq,html.kf-mobil #stage .kmerk,html.kf-mobil #stage .lsg .lgeg{font-size:20px}
+html.kf-mobil #stage .mkbig{font-size:26px}html.kf-mobil #stage .mktip{font-size:17px}
+
+.lsx .op .alt{background:rgba(255,255,255,.28);border-radius:999px;padding:0 10px}
+.kb.sm{font-size:36px}
+.mkpairs{display:flex;gap:20px;justify-content:center}
+.mkpairs span{background:#d9483b;color:#fff;border-radius:22px;padding:10px 26px;font:900 50px var(--font)}
+.lsg.merk1 .lsx .op.ghost{font-size:34px;background:transparent}
+html.kf-mobil #stage .mkpairs span{font-size:26px;padding:6px 14px}
+
+.kb.vf{color:#8e4fd8;border-color:#8e4fd8}
+.lsx .lf .res{white-space:nowrap}
+.lsx.k-probe .lf{font-size:34px}
