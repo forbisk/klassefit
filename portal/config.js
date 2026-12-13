@@ -16,3 +16,5 @@ document.write('<script src="geraet.js"><\/script>');
 
 /* Selbstlern-Backend Mathe 10a (Fragen/Antworten zu Aufgaben): Hinweis „Neue Antwort von Herrn Kurlavičius“ (antworten.js). Keine Geheimnisse hier. */
 window.PORTAL_SL_API = 'https://script.google.com/macros/s/AKfycbw9iDp8f4R9eOdrTF2CfHNlv3Xn_u7IjPZUO904wGawIZZGin3M7jXTDHjktZTU3tYTDQ/exec';
+/* 13.12.2026 (KI-Entwürfe mit Freigabe): Fragen der Mathe-9-Gymnasium-Seite (eigenes Backend) im Tab „Fragen“ und in der 🔔-Glocke. */
+window.PORTAL_G9_API = 'https://script.google.com/macros/s/AKfycbxB_XsP5YEfFykVwR66JXpBjcL2nddf4BLE8evcfFqFkN5nFkozvof_7Lq-foTOa9KM/exec';

@@ -10,10 +10,12 @@
    Frage-Funktion (ab 2 Missbrauch-Markierungen) als Drop-down + „Entsperren“ (listLocked/unlock per Portal-Token). Altes Backend: Bereich fehlt einfach.
    19.11.2026: Badge, Toast und Liste nur noch echt offene Fragen (status „offen“). Schon beantwortete, erledigte oder Missbrauch-Fragen zählen nicht mehr
    (vorher zählte jede ungelesene Frage, der Gelesen-Stand lag nur in localStorage – nach Gerätewechsel/Domainwechsel klingelte die Glocke erneut).
+   13.12.2026 (KI-Entwürfe mit Freigabe): Fragen mit status „entwurf“ (KI-Antwort wartet auf Freigabe) zählen IMMER im Badge (auch gelesen), bis
+   sie freigegeben oder selbst beantwortet sind; im Panel oben mit „✓ Freigeben“ (Text änderbar) und „Im Tab Fragen“. Auch Fragen der Mathe-9-Gymnasium-Seite (PORTAL_G9_API).
    24.11.2026: Auch Einträge aus dem Tab „Wünsche“ (Fehler und Wünsche, Status „neu“) – Laden über admin_wuensche, „Im Tab Wünsche ansehen“, Gelesen wie bei Fragen. */
 (function () {
   "use strict";
-  var SL = window.PORTAL_SL_API || "", LS = "kf_lehrer_glocke_v1", LS2 = "kf_lehrer_glocke_v2", EVERY = 120000, D3 = 3 * 86400e3;
+  var SL = window.PORTAL_SL_API || "", G9 = window.PORTAL_G9_API || "", LS = "kf_lehrer_glocke_v1", LS2 = "kf_lehrer_glocke_v2", EVERY = 120000, D3 = 3 * 86400e3;
   var G = { ctx: null, q: null, r: null, p: null, w: null, zu: null, err: "", busy: false, last: 0, toast: false, timer: null, panel: null, tok: "", shown: {}, known: null, openOld: false };
   function jget(k) { try { return JSON.parse(localStorage.getItem(k)) || {}; } catch (e) { return {}; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -39,25 +41,26 @@
     return fetch(url, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(body), redirect: "follow", signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json(); }).then(function (j) { if (t) clearTimeout(t); return j; }, function () { if (t) clearTimeout(t); return { ok: false, error: "Keine Verbindung" }; });
   }
+  function url(q) { return q && q.__src === "g9" ? G9 : SL; }
   function lehrer() { var s = G.ctx && G.ctx.sess(); return !!(s && s.rolle === "lehrer" && G.ctx.token()); }
   function ms(v) { return typeof v === "number" ? v : (Date.parse(v) || 0); }
   /* ---- Einträge ---- */
   function alle() {
     var out = [];
-    (G.q || []).forEach(function (q) { out.push({ art: "frage", id: "frage:" + q.id, z: ms(q.zeit), offen: q.status ? q.status === "offen" : (!q.antwort && q.status !== "missbrauch"), q: q }); });
+    (G.q || []).forEach(function (q) { var en = q.status === "entwurf"; out.push({ art: "frage", id: "frage:" + (q.__src === "g9" ? "g9:" : "") + q.id, z: ms(q.zeit), entw: en, offen: en || (q.status ? q.status === "offen" : (!q.antwort && q.status !== "missbrauch")), q: q }); });
     (G.r || []).forEach(function (r) { out.push({ art: "meldung", id: "meldung:" + r.report_id, z: ms(r.created_at), offen: r.status === "new", r: r }); });
     (G.p || []).forEach(function (m) { out.push({ art: "pmeldung", id: "pmeldung:" + (m.rid || (m.seite + "|" + m.item + "|" + m.z)), z: ms(m.z), offen: false, m: m }); });
     (G.w || []).forEach(function (w) { out.push({ art: "wunsch", id: "wunsch:" + w.id, z: ms(w.zeit), offen: (w.status || "neu") === "neu", w: w }); });
     out.forEach(function (x) { x.gel = istGelesen(x); });
     return out;
   }
-  function sortiert(l) { return l.sort(function (a, b) { return (b.offen && (b.art === "frage" || b.art === "wunsch")) - (a.offen && (a.art === "frage" || a.art === "wunsch")) || (b.z - a.z); }); }
+  function sortiert(l) { return l.sort(function (a, b) { return (!!b.entw - !!a.entw) || (b.offen && (b.art === "frage" || b.art === "wunsch")) - (a.offen && (a.art === "frage" || a.art === "wunsch")) || (b.z - a.z); }); }
   function listen() {
     var l = alle(), neu = [], alt = [];
-    l.forEach(function (x) { if ((x.art === "frage" || x.art === "wunsch") && !x.offen) return; if (!x.gel || G.shown[x.id]) neu.push(x); else if ((x.art === "frage" || x.art === "wunsch") && x.offen) alt.push(x); });
+    l.forEach(function (x) { if (x.entw) { neu.push(x); return; } if ((x.art === "frage" || x.art === "wunsch") && !x.offen) return; if (!x.gel || G.shown[x.id]) neu.push(x); else if ((x.art === "frage" || x.art === "wunsch") && x.offen) alt.push(x); });
     return { neu: sortiert(neu), alt: sortiert(alt) };
   }
-  function counts() { var c = { n: 0, fragen: 0, meld: 0, wu: 0 }; alle().forEach(function (x) { if (x.gel) return; if ((x.art === "frage" || x.art === "wunsch") && !x.offen) return; c.n++; if (x.art === "frage") c.fragen++; else if (x.art === "wunsch") c.wu++; else c.meld++; }); return c; }
+  function counts() { var c = { n: 0, fragen: 0, meld: 0, wu: 0, entw: 0 }; alle().forEach(function (x) { if (x.entw) { c.n++; c.entw++; return; } if (x.gel) return; if ((x.art === "frage" || x.art === "wunsch") && !x.offen) return; c.n++; if (x.art === "frage") c.fragen++; else if (x.art === "wunsch") c.wu++; else c.meld++; }); return c; }
   function paintBadge() {
     var c = counts(), btns = document.querySelectorAll(".kfg-btn");
     for (var i = 0; i < btns.length; i++) {
@@ -65,6 +68,7 @@
       b.classList.toggle("on", c.n > 0);
       badge.textContent = c.n > 99 ? "99+" : String(c.n); badge.hidden = !c.n;
       var teile = [];
+      if (c.entw) teile.push(c.entw + (c.entw === 1 ? " KI-Entwurf zur Freigabe" : " KI-Entwürfe zur Freigabe"));
       if (c.fragen) teile.push(c.fragen + (c.fragen === 1 ? " neue Frage" : " neue Fragen"));
       if (c.wu) teile.push(c.wu + (c.wu === 1 ? " neuer Wunsch/Fehler" : " neue Wünsche/Fehler"));
       if (c.meld) teile.push(c.meld + (c.meld === 1 ? " neue Meldung" : " neue Meldungen"));
@@ -73,9 +77,14 @@
     }
   }
   function paint() { paintBadge(); if (G.panel) fillPanel(); }
+  function ohnePrefix(t) { t = String(t == null ? "" : t); var v; do { v = t; t = t.replace(/^\s*(?:\[?\s*(?:KI[- ]?)?Entwurf\s*\]?|\(\s*(?:KI[- ]?)?Entwurf\s*\))\s*(?:zu\b[^:\n]{0,80})?\s*[:\-–]\s*/i, ""); } while (t !== v); return t; }   /* 13.12.2026: wie der Server – „KI-Entwurf:“ / „Entwurf:“ / „KI-Entwurf zu:“ am Anfang entfernen */
   function toast(txt) {
     var d = document.createElement("div"); d.className = "kfg-toast"; d.setAttribute("role", "status"); d.textContent = txt;
     d.onclick = function () { d.remove(); openPanel(); }; document.body.appendChild(d); setTimeout(function () { try { d.remove(); } catch (e) {} }, 6000);
+    /* 13.12.2026 (Gemini): Der Hinweis verschwindet, sobald gescrollt oder daneben getippt wird – er verdeckt so keine Knöpfe. */
+    var weg = function () { try { d.remove(); } catch (e) {} window.removeEventListener("scroll", weg); document.removeEventListener("pointerdown", daneben, true); };
+    var daneben = function (ev) { if (ev.target !== d && !(d.contains && d.contains(ev.target))) weg(); };
+    setTimeout(function () { window.addEventListener("scroll", weg, { passive: true }); document.addEventListener("pointerdown", daneben, true); }, 300);
   }
   /* ---- Laden ---- */
   function load(force) {
@@ -87,10 +96,12 @@
     var c = G.ctx.api({ action: "admin_hinweise", token: tok });
     var d = SL ? post(SL, { action: "listLocked", ptoken: tok }) : Promise.resolve({ ok: false });
     var e = G.ctx.api({ action: "admin_wuensche", token: tok });
-    return Promise.all([a, b, c, d, e]).then(function (r) {
+    var f = G9 ? post(G9, { action: "listQuestions", ptoken: tok }) : Promise.resolve(null);
+    return Promise.all([a, b, c, d, e, f]).then(function (r) {
       G.zu = r[3] && r[3].ok ? (r[3].gesperrt || []) : null;   // altes Backend (bis sl-7a): „unbekannte Aktion“ → kein Sperr-Bereich
       G.busy = false; G.last = Date.now(); G.err = "";
-      if (r[0] && r[0].ok) G.q = r[0].questions || []; else if (!G.q) G.err = "Fragen nicht ladbar";
+      var q9 = r[5] && r[5].ok ? (r[5].questions || []).map(function (q) { q.__src = "g9"; return q; }) : (G.q || []).filter(function (q) { return q.__src === "g9"; });
+      if (r[0] && r[0].ok) G.q = (r[0].questions || []).concat(q9); else if (!G.q) G.err = "Fragen nicht ladbar";
       if (r[1] && r[1].ok) G.r = r[1].reports || [];
       if (r[2] && r[2].ok) G.p = r[2].meldungen || [];   // altes Backend (bis portal-7m): „unbekannte Aktion“ → ohne Portal-Meldungen
       if (r[2] && r[2].relogin && G.ctx.relogin) G.ctx.relogin();
@@ -217,7 +228,42 @@
     var k = el("div", "kfg-kopf"); k.appendChild(el("span", "kfg-typ", typ)); if (!x.gel || G.shown[x.id] === "neu") k.appendChild(el("span", "kfg-neu", "neu"));
     k.appendChild(el("span", "muted", info)); return k;
   }
+  function entwurfRow(x) {
+    var q = x.q, e = q.entwurf || {}, art = e.art || "antwort", K = window.KFAntworten, row = el("div", "kfg-it offen kfg-ent");
+    row.appendChild(kopf(x, "🤖 KI-Entwurf · wartet auf Freigabe", (q.name ? q.name + " · " : "") + fdt(x.z)));
+    row.appendChild(el("div", "kfg-auf", K ? K.aufgabe(q) : String(q.taskId || "")));
+    row.appendChild(el("div", "kfg-txt", "„" + kurz(q.frage, 400) + "“"));
+    var text = art === "erledigt" ? "" : ohnePrefix(String(e.text || (art === "missbrauch" ? "(Standardantwort)" : "")).replace(/^'/, ""));
+    if (art !== "antwort") row.appendChild(el("div", "kfg-txt muted", art === "missbrauch" ? "Vorschlag: als Missbrauch markieren (zählt für die Sperre)." : "Vorschlag: ohne Antwort schließen."));
+    var ta = null;
+    if (art !== "erledigt") { ta = el("textarea", "kfg-ta"); ta.rows = 4; ta.maxLength = 8000; ta.setAttribute("aria-label", "KI-Entwurf (änderbar)");
+      ta.value = G.draft && G.draft["e:" + x.id] != null ? G.draft["e:" + x.id] : text; ta.oninput = function () { (G.draft = G.draft || {})["e:" + x.id] = ta.value; label(); }; row.appendChild(ta);
+      row.appendChild(el("div", "kfg-txt muted kfg-frei-hint", "Du kannst den Text hier ändern. Nach dem Freigeben sieht der Schüler die Antwort sofort.")); }
+    var acts = el("div", "kfg-acts"), msg = el("span", "muted"), b = el("button", "btn small", "✓ Freigeben"); b.type = "button";
+    function geaendert() { return !!ta && ta.value.trim() !== text; }
+    function label() { b.textContent = geaendert() ? "✓ Bearbeitet freigeben" : "✓ Freigeben"; }
+    label();
+    b.onclick = function () {
+      var body = { action: "entwurfFreigeben", ptoken: G.ctx.token(), id: q.id }, neu = ta ? ta.value.trim() : "";
+      if (ta && !neu) { msg.textContent = "Bitte einen Text schreiben."; return; }
+      if (ta && neu !== text) body.text = neu;
+      b.disabled = true; msg.textContent = "wird gesendet …"; markiere([x.id]);
+      post(url(q), body).then(function (r) {
+        b.disabled = false;
+        if (r && r.ok) { var t = body.text || text; delete q.entwurf; q.beantwortet = Date.now();
+          if (art === "missbrauch") { q.status = "missbrauch"; q.antwort = t; } else if (art === "erledigt") q.status = "erledigt"; else { q.status = "beantwortet"; q.antwort = t; }
+          if (G.draft) delete G.draft["e:" + x.id]; msg.textContent = "✓ freigegeben"; paint(); }
+        else msg.textContent = "⚠ " + ((r && r.error) || "nicht gesendet");
+      });
+    };
+    acts.appendChild(b);
+    var tb = el("button", "btn ghost small", "Im Tab „Fragen“ ›"); tb.type = "button"; tb.onclick = function () { markiere([x.id]); closePanel(); G.ctx.openTab("fragen"); }; acts.appendChild(tb);
+    if (K) acts.appendChild(linkBtn(x, "Zur Aufgabe ›", K.link(q, "portal"), false));
+    acts.appendChild(msg); row.appendChild(acts);
+    return row;
+  }
   function frageRow(x) {
+    if (x.entw) return entwurfRow(x);
     var q = x.q, K = window.KFAntworten, row = el("div", "kfg-it" + (x.offen ? " offen" : ""));
     var miss = q.status === "missbrauch";
     row.appendChild(kopf(x, miss ? "🚫 Frage · Missbrauch" : x.offen ? "❓ Frage · offen" : "❓ Frage · beantwortet", (q.name ? q.name + " · " : "") + fdt(x.z)));
@@ -233,9 +279,9 @@
     send.onclick = function () {
       var t = ta.value.trim(); if (!t) { msg.textContent = "Bitte eine Antwort schreiben."; return; }
       send.disabled = true; msg.textContent = "wird gesendet …"; markiere([x.id]);
-      post(SL, { action: "answer", ptoken: G.ctx.token(), id: q.id, answer: t }).then(function (r) {
+      post(url(q), { action: "answer", ptoken: G.ctx.token(), id: q.id, answer: t }).then(function (r) {
         send.disabled = false;
-        if (r && r.ok) { q.antwort = t; q.status = "beantwortet"; q.beantwortet = Date.now(); if (G.draft) delete G.draft[q.id]; msg.textContent = "✓ gesendet"; paint(); }
+        if (r && r.ok) { q.antwort = t; q.status = "beantwortet"; q.beantwortet = Date.now(); delete q.entwurf; if (G.draft) delete G.draft[q.id]; msg.textContent = "✓ gesendet"; paint(); }
         else msg.textContent = "⚠ " + ((r && r.error) || "nicht gesendet");
       });
     };
@@ -330,7 +376,7 @@
     var re = el("button", "btn ghost small", "↻"); re.type = "button"; re.title = "Aktualisieren"; re.onclick = function () { load(true); };
     var fb = el("button", "btn ghost small", "Alle Fragen ›"); fb.type = "button"; fb.title = "Übersicht aller Schülerfragen mit Antworten (Tab „Fragen“)"; fb.onclick = function () { closePanel(); G.ctx.openTab("fragen"); };
     var x = el("button", "btn ghost small", "Schließen"); x.type = "button"; x.onclick = function () { closePanel(); }; r.appendChild(re); r.appendChild(fb); r.appendChild(x); top.appendChild(r);
-    sh.appendChild(top); sh.appendChild(el("p", "muted kfg-hint", "Hier steht nur Neues. Was du hier gesehen hast, gilt als gelesen und kommt nicht wieder. Offene Fragen und neue Wünsche/Fehler bleiben unten unter „Gelesen, noch offen“."));
+    sh.appendChild(top); sh.appendChild(el("p", "muted kfg-hint", "Hier oben steht nur Neues. Gesehene Einträge findest du danach unten unter „Gelesen, noch offen“."));
     sh.appendChild(el("div", "kfg-body")); bg.appendChild(sh);
     bg.addEventListener("click", function (e) { if (e.target === bg) closePanel(); });
     document.body.appendChild(bg); G.panel = bg; fillPanel();
@@ -353,6 +399,6 @@
       return b;
     },
     reset: function () { G.q = G.r = G.p = G.w = G.zu = null; G.last = 0; G.toast = false; G.tok = ""; G.draft = null; G.known = null; G.st = null; if (G.panel) { try { G.panel.remove(); } catch (e) {} G.panel = null; } },
-    _state: G, _items: function () { return listen(); }, _aufloesen: aufloesen, _daten: seitenDaten, _literal: literal, load: load, open: openPanel
+    _state: G, _items: function () { return listen(); }, entwuerfe: function () { return counts().entw; }, _aufloesen: aufloesen, _daten: seitenDaten, _literal: literal, load: load, open: openPanel
   };
 })();

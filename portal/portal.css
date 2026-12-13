@@ -299,7 +299,7 @@ main.deckmode{max-width:none;padding:0}
 .kfg-ta{width:100%;box-sizing:border-box;margin:6px 0;padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.6);color:inherit;font:inherit;resize:vertical}
 @media (prefers-color-scheme:dark){.kfg-ta{background:rgba(0,0,0,.25)}}
 .kfg-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.kfg-toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:999px;background:#0f172ae6;color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
+.kfg-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:30;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:999px;background:#0f172ae6;color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
 /* 12.11.2026: Bereich · Fach · Klasse als kompakte Drop-down-Zeile (portal.js wahlLeiste) */
 .wahl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin:10px 4px}
 .wahl-f{display:flex;flex-direction:column;gap:2px;flex:1 1 150px;max-width:260px;min-width:0}
@@ -489,7 +489,13 @@ body:has(.login) #tfgs-pwa-hint,html.kf-wv #tfgs-pwa-hint{display:none!important
 .fr .fr-task{margin-top:4px;font-size:13px}.fr .fr-task summary{cursor:pointer;color:var(--ink2);min-height:44px;padding:6px 4px;display:flex;align-items:center;box-sizing:border-box}.fr .fr-task .muted{margin-top:4px;overflow-wrap:anywhere}
 .fr .fr-fr{margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere}
 .fr .fr-an{margin-top:8px;padding:8px 10px;border-radius:10px;background:var(--glass-b,#8881);font-size:14px}.fr .fr-anh{font-size:13px}.fr .fr-at{margin-top:4px;white-space:pre-wrap;overflow-wrap:anywhere}
-.fr .fr-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.fr .fr-mehr{text-align:center;margin:10px 0}
+.fr .fr-act{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+/* 13.12.2026: KI-Entwürfe mit Freigabe */
+.fr .fr-b.e{background:#7048e8}.fr .fr-it.entwurf{border-left:4px solid #7048e8}
+.fr .fr-ent{background:rgba(112,72,232,.10);border:1px dashed #7048e8}.fr .fr-own{background:rgba(47,158,68,.10)}
+.fr .fr-ta{display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:8px;border-radius:10px;border:1px solid var(--line,#8884);background:var(--glass);color:var(--ink);font:inherit;resize:vertical}
+.fr .fr-info{font-size:13px;margin-top:4px}.fr .fr-msg{align-self:center;font-size:13px}.fr .fr-err{color:#c92a2a;font-weight:700}
+.kfg-ent{border-color:#7048e8;box-shadow:inset 3px 0 0 #7048e8}.fr .fr-mehr{text-align:center;margin:10px 0}
 @media (max-width:520px){.fr .fr-it{padding:10px 12px}}
 /* 07.12.2026 (KM-82): Dashboard-Spalte „Gesamtzeit“ (letzte Spalte, sortierbar) */
 .heat th.zth{text-align:center;vertical-align:bottom;min-width:96px;max-width:168px;white-space:normal;color:var(--ink);padding:4px 6px;border-bottom:2px solid var(--line)}
@@ -502,3 +508,6 @@ body:has(.login) #tfgs-pwa-hint,html.kf-wv #tfgs-pwa-hint{display:none!important
 .tb-zwisch{margin:4px 4px 2px;font-size:12px}
 .tabbox .heat.tb-zscroll{box-shadow:inset -14px 0 10px -8px rgba(15,23,42,.22)}
 @media (max-width:520px){.heat th.zth{min-width:88px;max-width:132px;padding:4px 6px}.heat td.zt{min-width:66px;font-size:11px}.heat td.lt{min-width:60px}}
+
+/* 13.12.2026 Gemini-Review: Hinweis „Aufgabentext“ als aufklappbar erkennbar */
+.fr .fr-task summary{color:var(--acc);font-weight:700}
