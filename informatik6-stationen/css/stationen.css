@@ -439,3 +439,35 @@ html.ruhe body{overflow:hidden}
 
 
 .code-st .cs.m4-cs{width:auto;padding:0 4px;white-space:nowrap}
+
+/* ===== Mission 4 Korrekturen 14.12. 09:01: Werte-Spalte bleibt beim Scrollen stehen; Aufgabe 2 ===== */
+.m4-streifen-wrap{position:relative}
+.m4-werte{position:sticky;left:0;z-index:3;background:#fdf6d8;padding-left:10px;margin-left:-12px;box-shadow:3px 0 4px -2px rgba(120,90,20,.35)}
+.m4-lk{padding-left:12px}
+.m4-schritte{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 12px}
+.m4-schritt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;color:var(--ink);border:3px solid transparent;border-radius:14px;padding:10px 12px;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;font:inherit}
+.m4-schritt.an{border-color:#ea580c;background:#fff7ed}
+.m4-schritt.zu{opacity:.6;cursor:not-allowed}
+.m4-schritt .m4-sn{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 1.3rem var(--head);background:#ffedd5;color:#9a3412}
+.m4-schritt.ok .m4-sn{background:#dcfce7;color:#166534}
+.m4-schritt b{display:block;font-family:var(--head);font-size:1.08rem}
+.m4-schritt small{display:block;color:var(--muted);font-weight:700}
+@media (max-width:560px){.m4-schritte{grid-template-columns:1fr}}
+.m4d-auftrag{display:flex;gap:14px;align-items:flex-start;background:linear-gradient(135deg,#312e81,#4c1d95);color:#fff;border-radius:16px;padding:14px 18px;margin:12px 0}
+.m4d-auftrag p{margin:.3em 0;font-size:1.05rem}
+.m4d-schritte{margin:.3em 0 .3em 1.2em;padding:0;font-size:1.05rem}
+.m4d-zkopf,.m4d-bkopf{font-weight:900;color:#92400e;font-size:.8rem;text-align:right;line-height:1}
+.m4d-zkopf{height:38px;line-height:38px}.m4d-bkopf{height:40px;line-height:40px}
+.m4d-sp input{width:34px;height:36px;min-width:0;padding:0;text-align:center;font:900 1.15rem var(--font);border:2px solid #b8a35d;border-radius:8px;background:#fff;color:#1c1917;text-transform:uppercase}
+.m4d-sp input.m4d-b{height:38px;font-size:1.3rem;border-color:#7c3aed}
+.m4d-sp input:focus{outline:3px solid #f59e0b;outline-offset:1px}
+.m4d-sp.ok input{background:#dcfce7;border-color:#86efac}
+.m4d-sp.falsch input{border-color:#ef4444;background:#fee2e2}
+.m4d-lupe{font-size:3.4rem;line-height:1}
+.m4d-lupe.los{animation:m4d-such 1.6s ease-in-out}
+@keyframes m4d-such{0%{transform:translateX(0) rotate(0)}30%{transform:translateX(30px) rotate(-15deg)}60%{transform:translateX(-10px) rotate(12deg)}100%{transform:none}}
+.m4d-wort{display:inline-block;font:900 1.5rem var(--head);letter-spacing:.08em;color:#4c1d95}
+.m4d-wort span{display:inline-block;animation:m4d-pop .45s both}
+@keyframes m4d-pop{from{opacity:0;transform:translateY(10px) scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.m4d-lupe.los,.m4d-wort span{animation:none!important}}
+
