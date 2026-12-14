@@ -1024,7 +1024,7 @@
   function bereichSel() {
     return wahlSel("Bereich", "wsel-sf", [["sek", "🏫 Sekundarschule"], ["gym", "🎓 Gymnasium"]], S.schulform, function (v) {
       if (!v || v === S.schulform) return;
-      sfSet(v); fwSet(""); S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; S.dashThema = ""; S.fthema = ""; render(); kopPruefen(); try { window.scrollTo(0, 0); } catch (e) {} });
+      sfSet(v); fwSet(""); S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; S.dashThema = ""; S.dashFach = ""; S.fthema = ""; render(); kopPruefen(); try { window.scrollTo(0, 0); } catch (e) {} });
   }
   function fachSel(keys, onpick) {
     return wahlSel("Fach", "wsel-fach", keys.map(function (k) { return [k, FWAHL[k][1] + " " + FWAHL[k][0]]; }), S.fach, onpick || function (v) { if (v === S.fach) return; fwSet(v); S.klasse = ""; render(); try { window.scrollTo(0, 0); } catch (e) {} }, keys.length < 2);
@@ -1407,7 +1407,7 @@
       return { p: p, avg: n ? sum / n : 0, fertig: fertig, beg: beg }; }).filter(function (x) { return x.beg > 0; });
     var mehr = Math.max(0, seiten.length - 8), avgF = seiten.length ? seiten.reduce(function (a, x) { return a + x.avg; }, 0) / seiten.length : 0;   // wie Klassenkarte: Ø über die genutzten Lernseiten (ohne Tests)
     return h("div", { class: "lzk glass" },
-      h("div", { class: "lzk-h" }, h("h3", { text: "Überblick " + titelKl }), h("span", { class: "muted", text: n + " Schüler · Lernzeit = aktive Minuten auf den Lernseiten" })),
+      h("div", { class: "lzk-h" }, h("h3", { text: "Überblick " + titelKl }), h("span", { class: "muted", text: n + " Schüler · alle Fächer der Klasse (unabhängig vom Fach-Filter) · Lernzeit = aktive Minuten auf den Lernseiten" })),
       h("div", { class: "tiles lzk-t" },
         lzKachel(akt + " / " + n, "aktiv (7 Tage)"),
         lzKachel(L.dauer(w7.a), "Ø Lernzeit je Schüler (7 Tage)", "🏫 " + L.dauer(w7.s) + " · 🏠 " + L.dauer(w7.z)),
@@ -1444,7 +1444,7 @@
     var hh = Math.floor(m / 60), mm = m % 60; return hh + " h" + (mm ? " " + mm + " min" : "");
   }
   function zeitScope(pages, byKey, ohneTab) {
-    var f = !ohneTab && !!(S.dashTyp || S.dashThema || S.dashSeite), sc = { filter: f, keys: {}, label: "alle gemessenen Seiten", full: "alle gemessenen Seiten" };
+    var f = !ohneTab && !!(S.dashFach || S.dashTyp || S.dashThema || S.dashSeite), sc = { filter: f, keys: {}, label: "alle gemessenen Seiten", full: "alle gemessenen Seiten" };
     if (!f) return sc;
     pages.forEach(function (p) { sc.keys[p.key] = 1; });
     var TYP = { themen: "Themen", tests: "Tests", ha: "Hausaufgaben" };
@@ -1457,8 +1457,8 @@
       sc.label = "Thema: " + thName + typ;
       sc.full = sc.label + nTxt;
     } else {
-      sc.label = TYP[S.dashTyp] || "Auswahl";
-      sc.full = "Art: " + sc.label + nTxt;
+      sc.label = TYP[S.dashTyp] || (S.dashFach && FWAHL[S.dashFach] ? FWAHL[S.dashFach][0] : "Auswahl");
+      sc.full = (S.dashTyp ? "Art: " : S.dashFach ? "Fach: " : "Art: ") + sc.label + nTxt;
     }
     return sc;
   }
@@ -1487,7 +1487,7 @@
     var klassen = []; d.schueler.forEach(function (s) { if (s.klasse && klassen.indexOf(s.klasse) < 0 && (!S.schulform || (isGymKl(s.klasse) ? "gym" : "sek") === S.schulform)) klassen.push(s.klasse); });
     sites = sites.filter(inForm);
     klassen.sort(function (a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); });
-    var pages = sites.filter(function (s) { return fSeite ? s.key === fSeite : ((!S.dashKlasse || (s.klassen || []).indexOf(S.dashKlasse) >= 0) && fTyp(s) && fThema(s)); });
+    var pages = sites.filter(function (s) { return fSeite ? s.key === fSeite : ((!S.dashKlasse || (s.klassen || []).indexOf(S.dashKlasse) >= 0) && (ohneTab || dashFachOk(s)) && fTyp(s) && fThema(s)); });
     var keep = {}; pages.forEach(function (s) { keep[s.key] = 1; });
     var th = d.themen.filter(function (t) { return keep[t.seite]; });
     var sch = d.schueler.filter(function (s) {
@@ -1519,14 +1519,28 @@
   function dashTypOk(p) { return !S.dashTyp || dashTypOf(p) === S.dashTyp; }
   function dashThemaOf(p) { return themaOfT(dashFull(p)); }
   function dashThemaOk(p) { return !S.dashThema || dashThemaOf(p)[0] === S.dashThema; }
+  /* 14.12.2026 (t640u): Fach-Filter im Dashboard (Mathematik / Informatik / Weiteres) – nur Anzeige, gleiche Daten; Standard „Alle Fächer“. */
+  function dashFachOf(p) { return fachWahlOf(dashFull(p)); }
+  function dashFachOk(p) { return !S.dashFach || dashFachOf(p) === S.dashFach; }
   function dashFilterLeiste(d) {
-    var basis = d.seiten.filter(inForm).filter(function (s) { return !S.dashKlasse || (s.klassen || []).indexOf(S.dashKlasse) >= 0; });
-    var cnt = { "": basis.length, themen: 0, tests: 0, ha: 0 }; basis.forEach(function (s) { cnt[dashTypOf(s)]++; });
-    var typ = chipRow([["", "Alles (" + cnt[""] + ")"], ["themen", "📚 Themen (" + cnt.themen + ")"], ["tests", "📝 Tests (" + cnt.tests + ")"], ["ha", "🏠 Hausaufgaben (" + cnt.ha + ")"]], S.dashTyp, function (k) { S.dashTyp = k; S.dashSeite = ""; S.dashThema = ""; tabSave(); render(); }, "Spalten", "dtyp");
+    var basis0 = d.seiten.filter(inForm).filter(function (s) { return !S.dashKlasse || (s.klassen || []).indexOf(S.dashKlasse) >= 0; });
+    var fc = {}, fcn = 0; basis0.forEach(function (s) { var k = dashFachOf(s); if (!fc[k]) { fc[k] = 0; fcn++; } fc[k]++; });
+    if (S.dashFach && !fc[S.dashFach]) S.dashFach = "";
+    var FKURZ = { mathe: "Mathe", informatik: "Informatik", weiteres: "Weiteres" };
+    var fachSelEl = fcn > 1 ? h("div", { class: "wahl-f f-dfach" }, h("span", { class: "wahl-l", text: "Fach" }),
+      h("div", { class: "seg dfach", role: "group", "aria-label": "Fach" }, [["", "Alle"]].concat(FACH_ORD.filter(function (k) { return fc[k]; }).map(function (k) { return [k, FKURZ[k]]; })).map(function (o) {
+        return h("button", { type: "button", class: "seg-b" + ((S.dashFach || "") === o[0] ? " on" : ""), "data-fach": o[0] || "alle", "aria-pressed": (S.dashFach || "") === o[0] ? "true" : "false",
+          title: o[0] ? "Nur " + (FWAHL[o[0]] ? FWAHL[o[0]][0] : o[1]) + " zeigen" : "Alle Fächer zeigen", text: o[1],
+          onclick: function () { if ((S.dashFach || "") === o[0]) return; S.dashFach = o[0]; S.dashSeite = ""; S.dashThema = ""; tabSave(); render(); } }); }))) : null;
+    var basis = basis0.filter(dashFachOk);
+    /* Zähler = Seiten MIT Spalte in der aktuellen Auswahl (Fach + Thema) – gleiche Zahl wie „n Seiten“ unter den Filtern */
+    var hasC = {}; (d.themen || []).forEach(function (t) { hasC[t.seite] = 1; });
+    var cnt = { "": 0, themen: 0, tests: 0, ha: 0 }; basis.filter(dashThemaOk).forEach(function (s) { if (!hasC[s.key]) return; cnt[""]++; cnt[dashTypOf(s)]++; });
+    var typ = chipRow([["", "Alles (" + cnt[""] + (cnt[""] === 1 ? " Seite" : " Seiten") + ")"], ["themen", "📚 Themen (" + cnt.themen + ")"], ["tests", "📝 Tests (" + cnt.tests + ")"], ["ha", "🏠 Hausaufgaben (" + cnt.ha + ")"]], S.dashTyp, function (k) { S.dashTyp = k; S.dashSeite = ""; S.dashThema = ""; tabSave(); render(); }, "Seiten-Art", "dtyp");
     var th = {}, tho = []; basis.filter(dashTypOk).forEach(function (s) { var t = dashThemaOf(s); if (!th[t[0]]) { th[t[0]] = t; tho.push(t); } });
     if (S.dashThema && !th[S.dashThema]) S.dashThema = "";
     var them = tho.length > 1 ? chipRow([["", "Alle Themen"]].concat(tho.map(function (t) { return [t[0], t[2] + " " + t[1]]; })), S.dashThema, function (k) { S.dashThema = k; S.dashSeite = ""; tabSave(); render(); }, "Thema", "dthema") : null;
-    return [typ, them];
+    return [[fachSelEl, typ], them];
   }
   /* portal-7: Übersicht je Klasse (Karten) – klick = Klasse filtern */
   function classCards(d, v) {
@@ -1538,9 +1552,15 @@
       ps.forEach(function (p) { sm += pv(z, p.key) || 0; });
       k.n++; k.sum += ps.length ? sm / ps.length : 0; if (aktiv7(d, s)) k.act++; if (s._any) k.any++; else k.low++; var m = meldOf(s.id); if (m) k.m += m.offen; });
     var FACH = { "5": "Mathe", "6a": "Informatik", "6b": "Informatik", "7a": "Mathe", "8b": "Mathe", "10a": "Mathe", "9g": "Mathe (Gym)", "8g": "Mathe (Gym)" };
+    /* 14.12.2026 (t640u): Fächer der Klassenkarte aus den für die Klasse registrierten Seiten (statt fester Liste „8b = Mathe“); feste Liste nur noch Rückfall. */
+    var FNAME = { mathe: "Mathe", informatik: "Informatik" };
+    function fachLabel(kl) { var f = {}; d.seiten.forEach(function (p) { if ((p.klassen || []).indexOf(kl) >= 0) { var k = dashFachOf(p); if (FNAME[k]) f[k] = 1; } });
+      var l = ["mathe", "informatik"].filter(function (k) { return f[k]; }).map(function (k) { return FNAME[k]; });
+      if (!l.length) return FACH[kl] || "";
+      return l.map(function (n, i) { return h("span", { class: "nw", text: (i ? "· " : "") + n + (i === l.length - 1 && isGymKl(kl) ? " (Gym)" : "") }); }).reduce(function (acc, e, i) { if (i) acc.push(" "); acc.push(e); return acc; }, []); }
     return h("div", { class: "klcards" }, v.klassen.map(function (kl) { var k = g[kl]; if (!k) return null; var avg = k.n ? k.sum / k.n : 0;
       return h("button", { class: "klc glass", type: "button", onclick: function () { S.dashKlasse = kl; render(); } },
-        h("div", { class: "kt" }, h("b", { text: kl }), h("span", { class: "muted", text: FACH[kl] || "" })),
+        h("div", { class: "kt" }, h("b", { text: kl }), h("span", { class: "muted" }, fachLabel(kl))),
         h("div", { class: "ring", title: "Ø Fortschritt auf den genutzten Lernseiten (ohne Tests)", style: "--p:" + Math.round(avg) }, h("span", { text: Math.round(avg) + " %" })),
         h("div", { class: "ks" }, h("span", { text: k.n + " Schüler" }), h("span", { text: k.act + " aktiv (7 T.)" }), h("span", { text: k.any + " mit Fortschritt" }), d.meldungen ? h("span", { class: k.m ? "hot" : "", text: "⚑ " + k.m + " offen" }) : null));
     }));
@@ -1664,11 +1684,11 @@
   var LS_TAB = "kf_dash_tabelle_v1";
   function tabAll() { var o = lsGet(LS_TAB); return o && typeof o === "object" && o.k && typeof o.k === "object" ? o : { v: 1, k: {} }; }
   function tabKey() { return (S.schulform || "-") + "|" + (S.dashKlasse || "*"); }
-  function tabSave() { var o = tabAll(); o.k[tabKey()] = { typ: S.dashTyp || "", thema: S.dashThema || "", seite: S.dashSeite || "", ansicht: S.dashAnsicht || "kurz" }; lsSet(LS_TAB, o); }
+  function tabSave() { var o = tabAll(); o.k[tabKey()] = { typ: S.dashTyp || "", fach: S.dashFach || "", thema: S.dashThema || "", seite: S.dashSeite || "", ansicht: S.dashAnsicht || "kurz" }; lsSet(LS_TAB, o); }
   function tabRestore() {
     var key = tabKey() + "|" + (S.sess && S.sess.token || ""); if (S._tabKey === key) return; S._tabKey = key;
     var x = tabAll().k[tabKey()] || {}, d = S.dash;
-    S.dashTyp = { themen: 1, tests: 1, ha: 1 }[x.typ] ? x.typ : ""; S.dashThema = x.thema || ""; S.dashAnsicht = x.ansicht === "alle" ? "alle" : "kurz";
+    S.dashTyp = { themen: 1, tests: 1, ha: 1 }[x.typ] ? x.typ : ""; S.dashThema = x.thema || ""; S.dashFach = FWAHL[x.fach] ? x.fach : ""; S.dashAnsicht = x.ansicht === "alle" ? "alle" : "kurz";
     var ok = (d.seiten || []).some(function (p) { return p.key === x.seite && inForm(p) && (!S.dashKlasse || (p.klassen || []).indexOf(S.dashKlasse) >= 0); });
     S.dashSeite = ok ? x.seite : ""; S.dashSuche = ""; S.dashZeige = "";
   }
@@ -1702,10 +1722,18 @@
     return pre ? pre + "\u00ad" + rest : rest; }); }
   function dashTabelle(d, v) {
     var fokus = !!S.dashSeite, kurz = !fokus && S.dashAnsicht !== "alle";
-    var seitenListe = (S.dashKlasse ? d.seiten.filter(function (s) { return inForm(s) && (s.klassen || []).indexOf(S.dashKlasse) >= 0; }) : d.seiten.filter(inForm)).filter(function (s) { return dashTypOk(s) && dashThemaOk(s); });
+    var seitenListe = (S.dashKlasse ? d.seiten.filter(function (s) { return inForm(s) && (s.klassen || []).indexOf(S.dashKlasse) >= 0; }) : d.seiten.filter(inForm)).filter(function (s) { return dashFachOk(s) && dashTypOk(s) && dashThemaOk(s); });
     var fl = dashFilterLeiste(d);
     var seiteSel = chipRow([["", "Alle Seiten"]].concat(seitenListe.map(function (s) { return [s.key, s.titel]; })), S.dashSeite, function (k) { S.dashSeite = k; tabSave(); render(); }, "Seite / Test", "dseite");
     var meld = !!d.meldungen;
+    var mehrTxt = (function () {   /* 14.12.2026: aktive Filter im eingeklappten Bereich mit Wert nennen */
+      var a = [], ZL = { u50: "Ø unter 50 %", ohne: "ohne Fortschritt", inaktiv: "7 Tage nicht aktiv", meld: "mit Meldung" }, SL = { zuletzt: "Zuletzt aktiv", fortschritt: "Fortschritt", aktiv: "Aktivität", zeit: "Gesamtzeit" };
+      if (S.dashThema) { var tn = ""; d.seiten.forEach(function (x) { if (!tn && dashThemaOf(x)[0] === S.dashThema) tn = dashThemaOf(x)[1]; }); a.push("Thema " + (tn || S.dashThema)); }
+      if (S.dashSeite) a.push("Seite " + (v.byKey[S.dashSeite] ? v.byKey[S.dashSeite].titel : S.dashSeite));
+      if (S.dashZeige) a.push(ZL[S.dashZeige] || S.dashZeige);
+      if (S.dashSort && S.dashSort !== "name") a.push("sortiert: " + (SL[S.dashSort] || S.dashSort));
+      return "Weitere Filter" + (a.length ? " (aktiv: " + a.join(" · ") + ")" : "");
+    })();
     var zeigeSel = wahlSel("Schüler zeigen", "dzeige", [["", "Alle"], ["u50", "Ø unter 50 %"], ["ohne", "noch ohne Fortschritt"], ["inaktiv", "7 Tage nicht aktiv"]].concat(meld ? [["meld", "mit offener Meldung"]] : []), S.dashZeige || "", function (k) { S.dashZeige = k; render(); });
     var sortSel = chipRow([["name", "Name"], ["zuletzt", "Zuletzt aktiv"], ["fortschritt", "Fortschritt"], ["aktiv", "Aktivität"]].concat(szOk(d) ? [["zeit", "Gesamtzeit"]] : []), S.dashSort, function (k) { S.dashSort = k; S.dashZeitAuf = false; render(); }, "Sortieren", "dsort");
     var such = h("input", { type: "search", class: "tb-such", placeholder: "Name suchen …", "aria-label": "Schüler suchen", value: S.dashSuche || "", autocomplete: "off" });
@@ -1715,18 +1743,21 @@
         [["kurz", "Kurz", "Eine Spalte je Seite (Klick auf eine Seite zeigt ihre Teilspalten)"], ["alle", "Alle Spalten", "Alle Teilspalten nebeneinander"]].map(function (o) {
           return h("button", { type: "button", class: "seg-b" + ((kurz ? "kurz" : "alle") === o[0] ? " on" : ""), "aria-pressed": (kurz ? "kurz" : "alle") === o[0] ? "true" : "false", title: o[2], text: o[1], onclick: function () { S.dashAnsicht = o[0]; tabSave(); render(); } }); })));
     var rows = v.sch.filter(function (s) { return tabZeigeOk(d, s); });
+    var FBADGE = { mathe: ["Ma", "Mathematik"], informatik: ["Inf", "Informatik"], weiteres: ["Allg", "Weiteres · Klasse & Lernen"] };
+    var mixF = {}; v.pages.forEach(function (p) { mixF[dashFachOf(p)] = 1; }); var mixed = Object.keys(mixF).length > 1;
+    var fbadge = function (p) { var b = FBADGE[dashFachOf(p)]; return mixed && b ? h("span", { class: "fb fb-" + dashFachOf(p), title: b[1], text: b[0] }) : null; };
     var hasM = meld, firstTh = {}; v.th.forEach(function (t) { if (!firstTh[t.seite]) firstTh[t.seite] = t; });
     var pagesMit = v.pages.filter(function (p) { return v.th.some(function (t) { return t.seite === p.key; }); });
     var head1 = [h("th", { class: "l", rowspan: kurz ? null : "2", title: "Aktivität: Ø Minuten pro Tag, letzte 7 Tage, Ziel " + AK_ZIEL + " · Pfeil = Trend gegen die 7 Tage davor · x/7 = aktive Tage" }, "Schüler ", h("span", { class: "akh", text: "· Ø min/Tag" }))], head2 = [];
     var fokusBtn = function (p, txt, extra) { return h("button", { type: "button", class: "pgb", title: (fokus ? "" : "Nur diese Seite mit allen Teilspalten zeigen · ") + p.titel, text: txt, onclick: function (e) { e.stopPropagation(); S.dashSeite = fokus ? "" : p.key; tabSave(); render(); } }, extra); };
-    if (kurz) pagesMit.forEach(function (p) { head1.push(h("th", { class: "pg kz" }, fokusBtn(p, tabKurzTitel(p.titel)))); });
+    if (kurz) pagesMit.forEach(function (p) { head1.push(h("th", { class: "pg kz" }, fbadge(p), fokusBtn(p, tabKurzTitel(p.titel)))); });
     else {
-      pagesMit.forEach(function (p) { var n = v.th.filter(function (t) { return t.seite === p.key; }).length; head1.push(h("th", { class: "pg", colspan: String(n) }, fokus ? h("span", { text: p.titel, title: p.key }) : fokusBtn(p, p.titel))); });
-      v.th.forEach(function (t) { head2.push(h("th", { text: t.label, title: (v.byKey[t.seite] ? v.byKey[t.seite].titel + " · " : "") + t.label })); });
+      pagesMit.forEach(function (p) { var n = v.th.filter(function (t) { return t.seite === p.key; }).length; head1.push(h("th", { class: "pg", colspan: String(n) }, fbadge(p), fokus ? h("span", { text: p.titel, title: p.key }) : fokusBtn(p, p.titel))); });
+      v.th.forEach(function (t) { var pt = v.byKey[t.seite]; head2.push(h("th", { title: (pt ? pt.titel + " · " : "") + t.label }, !fokus && pt ? h("small", { class: "pgl", text: pt.titel }) : null, t.label)); });
     }
     var rs = kurz ? null : "2";
     head1.push(h("th", { rowspan: rs, text: "Ø", title: "Durchschnitt der sichtbaren Seiten" })); if (hasM) head1.push(h("th", { rowspan: rs, text: "⚑", title: "Fehler-Meldungen offen" }));
-    head1.push(h("th", { rowspan: rs, text: "Zuletzt" }));
+    head1.push(h("th", { rowspan: rs, title: "Letzte Aktivität auf allen Seiten – alle Fächer, unabhängig vom Fach-Filter" }, "Zuletzt", S.dashFach ? h("small", { class: "zl-all", text: "alle Fächer" }) : null));
     var zOk = szOk(d), zSc = v.zSc || zeitScope(v.pages, v.byKey, false);
     if (zOk) {   // KM-82: letzte Spalte „Gesamtzeit“ (sortierbar per Klick auf den Kopf; Zusatzzeile = welche Seite/welches Thema gezählt wird)
       var zAkt = S.dashSort === "zeit", zInd = zAkt ? (S.dashZeitAuf ? " ▲" : " ▼") : " ⇅";
@@ -1758,7 +1789,7 @@
       h("div", { class: "wahl tb-leiste", role: "group", "aria-label": "Tabelle filtern" },
         fl[0], h("label", { class: "wahl-f f-dsuch" }, h("span", { class: "wahl-l", text: "Schüler" }), such), ansicht,
         tabSchmal() ? h("details", { class: "tb-mehr", open: S.dashMehr ? true : null, ontoggle: function (e) { S.dashMehr = e.currentTarget.open; } },   // Handy: weitere Filter eingeklappt
-          h("summary", { text: "Weitere Filter" + (S.dashThema || S.dashSeite || S.dashZeige || (S.dashSort && S.dashSort !== "name") ? " (aktiv)" : "") }),
+          h("summary", { text: mehrTxt, title: mehrTxt }),
           h("div", { class: "tb-mehr-in" }, fl[1], seiteSel, zeigeSel, sortSel)) : [fl[1], seiteSel, zeigeSel, sortSel]),
       h("div", { class: "tb-info muted" }, h("span", { class: "tb-n", text: rows.length + " von " + v.sch.length + " Schülern" }),
         h("span", { text: " · " + (kurz ? pagesMit.length + (pagesMit.length === 1 ? " Seite" : " Seiten") + " (je 1 Spalte – Seitentitel antippen für die Teilspalten)" : fokus ? v.th.length + " Spalten dieser Seite" : v.th.length + " Spalten") })),
@@ -1769,8 +1800,8 @@
       h("b", { text: "Balken im Kästchen = wie gelöst:" }), ["sofort", "versuche", "tipp", "loesung"].map(function (k) { var x = KFHilfe.ST[k]; return h("span", {}, h("i", { style: "background:" + x.c }), x.l); })));
     if (zOk && !leer) box.appendChild(h("div", { class: "tb-hleg tb-zhin", title: "Quelle: Seitenzeit-Messung der Lernseiten" },
       h("b", { text: "Gesamtzeit = Zeit mit geöffneter Lernseite" }), h("span", { text: szHinweis(d, zSc) })));
-    if (zOk && !leer && tabSchmal()) {   // G5: Hinweis + Schatten, wenn die Spalte rechts außerhalb liegt
-      var heatEl = box.querySelector(".heat"), zWisch = h("p", { class: "tb-zwisch muted", hidden: true, text: "Tabelle nach rechts wischen für Gesamtzeit" });
+    if (!leer && tabSchmal()) {   // G5: Hinweis + Schatten, wenn Spalten rechts außerhalb liegen (14.12.2026: auch ohne Gesamtzeit)
+      var heatEl = box.querySelector(".heat"), zWisch = h("p", { class: "tb-zwisch muted", hidden: true, text: zOk ? "Tabelle nach rechts wischen für Gesamtzeit" : "Tabelle nach rechts wischen für weitere Spalten" });
       if (heatEl) {
         heatEl.parentNode.insertBefore(zWisch, heatEl);
         var zPruef = function () {

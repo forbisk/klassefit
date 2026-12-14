@@ -443,7 +443,7 @@ select option,select optgroup{color:#0b1220;background:#fff;font-weight:500}
 .tabbox .heat thead th,.tabbox .heat th.l{background:rgba(248,250,252,.96)}
 @media (prefers-color-scheme:dark){.tabbox .heat thead th,.tabbox .heat th.l{background:rgba(30,41,59,.97)}}
 .heat table.kurz th.pg.kz{min-width:46px;max-width:88px;padding:2px 1px}
-.heat table.kurz th.pg.kz .pgb{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;padding:2px}
+.heat table.kurz th.pg.kz .pgb{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;padding:2px}
 .heat table.kurz td{min-width:44px}
 .heat table.kurz td.lt{min-width:64px}
 .heat table.kurz th.pg.kz .pgb{overflow-wrap:break-word}
@@ -511,3 +511,18 @@ body:has(.login) #tfgs-pwa-hint,html.kf-wv #tfgs-pwa-hint{display:none!important
 
 /* 13.12.2026 Gemini-Review: Hinweis „Aufgabentext“ als aufklappbar erkennbar */
 .fr .fr-task summary{color:var(--acc);font-weight:700}
+
+/* 14.12.2026 (t640u): Dashboard-Fach-Schnellwahl, Fach-Badges, Seitenkürzel in Teilspalten, lesbare Auswahlfelder */
+.klc .kt .nw{white-space:nowrap}
+.tabbox .tb-leiste .f-dfach{flex:0 0 auto;max-width:none}
+.tabbox .tb-leiste .f-dthema{flex:1 1 300px;max-width:440px}
+.tabbox .tb-leiste .f-dseite{flex:1 1 260px;max-width:420px}
+.tabbox .tb-leiste .f-dtyp{flex:1 1 180px;max-width:260px}
+.tabbox .tb-leiste .wsel{text-overflow:ellipsis}
+.fb{display:inline-block;margin:0 3px 0 0;padding:0 5px;border-radius:8px;font-size:9px;font-weight:800;line-height:15px;color:#fff;vertical-align:middle;letter-spacing:.2px}
+.fb-mathe{background:#2563eb}.fb-informatik{background:#7c3aed}.fb-weiteres{background:#64748b}
+.heat th.pg .fb{display:block;width:max-content;margin:0 auto 2px}
+.heat small.pgl{display:block;max-width:88px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:8.5px;font-weight:600;color:var(--ink2);margin:0 auto}
+.heat th small.zl-all{display:block;font-size:8.5px;font-weight:600;color:var(--ink2)}
+.tabbox .tb-mehr summary{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.tabbox .tb-leiste .f-dfach{flex:1 1 100%}.tabbox .tb-leiste .f-dfach .seg{display:flex}.tabbox .tb-leiste .f-dfach .seg-b{flex:1}.tabbox .tb-leiste .f-dthema,.tabbox .tb-leiste .f-dseite,.tabbox .tb-leiste .f-dtyp{flex:1 1 100%;max-width:none}}
