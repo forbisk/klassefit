@@ -1,0 +1,39 @@
+body.beamer{background:#0b2a28;color:#fff}
+.beamer #stage{position:relative;min-height:100vh;padding:14px 22px}
+.beamer #stage .slide{position:static}
+.beamer .card{color:var(--ink)}
+.bm-kopf{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.bm-kopf h1{font-size:2rem;margin:0 8px 0 0}
+.bm-klasse button{background:#134e4a;font-size:1.3rem;padding:6px 18px;margin-right:4px}.bm-klasse button.an{background:#2dd4bf;color:#042f2e}
+.bm-stand{opacity:.75;flex:1;min-width:14em}   /* Informatik 8: nur ein Klassenknopf (8a) – Status bricht nicht schmal um */.bm-link{font-size:.9rem;padding:6px 12px}
+.bm-gross{background:#123c39;border-radius:20px;padding:18px 22px;margin:14px 0}
+.bm-zahl{font:600 clamp(1.6rem,3.4vw,3rem) var(--head)}.bm-zahl b{color:#5eead4;font-size:1.25em}
+.bm-bar{height:42px;background:#0b2a28;border-radius:22px;overflow:hidden;margin:10px 0}
+.bm-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#34d399,#2dd4bf);border-radius:22px;transition:width .8s}
+.bm-unter{font-size:1.2rem;opacity:.9}
+.bm-stationen{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:8px 22px;margin:8px 0 14px}
+.bm-st{display:grid;grid-template-columns:200px 1fr 90px;gap:10px;align-items:center;font-size:1.15rem}
+.bm-st-k b{color:#5eead4;margin-right:4px}
+.bm-st-bar{height:22px;background:#123c39;border-radius:12px;overflow:hidden;display:flex}
+.bm-st-bar i{display:block;height:100%}.bm-st-bar i.f{background:#34d399}.bm-st-bar i.d{background:#fbbf24;opacity:.75}
+.bm-st-z{text-align:right}.bm-st-z small{opacity:.7;font-size:.75em}
+.bm-unten{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:16px}
+.bm-cd,.bm-ruhe,.bm-sig{background:#123c39;border-radius:20px;padding:14px 18px}
+.bm-cd-zeit{font:700 clamp(3rem,8vw,6.5rem)/1 ui-monospace,Consolas,monospace;letter-spacing:.04em}.bm-cd-zeit.knapp{color:#fca5a5;animation:puls 1s infinite}
+.bm-cd-knoepfe{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.bm-cd-knoepfe button{font-size:1.1rem}
+.ruhe-btn{width:100%;font-size:clamp(1.4rem,2.6vw,2.2rem);padding:22px 10px;background:#dc2626;border-radius:20px;box-shadow:0 6px 0 #7f1d1d}
+.ruhe-btn.aus{background:#16a34a;box-shadow:0 6px 0 #14532d}
+.ruhe-info{margin-top:12px;opacity:.85}
+.bm-sig-k{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.bm-sig-k button{background:#0f766e}
+.bm-ruhe-ovl{position:fixed;inset:0;z-index:900;background:rgba(127,29,29,.96);display:none;align-items:center;justify-content:center;text-align:center;color:#fff}
+.bm-ruhe-ovl.an{display:flex}.bm-ruhe-ovl h2{font-size:clamp(2.4rem,6.5vw,5.5rem)}.bm-ruhe-ovl .ruhe-btn{max-width:520px;margin-top:20px}
+@media (max-width:1000px){.bm-unten{grid-template-columns:1fr}.bm-st{grid-template-columns:150px 1fr 80px}}
+/* Signale-Overlay in der Beamer-Ansicht nicht in Folien-Pixeln */
+.beamer .sg-overlay{position:fixed}
+.bm-mission button{background:#134e4a;font-size:1.1rem;padding:6px 14px;margin-right:4px}.bm-mission button.an{background:#a78bfa;color:#1e1b4b}
+.karte-btn{background:#f59e0b;color:#1c1917;font-size:1.1rem}
+.bm-karte-ovl{position:fixed;inset:0;background:rgba(2,6,23,.88);display:none;z-index:40;overflow:auto;padding:2vh 2vw}.bm-karte-ovl.an{display:block}
+.bm-karte-box{background:#f8fafc;color:#16302d;border-radius:18px;padding:14px 20px;max-width:1700px;margin:auto}
+.bm-karte-kopf{display:flex;justify-content:space-between;align-items:center;gap:12px}.bm-karte-kopf h2{font-size:2rem;margin:0}
+.bm-karte-ovl .bk-grid{grid-template-columns:repeat(4,1fr);gap:12px}.bm-karte-ovl .bk{padding:12px 14px}.bm-karte-ovl .bk-kopf{font-size:1.35rem}.bm-karte-ovl .bk p{font-size:1.08rem}.bm-karte-ovl .bk .bk-bsp{font-size:1rem}
+@media (max-width:1100px){.bm-karte-ovl .bk-grid{grid-template-columns:repeat(2,1fr)}}

@@ -1,0 +1,102 @@
+/* Weihnachtsspiel Informatik 7a – Theme + Spiel-Elemente */
+:root{--bg:#fdf6ec;--accent:#b91c1c;--accent2:#15803d;--ink:#2a1a14;--muted:#6b5a52;--line:#ead9c6}
+body{background:linear-gradient(#fdf6ec,#f8efe0)}
+.hero{background:linear-gradient(135deg,#b91c1c,#7f1d1d 60%,#14532d);position:relative;overflow:hidden}
+.hero h1{text-shadow:0 2px 0 rgba(0,0,0,.25)}
+button,.btnlink{background:var(--accent)}button.hell,.btnlink.hell{color:var(--accent);box-shadow:inset 0 0 0 2px var(--accent)}
+.schnee{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.schnee i{position:absolute;top:-24px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 0 6px rgba(120,150,190,.6);opacity:.85;animation:fall 11s linear infinite}
+.schnee i:nth-child(1){left:5%;animation-duration:9s}.schnee i:nth-child(2){left:13%;animation-duration:13s;animation-delay:-4s;width:7px;height:7px}.schnee i:nth-child(3){left:22%;animation-duration:10s;animation-delay:-2s}.schnee i:nth-child(4){left:31%;animation-duration:14s;animation-delay:-7s;width:8px;height:8px}
+.schnee i:nth-child(5){left:40%;animation-duration:12s;animation-delay:-1s}.schnee i:nth-child(6){left:49%;animation-duration:9s;animation-delay:-5s;width:12px;height:12px}.schnee i:nth-child(7){left:58%;animation-duration:15s;animation-delay:-9s;width:7px;height:7px}.schnee i:nth-child(8){left:67%;animation-duration:11s;animation-delay:-3s}
+.schnee i:nth-child(9){left:75%;animation-duration:13s;animation-delay:-6s;width:9px;height:9px}.schnee i:nth-child(10){left:83%;animation-duration:10s;animation-delay:-8s}.schnee i:nth-child(11){left:91%;animation-duration:14s;animation-delay:-2s;width:8px;height:8px}.schnee i:nth-child(12){left:97%;animation-duration:12s;animation-delay:-10s}
+@keyframes fall{0%{transform:translate(0,-5vh)}50%{transform:translate(22px,50vh)}100%{transform:translate(-14px,105vh)}}
+main,#stage{position:relative;z-index:1}
+.spiel-status{gap:8px 14px}
+.team-badge{color:#fff;font:700 1.05rem var(--head);padding:4px 14px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.2)}.tb-em{font-size:1.3em}
+.st-p b{font-size:1.3em;color:var(--accent)}
+.bahn{position:relative;flex:1 1 220px;min-width:180px;height:34px;background:repeating-linear-gradient(90deg,#fff 0 12px,#e8f0f6 12px 24px);border-radius:18px;box-shadow:inset 0 2px 5px rgba(0,0,0,.15);overflow:hidden}
+.bahn-fuell{position:absolute;left:0;top:0;bottom:0;width:2%;background:linear-gradient(90deg,#fecaca,#fca5a5);transition:width .9s cubic-bezier(.3,1.2,.5,1);opacity:.7}
+.schlitten{position:absolute;top:1px;left:2%;font-size:26px;transition:left .9s cubic-bezier(.3,1.2,.5,1);transform:translateX(-30%) scaleX(-1)}
+.bahn-ziel{position:absolute;right:6px;top:2px;font-size:24px}
+.buehne{margin-top:10px}
+.card.runde,.card.stopp,.card.ende{text-align:center;padding:26px 20px;animation:pop .5s}
+.runde-em,.ende-em{font-size:4.5rem;animation:huepf 1.6s ease-in-out infinite}
+.runde-nr{font:700 1rem var(--head);color:var(--accent2);text-transform:uppercase;letter-spacing:.1em}
+.runde-th{font:700 1.2rem var(--head);color:var(--accent)}
+.gross-btn{font-size:1.25rem;padding:14px 30px;background:var(--accent2);box-shadow:0 5px 0 #14532d;margin-top:10px}.gross-btn:active{transform:translateY(3px);box-shadow:0 2px 0 #14532d}
+.heft-liste{text-align:left;max-width:640px;margin:12px auto;font-size:1.15rem;background:#fffbeb;border:2px dashed #f59e0b;border-radius:14px;padding:14px 14px 14px 34px}
+.heft-liste li{margin:.4em 0}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+@keyframes huepf{50%{transform:translateY(-10px) rotate(6deg)}}
+.f-kopf h2{margin:.1em 0 .3em}.f-nr{font:700 .9rem var(--head);color:var(--accent2)}
+.f-text{font-size:1.2rem}
+.zeitbalken{height:14px;background:#eadccb;border-radius:8px;overflow:hidden}.zeitbalken i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#16a34a,#84cc16);transition:width .3s linear}.zeitbalken i.knapp{background:#dc2626;animation:puls .6s infinite}
+.zeit-z{text-align:right;font-weight:800;color:var(--muted);font-size:.9rem}
+@keyframes puls{50%{opacity:.55}}
+.mc{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.mc-o{display:flex;align-items:center;gap:10px;text-align:left;font-size:1.1rem;padding:16px 14px;border-radius:14px;min-height:64px;color:#fff;transition:transform .15s,opacity .3s}
+.mc-o:hover:not(:disabled){transform:scale(1.02)}.mc-s{font-size:1.5rem}
+.mc0{background:#dc2626}.mc1{background:#2563eb}.mc2{background:#d97706}.mc3{background:#15803d}
+.mc-o:disabled{opacity:.45}.mc-o.richtig{opacity:1;outline:5px solid #16a34a;outline-offset:2px;animation:pop .4s}.mc-o.falsch{background:#6b7280}
+@media(max-width:620px){.mc{grid-template-columns:1fr}}
+.eingabe{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}.eingabe input{flex:1 1 160px;font-size:1.3rem}.einheit{font-weight:800;color:var(--muted)}
+.wackel{animation:wackel .5s}@keyframes wackel{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.fertig .eingabe,.fertig .lk,.fertig .rad-ctl,.fertig .bins{pointer-events:none;opacity:.6}
+.f-zeile{margin:6px 0}
+.tipp-text{background:#fffbeb;border-left:6px solid #f59e0b;border-radius:10px;padding:10px 14px;margin:8px 0;font-weight:700}
+.fb{margin-top:10px;border-radius:14px;padding:0}.fb:empty{display:none}
+.fb.gut,.fb.teil,.fb.schlecht,.fb.nochmal{padding:12px 16px;animation:pop .35s}
+.fb.gut{background:#dcfce7;border:2px solid #16a34a}.fb.teil{background:#fef9c3;border:2px solid #ca8a04}.fb.schlecht{background:#fee2e2;border:2px solid #dc2626}.fb.nochmal{background:#fff7ed;border:2px solid #f97316}
+.fb-kopf{font:700 1.25rem var(--head)}.fb-p{float:right;color:#15803d;font-size:1.3em}
+.funke{position:fixed;z-index:60;pointer-events:none;font-size:1.4rem;animation:funke 1.2s ease-out forwards}
+@keyframes funke{to{transform:translate(var(--dx),var(--dy)) rotate(260deg);opacity:0}}
+/* Lichterkette */
+.lk{display:flex;gap:12px;justify-content:center;padding:18px 8px 6px;background:linear-gradient(#1e293b,#0f172a);border-radius:16px;margin:8px 0;flex-wrap:nowrap}
+.kerze{position:relative;display:flex;flex-direction:column;align-items:center;width:56px;height:120px;padding:0;background:none;box-shadow:none;border-radius:10px;cursor:default;color:#fff}
+.lk.klick .kerze{cursor:pointer}
+.wachs{position:absolute;bottom:26px;width:34px;height:56px;border-radius:6px;background:linear-gradient(90deg,#f1f5f9,#cbd5e1)}
+.docht{position:absolute;bottom:82px;width:3px;height:10px;background:#451a03}
+.flamme{position:absolute;bottom:90px;width:24px;height:34px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:#475569;opacity:.35;transition:all .25s}
+.kerze.an .flamme{background:radial-gradient(#fff7ae 20%,#f59e0b 60%,#dc2626);opacity:1;box-shadow:0 0 28px 12px rgba(251,191,36,.7);animation:flackern .5s infinite alternate}
+.kerze b{position:absolute;bottom:2px;font:700 1.25rem var(--head)}
+@keyframes flackern{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.08,.95) rotate(3deg)}}
+.lk-werte{text-align:center;color:var(--muted);font-weight:700;margin-bottom:6px}.lk-werte b{font-size:1.3em;color:var(--accent)}
+/* Lochstreifen */
+.lochstreifen{display:flex;gap:8px;justify-content:center;align-items:flex-start;background:#f5e6c8;border:3px solid #c9a46a;border-radius:10px;padding:12px;margin:8px auto;width:fit-content;max-width:100%;overflow-x:auto}
+.ls-w{display:flex;flex-direction:column;gap:6px;font-weight:800;color:#7c5a2a;text-align:right;padding-right:6px}.ls-w b{height:30px;line-height:30px}
+.ls-sp{display:flex;flex-direction:column;gap:6px;background:#fffaf0;padding:0 8px;border-radius:6px}
+.ls-sp i{width:30px;height:30px;border-radius:50%;border:2px solid #d4b483;background:#fffaf0}.ls-sp i.loch{background:#1f2937;border-color:#1f2937}
+/* Caesar-Rad */
+.rad-wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.rad{width:min(100%,340px);height:auto}
+.rad-r1{fill:#fff;stroke:#15803d;stroke-width:3}.rad-r2{fill:#fee2e2;stroke:#b91c1c;stroke-width:3}.rad-mitte{fill:#fff;stroke:#d6c1a8;stroke-width:2}
+.rad-a{font:700 17px var(--head);fill:#14532d}.rad-i{font:700 16px var(--head);fill:#b91c1c}
+.rad-g{transform-origin:150px 150px;transition:transform .55s cubic-bezier(.3,1.3,.5,1)}
+.rad-t{font:700 13px var(--font);fill:#6b5a52}.rad-z{font:700 30px var(--head);fill:#2a1a14}
+.rad-ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;max-width:240px}.rad-ctl button{font-size:1.4rem;padding:10px 20px}.rad-ctl .tip{width:100%;text-align:center;margin:0}
+.rad-wort{text-align:center;font-size:1.3rem;margin:8px 0}.rad-wort b{font:700 1.8rem ui-monospace,Consolas,monospace;letter-spacing:.2em;color:var(--accent)}
+/* Fließband */
+.band-wrap{margin:8px 0}
+.band{position:relative;height:110px;border-radius:14px;background:repeating-linear-gradient(90deg,#475569 0 22px,#334155 22px 44px);overflow:hidden;border-bottom:10px solid #1e293b;animation:bandlauf 1s linear infinite;background-size:44px 100%}
+@keyframes bandlauf{to{background-position:44px 0}}
+.band-zaehler{position:absolute;right:10px;top:6px;color:#e2e8f0;font-weight:800;font-size:.85rem;z-index:3}
+.zettel{position:absolute;top:22px;left:-45%;max-width:42%;background:#fffbeb;border:3px solid #f59e0b;border-radius:10px;padding:10px 14px;font:700 1.1rem var(--head);box-shadow:0 4px 0 rgba(0,0,0,.25);animation:fahr 8s linear forwards;z-index:2}
+@keyframes fahr{to{left:104%}}
+.zettel.weg{animation:none;left:var(--l,40%);transition:all .4s;transform:translateY(120px) scale(.4);opacity:0}
+.zettel.gut{outline:4px solid #16a34a}.zettel.schlecht{outline:4px solid #dc2626}
+.bins{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}.bin{font-size:1.2rem;padding:18px 10px;border-radius:14px}.bin0{background:#2563eb}.bin1{background:#dc2626}
+@media(max-width:620px){.zettel{max-width:62%;font-size:1rem}}
+.ende-zahlen{display:flex;gap:30px;justify-content:center;margin:14px 0;flex-wrap:wrap}.ende-zahlen b{display:block;font:700 2.6rem var(--head);color:var(--accent)}.ende-zahlen small{color:var(--muted)}
+.loes-a{font-size:1.2rem;font-weight:800;color:#15803d}.loes h3 small{font-weight:600;color:var(--muted)}
+/* Beamer */
+body.beamer{background:radial-gradient(#14532d,#0b2a1c)}
+.beamer .schnee i{opacity:.7}
+.rennen{display:grid;gap:12px;margin:10px 0}
+.lane{position:relative;display:grid;grid-template-columns:270px 1fr 150px;gap:12px;align-items:center;background:#0f3d28;border-radius:20px;padding:10px 16px}
+.lane-n{font:700 1.55rem var(--head);white-space:nowrap}.lane-n small{display:block;font-size:.85rem;opacity:.75;font-weight:600}
+.lane-bahn{position:relative;height:56px;background:repeating-linear-gradient(90deg,#fff 0 16px,#dbeafe 16px 32px);border-radius:28px;overflow:hidden}
+.lane-fig{position:absolute;top:4px;left:2%;font-size:42px;transition:left 1.2s cubic-bezier(.3,1.2,.5,1);transform:translateX(-20%)}
+.lane-ziel{position:absolute;right:10px;top:6px;font-size:40px}
+.lane-p{text-align:right;font:700 2.2rem var(--head)}.lane-p small{display:block;font-size:.8rem;opacity:.75;font-weight:600}
+.lane.platz1{box-shadow:0 0 0 4px #fbbf24}
+@media(max-width:1000px){.lane{grid-template-columns:1fr}.lane-p{text-align:left}}
