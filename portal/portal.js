@@ -278,6 +278,8 @@
 
   function istLehrkraft() { return !!(S.sess && (S.sess.rolle === "lehrer" || S.sess.rolle === "superuser")); }   // 07.12.2026: Superuser sieht dieselben Lehrkraft-Werkzeuge (Beamer-Ansicht)
   var LEHRER_WERKZEUG = { "informatik6-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe7-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 7a (Grinch + Tannenbaum) */
+    "mathe8-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 8b (Grinch + Tannenbaum + Escape) */
     "informatik8-programmieren": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 10.12.2026: gleiche Programmier-Stationen für die 8. Klasse (8a) */
     "mathe10-ka1-vorbereitung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe10-ka1-verbesserung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 11.12.2026: KA1 verbessern 10a (individuelle Themen, Foto-Pflicht) */
@@ -352,6 +354,7 @@
     { id: "luecken", re: /meine\s+l(ü|ue)cken/i, titel: "Meine Lücken", sub: "Deine wichtigsten Themen – gezielt üben", ico: "🎯" },
     { id: "pruefungsfit", re: /pr(ü|ue)fungsfit/i, titel: "Prüfungsfit", sub: "Training für die Prüfung", ico: "🏁" }];
   var THEMEN = [
+    ["weihnachtsspiel", "Weihnachtsspiel", "🎄", /^🎄\s*weihnachtsspiel/i],   // 15.12.2026 (KM-119): eigenes Thema – sonst landet die Seite wegen „Rationale Zahlen“/„Gleichungen“ im Untertitel versteckt in einem Untermenü
     ["aehnlichkeit", "Ähnlichkeit", "📐", /ähnlichkeit/i],
     ["pythagoras", "Satz des Pythagoras", "📏", /pythagoras/i],
     /* 29.11.2026: eine Kachel „Trigonometrie“ – Teil 1, Teil 2, Sinussatz/Kosinussatz, Sinusfunktion als Untermenü (kein zweites „Trigonometrie“ im Hauptmenü). */
@@ -684,6 +687,9 @@
     if (S.thema === "__ha") { var hb = haAnsicht(all, "‹ Zurück"); immerDabei(all).forEach(function (x) { hb.appendChild(x); }); return hb; }
     var rest = all.filter(function (s) { return s.art !== "test" && !hauptOf(s) && !isHA(s) && !isWerkzeug(s) && !isTeil1(s) && !isProbepruefung(s); });
     var tests = all.filter(function (s) { return s.art === "test"; });
+    /* 15.12.2026 (KM-119, Paulius): Mathe-Weihnachtsspiel 7a/8b für Schüler als eigener Block GANZ UNTEN (wie das Informatik-Weihnachtsspiel leicht zu finden); Lehrkräfte sehen es unverändert im Thema „Weihnachtsspiel“ */
+    var xmSpiel = (S.sess && S.sess.rolle === "lehrer") ? [] : rest.filter(function (s) { return /^mathe\d+-weihnachtsspiel$/.test(String(s.key || "")); });
+    if (xmSpiel.length) rest = rest.filter(function (s) { return xmSpiel.indexOf(s) < 0; });
     var themen = themenListe(rest);
     var t1 = teil1Thema(all, false);
     var offen = S.thema && themen.concat(t1 ? [t1] : []).filter(function (t) { return t.id === S.thema; })[0];
@@ -727,6 +733,7 @@
     var testsFrei = tests.filter(function (s) { return !s.unsichtbarFuerSchueler; }), testsVor = tests.filter(function (s) { return s.unsichtbarFuerSchueler; });
     if (testsFrei.length) { box.appendChild(h("h2", { text: "Tests – vom Lehrer freigegeben" })); box.appendChild(h("div", { class: "list" }, testsFrei.map(card))); }
     if (testsVor.length) box.appendChild(h("details", { class: "glass testkonto-vor" }, h("summary", { text: "Nur im Testkonto: noch nicht freigegebene Tests (" + testsVor.length + ")" }), h("div", { class: "list" }, testsVor.map(card))));
+    if (xmSpiel.length) { box.appendChild(h("h2", { text: "🎄 Weihnachtsspiel" })); box.appendChild(h("div", { class: "list haupt" }, xmSpiel.map(function (s) { var c = card(s); try { c.style.border = "2px solid #c62828"; c.style.background = "linear-gradient(135deg,#fff5f5,#f1fbf3)"; var ic = c.querySelector(".ico"); if (ic) ic.textContent = "🎄"; } catch (e) {} return c; }))); }
     if (!all.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Für dich sind gerade keine Seiten freigeschaltet." })));
     return box;
   }
