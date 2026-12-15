@@ -77,3 +77,11 @@ html.kfb-beamer-ruhe #kfNav{visibility:hidden!important}
 .kfb-viele .kfb-ruhe-btn{font-size:1.5rem;padding:.55rem .5rem}.kfb-viele .kfb-ton-k button{font-size:.88rem;padding:.3rem .55rem}
 @media (max-width:1000px){.kfb-viele .kfb-tiles{grid-template-columns:repeat(8,1fr)}.kfb-viele .kfb-sec{grid-template-columns:8rem 1fr 5rem}.kfb-viele .kfb-satz{font-size:1.6rem}.kfb-viele .kfb-unten{grid-template-columns:1fr}}
 .kfb-leg[hidden]{display:none}
+/* 14.12.2026: sehr viele Abschnitte/Aufgaben (Trigonometrie 10: 13 Abschnitte, 95 Aufgaben) – noch dichter, bleibt ohne Scrollen */
+.kfb-sehrviele .kfb-sec{font-size:.9rem;gap:.4rem}.kfb-sehrviele .kfb-sec small{font-size:13px}.kfb-sehrviele .kfb-sec-bar{height:.85rem}.kfb-sehrviele .kfb-secs{gap:.05rem}
+.kfb-sehrviele .kfb-tiles{grid-template-columns:repeat(16,1fr);gap:.18rem}.kfb-sehrviele .kfb-tile{min-height:1.85rem}.kfb-sehrviele .kfb-tile .id{font-size:13px}.kfb-sehrviele .kfb-tile b{font-size:.85rem}
+.kfb-sehrviele .kfb-satz{font-size:1.5rem}.kfb-sehrviele .kfb-bar{height:1.1rem}.kfb-sehrviele .kfb-titel h1{font-size:1.3rem}
+@media (max-width:1500px){.kfb-sehrviele .kfb-tiles{grid-template-columns:repeat(13,1fr)}.kfb-sehrviele .kfb-tile{min-height:1.55rem}.kfb-sehrviele .kfb-sec{line-height:1.1}.kfb-sehrviele .kfb-sec-bar{height:.7rem}.kfb-sehrviele .kfb-secs{gap:0}.kfb-sehrviele .kfb-hot ol{gap:0}}
+@media (max-width:1000px){.kfb-sehrviele .kfb-tiles{grid-template-columns:repeat(10,1fr)}}
+.kfb-sehrviele .kfb-sec{padding-top:0;padding-bottom:0;min-height:0}.kfb-sehrviele .kfb-karte{padding:.35rem .7rem}
+.kfb-sehrviele .kfb-cd-zeit{font-size:2.2rem}.kfb-sehrviele .kfb-ruhe-btn{padding:.4rem .5rem;font-size:1.35rem}.kfb-sehrviele .kfb-cd-k{margin:.2rem 0 .1rem}

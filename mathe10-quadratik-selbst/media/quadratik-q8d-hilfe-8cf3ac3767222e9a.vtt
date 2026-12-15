@@ -1,0 +1,42 @@
+WEBVTT
+
+NOTE Video-Hilfe Q8d (Quadratische Funktionen 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.993
+Der Ball fliegt auf der Bahn h(x) = −x² + 10x.
+Gesucht ist die größte Höhe.
+
+2
+00:00:08.193 --> 00:00:12.508
+Die Parabel ist nach unten geöffnet.
+Die größte Höhe ist ihr Scheitelpunkt.
+
+3
+00:00:13.258 --> 00:00:22.098
+Schritt 1: Minus
+ausklammern: h(x) = −(x² − 10x).
+
+4
+00:00:22.848 --> 00:00:39.053
+Schritt 2: Quadratisch ergänzen. Hälfte von 10
+ist 5, und 5² = 25. Also x² − 10x = (x − 5)² − 25.
+
+5
+00:00:39.253 --> 00:00:44.199
+Damit h(x) = −((x − 5)²
+− 25) = −(x − 5)² + 25.
+
+6
+00:00:44.949 --> 00:00:51.750
+Schritt 3: Scheitel S(5 | 25). Nach 5 m
+waagerecht ist der Ball am höchsten.
+
+7
+00:00:51.950 --> 00:00:54.685
+Die größte Höhe ist also 25 m.
+
+8
+00:00:55.335 --> 00:00:59.457
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

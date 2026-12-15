@@ -1,0 +1,42 @@
+WEBVTT
+
+NOTE Video-Hilfe T6b (Trigonometrie · Gym 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.951
+Aufgabe 6b: Du kennst alle drei Seiten, aber
+keinen Winkel. Dafür gibt's den Kosinussatz.
+
+2
+00:00:08.151 --> 00:00:16.094
+Gegeben: a = 5 cm, b = 5 cm, c = 6 cm.
+Gesucht: der größte Winkel γ.
+
+3
+00:00:16.844 --> 00:00:24.745
+Schritt 1: Der größte Winkel liegt der längsten
+Seite gegenüber. c ist am längsten – also γ.
+
+4
+00:00:25.495 --> 00:00:33.411
+Schritt 2: Kosinussatz:
+c² = a² + b² − 2·a·b·cos γ.
+
+5
+00:00:33.611 --> 00:00:41.822
+Nach cos γ umgestellt: cos
+γ = (a² + b² − c²) : (2·a·b).
+
+6
+00:00:42.022 --> 00:00:53.044
+Einsetzen: cos γ = (25 + 25 − 36)
+: 50 = 14 : 50 ≈ 0,28.
+
+7
+00:00:53.794 --> 00:01:01.852
+Schritt 3: Umkehrtaste: γ ≈ 73,7°.
+
+8
+00:01:02.502 --> 00:01:06.623
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

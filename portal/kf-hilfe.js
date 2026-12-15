@@ -9,7 +9,10 @@
   var TZ = "Europe/Berlin";
   /* Seiten mit automatisch sichtbarem Lösungsweg ab dem 2. Fehlversuch (showL = ok || n >= 2 || l) */
   var AUTO2 = ["mathe8g-gleichungen-selbst", "informatik8-binaer-missionen", "mathe8-gleichungen-selbst", "mathe5-kommutativ-selbst", "mathe8g-terme-selbst",
-    "mathe8g-funktionen-selbst", "mathe9g-qfunktionen-selbst", "mathe8-gleichungen-ha", "informatik67-daten-missionen", "mathe8-kreise-selbst", "mathe9g-potenzen-selbst"];
+    "mathe8g-funktionen-selbst", "mathe9g-qfunktionen-selbst", "mathe8-gleichungen-ha", "informatik67-daten-missionen", "mathe8-kreise-selbst", "mathe9g-potenzen-selbst",
+    "mathe9s-potenzen-selbst", "mathe9s-gleichungssysteme-selbst", "mathe9s-wachstum-selbst", "mathe9s-koerper-selbst", "mathe9s-daten-selbst",
+
+    "mathe8s-formeln-selbst", "mathe8s-funktionen-selbst", "mathe8s-koerper-selbst", "mathe8s-zufall-selbst", "mathe8s-pythagoras-selbst"];
   /* Seiten, auf denen ein Tipp auch NACH dem Richtig noch die Stufe h erhöht (Altdaten: Zeitpunkt unbekannt) */
   var HNACH = /-berichtigung$|^mathe7-selbstarbeit$|^mathe7-begabte$/;
   var ST = {

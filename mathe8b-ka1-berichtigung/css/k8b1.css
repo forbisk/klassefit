@@ -1,0 +1,9 @@
+/* Berichtigung KA 1 Mathe 8b (14.12.2026): Skizzen, Gleichungszeile, „Mit neuen Zahlen üben“ */
+.ka-fig{margin:.6rem 0 .2rem;padding:.5rem;border-radius:14px;background:#f8f9ff;border:2px solid #dbe4ff;text-align:center;overflow:hidden}
+.ka-fig svg{display:block;margin:0 auto}
+.figcap{margin:.1rem 0 .5rem;font-size:.82rem;color:#5c677d;text-align:center}
+.task .q .gl{font-size:1.25rem;margin:.5rem 0;text-align:center}
+.tip .ka-fig{background:#fff}
+.b-nz{display:inline-block;text-decoration:none}
+.task .q p{margin:.45rem 0}
+@media (max-width:480px){.task .q .gl{font-size:1.12rem}.ka-fig{padding:.3rem}}

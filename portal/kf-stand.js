@@ -14,7 +14,9 @@ var AREAS = [
   { id: "term", name: "Terme und Gleichungen", re: /term|gleich/i },
   { id: "baum", name: "Wahrscheinlichkeit", re: /baum|wahrsch/i },
   { id: "pot",  name: "Potenzen", re: /potenz/i },
-  { id: "qfk",  name: "Quadratische Funktionen", re: /qfunk|quadrat/i }
+  { id: "qfk",  name: "Quadratische Funktionen", re: /qfunk|quadrat/i },
+  { id: "koe",  name: "Körper", re: /\bk[89]skoe-/ },  /* 14.12.2026: Mathe 8/9 Sek (Prismen und Zylinder / Pyramide, Kegel, Kugel) */
+  { id: "stat", name: "Statistik", re: /statistik|haeufig/i }
 ];
 function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function jget(k) { try { return JSON.parse((root.localStorage && localStorage.getItem(k)) || "null"); } catch (e) { return null; } }
@@ -213,6 +215,21 @@ function guessPageArea(k) {
   if (/^g8gl-/.test(k)) return "term";
   if (/^g9pl-/.test(k)) return "pot";
   if (/^g9qf-/.test(k)) return "qfk";
+  /* Mathe 9 Sekundarschule (14.12.2026, GT8-Familie, Schlüssel MT.key + Benutzer) */
+  if (/^k9spot-/.test(k)) return "pot";
+  if (/^k9slgs-/.test(k)) return "term";
+  if (/^k9swac-/.test(k)) return "fkt";
+  if (/^k9skoe-/.test(k)) return "koe";
+  if (/^k9sdat-/.test(k)) return "baum";
+  /* Gym 9 Trigonometrie/Statistik (14.12.2026) */
+  if (/^g9tr-/.test(k)) return "trig";
+  if (/^g9st-/.test(k)) return "stat";
+  /* Mathe 8 Sekundarschule (14.12.2026, GT8-Familie, Schlüssel MT.key + Benutzer) */
+  if (/^k8sfun-/.test(k)) return "fkt";
+  if (/^k8skoe-/.test(k)) return "koe";
+  if (/^k8szuf-/.test(k)) return "baum";
+  if (/^k8spyt-/.test(k)) return "pyth";
+  if (/^k8sfor-/.test(k)) return "term";
   if (/gl8|gleich/.test(k)) return "term";
   if (/kr8|kreis/.test(k)) return "kreis";
   if (/kg5|komm/.test(k)) return "komm";

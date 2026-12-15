@@ -282,7 +282,25 @@
     "mathe10-ka1-vorbereitung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe10-ka1-verbesserung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 11.12.2026: KA1 verbessern 10a (individuelle Themen, Foto-Pflicht) */
     "mathe8-kreise-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
-    "mathe8b-probe-ka": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]] };   // 03.12.2026: Mathe-Selbstarbeit mit Beamer-Ansicht (Muster: KF_BEAMER); weitere Seiten = eine Zeile hier + "beamer": true in js/selb-cfg.js
+    "mathe9s-potenzen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 14.12.2026: Mathe 9 Sekundarschule (allgemein, Klasse 9s) */
+    "mathe9s-gleichungssysteme-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe9s-wachstum-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe9s-koerper-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe9s-daten-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe8s-formeln-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 14.12.2026: Mathe 8 Sekundarschule (Klassen 8s, play; Formeln auch 8b) */
+    "mathe8s-funktionen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 14.12.2026: Mathe 8 Sekundarschule (Klasse 8b) */
+    "mathe8s-koerper-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe8s-zufall-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe8s-pythagoras-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe8b-probe-ka": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   // 03.12.2026: Mathe-Selbstarbeit mit Beamer-Ansicht (Muster: KF_BEAMER); weitere Seiten = eine Zeile hier + "beamer": true in js/selb-cfg.js
+    "mathe10-sinusfunktion-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 14.12.2026: Klasse 10 Rest – Beamer-Ansicht nachgerüstet */
+    "mathe10-quadratik-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10-koerper-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10-pythagoras-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10-ssk-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10-teil1-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10-trigonometrie-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10-aehnlichkeit-abschluss": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]] };   // 03.12.2026: Mathe-Selbstarbeit mit Beamer-Ansicht (Muster: KF_BEAMER); weitere Seiten = eine Zeile hier + "beamer": true in js/selb-cfg.js
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
   function card(s) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material;

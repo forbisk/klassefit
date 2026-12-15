@@ -1,0 +1,50 @@
+WEBVTT
+
+NOTE Video-Hilfe T6e (Trigonometrie · Gym 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:06.151
+Aufgabe 6e: Du sollst die Fläche berechnen
+– aber eine Höhe ist nicht gegeben.
+
+2
+00:00:06.151 --> 00:00:08.140
+Wir machen's in zwei Etappen.
+
+3
+00:00:08.340 --> 00:00:14.236
+Gegeben: Seiten 11 m, 6 m und
+9 m. Gesucht: der Flächeninhalt.
+
+4
+00:00:14.986 --> 00:00:22.864
+Schritt 1: Erst einen Winkel mit dem Kosinussatz.
+Wir nehmen γ – den Winkel zwischen a und b.
+
+5
+00:00:23.064 --> 00:00:33.647
+cos γ = (121 + 36 − 81) : 132 = 76 : 132.
+
+6
+00:00:33.847 --> 00:00:36.643
+Umkehrtaste: γ ≈ 54,8°. Tipp:
+
+7
+00:00:36.643 --> 00:00:43.487
+Lass den genauen Wert im Taschenrechner
+stehen und rechne damit weiter.
+
+8
+00:00:44.237 --> 00:00:55.939
+Schritt 2: Flächeninhaltssatz: A = ½ · a · b · sin
+γ – zwei Seiten und der Winkel dazwischen.
+
+9
+00:00:56.139 --> 00:01:03.929
+Einsetzen: A = ½ · 11 · 6 · sin
+γ ≈ 27,0 m².
+
+10
+00:01:04.579 --> 00:01:08.700
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

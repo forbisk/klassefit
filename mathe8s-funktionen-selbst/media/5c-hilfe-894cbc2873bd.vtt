@@ -1,0 +1,51 @@
+WEBVTT
+
+NOTE Video-Hilfe 5c (Mathe Klasse 8), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.250
+Hallo! In Aufgabe 5c vergleichst du zwei Tarife.
+Bei wie vielen Minuten kosten beide gleich viel?
+
+2
+00:00:07.800 --> 00:00:15.300
+Schritt 1: Für jeden Tarif stellst du eine Funktion
+auf. x sind die Minuten, y ist der Preis in €.
+
+3
+00:00:16.050 --> 00:00:27.255
+Tarif A: y = 0,20x + 10. Tarif B: y = 0,50x + 4.
+Die Grundgebühr ist das n, der Minutenpreis das m.
+
+4
+00:00:28.005 --> 00:00:34.073
+Schritt 2: Gleich teuer heißt: Beide y sind
+gleich. Also setzt du die Terme gleich.
+
+5
+00:00:34.823 --> 00:00:45.221
+Minus 0,20x auf beiden Seiten:
+10 = 0,30x + 4. Dann minus 4: 6 = 0,30x.
+
+6
+00:00:45.971 --> 00:00:54.575
+Jetzt durch 0,30 teilen: x = 6 : 0,30 = 20.
+Bei 20 Minuten sind beide gleich teuer.
+
+7
+00:00:55.325 --> 00:01:11.700
+Schritt 3: x = 20 in Tarif A einsetzen:
+y = 0,20 · 20 + 10 = 14. Probe mit B: 0,50 · 20 + 4 = 14.
+
+8
+00:01:11.700 --> 00:01:12.712
+Passt!
+
+9
+00:01:13.362 --> 00:01:18.082
+Bei 20 Minuten kosten beide 14 €.
+Den Rechenweg schreibst du ins Heft.
+
+10
+00:01:18.082 --> 00:01:20.644
+Bei neuen Zahlen gehst du genauso vor.

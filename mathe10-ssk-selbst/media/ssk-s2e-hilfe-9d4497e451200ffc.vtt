@@ -1,0 +1,52 @@
+WEBVTT
+
+NOTE Video-Hilfe S2e (Sinus- und Kosinussatz 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:10.849
+Gegeben sind a = 7 cm, b = 10 cm und α = 32°.
+Der Winkel liegt der kürzeren Seite a gegenüber.
+
+2
+00:00:10.849 --> 00:00:13.094
+Gesucht sind β und c.
+
+3
+00:00:13.844 --> 00:00:22.616
+Schritt 1: Sinussatz mit dem Paar
+a und α: sin β = b · sin α : a.
+
+4
+00:00:22.816 --> 00:00:37.646
+sin β = 10 · sin 32° :
+7 ≈ 0,7570. Mit sin⁻¹: β₁ ≈ 49,2°.
+
+5
+00:00:38.396 --> 00:00:45.957
+Achtung: Derselbe Sinuswert gehört
+auch zu β₂ = 180° − 49,2° = 130,8°.
+
+6
+00:00:45.957 --> 00:00:51.789
+Der Kreis um C mit 7 cm
+trifft die Grundlinie zweimal.
+
+7
+00:00:51.989 --> 00:01:03.170
+Probe: 32° + 130,8° = 162,8°. Das ist kleiner
+als 180°, also gibt es wirklich zwei Dreiecke.
+
+8
+00:01:03.920 --> 00:01:25.463
+Schritt 2: γ₁ = 180° − 32° − 49,2° = 98,8°.
+Dann c₁ = 7 · sin 98,8° : sin 32° ≈ 13,1 cm.
+
+9
+00:01:25.663 --> 00:01:43.940
+γ₂ = 180° − 32° − 130,8° = 17,2°. Dann
+c₂ = 7 · sin 17,2° : sin 32° ≈ 3,9 cm.
+
+10
+00:01:44.590 --> 00:01:48.578
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du beide Lösungen ein.

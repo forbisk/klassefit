@@ -1,0 +1,55 @@
+WEBVTT
+
+NOTE Video-Hilfe K4d (Körper 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.101
+Aus einem Würfel mit a = 12 cm wird ein
+Zylinder mit d = 4 cm ganz durchgebohrt.
+
+2
+00:00:07.101 --> 00:00:09.307
+Gesucht ist das Restvolumen.
+
+3
+00:00:09.507 --> 00:00:12.779
+Die Idee: Restvolumen = Würfel
+minus Bohrung.
+
+4
+00:00:13.529 --> 00:00:23.449
+Schritt 1: Würfel.
+V = a³ = 12³ = 1728 cm³.
+
+5
+00:00:24.199 --> 00:00:32.565
+Schritt 2: Die Bohrung ist ein Zylinder.
+Achtung: d = 4 cm, also r = 2 cm.
+
+6
+00:00:32.565 --> 00:00:37.087
+Die Höhe ist die ganze Kante: h = 12 cm.
+
+7
+00:00:37.287 --> 00:00:49.071
+V = π · r²
+· h = π · 2² · 12 = 48π ≈ 150,80 cm³.
+
+8
+00:00:49.821 --> 00:00:59.912
+Schritt 3: abziehen.
+1728 − 150,80 = 1577,20.
+
+9
+00:01:00.112 --> 00:01:05.667
+Gerundet: V ≈ 1577,2 cm³.
+
+10
+00:01:05.867 --> 00:01:12.326
+Typischer Fehler: mit d statt r rechnen.
+Dann wird die Bohrung viermal zu groß.
+
+11
+00:01:12.976 --> 00:01:17.097
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

@@ -65,3 +65,20 @@ code{background:#f4f1ff;border-radius:6px;padding:0 .3rem}
 .tm .ol{border-top:1.5px solid currentColor;padding-top:1px}.tm sup.wi{font-size:.55em;margin-right:-.15em;vertical-align:.9em}.tm sub{font-size:.65em}
 .tfig{margin:.4rem 0;text-align:center}.tfig svg{max-width:100%;height:auto;max-height:320px}
 @media (max-width:480px){.tm{white-space:normal}}
+/* Menü je Thema (14.12.2026): 📘 Theorie blau · ✏️ Selbstlernen grün · 🎯 Meine Lücken orange · 🎲 neue Zahlen türkis · 📝 Test lila */
+.kmenu{display:grid;grid-template-columns:repeat(5,1fr);gap:.6rem;margin:1rem 0}
+.kmenu .km{display:flex;flex-direction:column;gap:.15rem;padding:.8rem .85rem;border-radius:16px;border:2px solid;text-decoration:none;color:#1e293b;min-height:92px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.kmenu .km .ki{font-size:1.6rem;line-height:1}.kmenu .km b{font-size:1.02rem}.kmenu .km small{font-size:.82rem;color:#475569}
+.kmenu .theorie{background:#dbeafe;border-color:#1d4ed8}.kmenu .theorie b{color:#1e3a8a}
+.kmenu .selbst{background:#dcfce7;border-color:#15803d}.kmenu .selbst b{color:#14532d}
+.kmenu .luecken{background:#ffedd5;border-color:#c2410c}.kmenu .luecken b{color:#7c2d12}
+.kmenu .neu{background:#fef3c7;border-color:#b45309}.kmenu .neu b{color:#713f12}
+.kmenu .test{background:#ede9fe;border-color:#6d28d9;opacity:.75}.kmenu .test b{color:#4c1d95}
+.kmenu a.km:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.09)}
+@media (max-width:760px){.kmenu{grid-template-columns:1fr 1fr}.kmenu .km{min-height:78px}.kmenu .km.theorie,.kmenu .km.selbst{min-height:84px}}
+.lkhead{border-left:6px solid #ff922b}.lkstat{display:flex;gap:.5rem;flex-wrap:wrap}.lkc{padding:.2rem .7rem;border-radius:999px;font-weight:800;font-size:.9rem}
+.lkc.o{background:#fff4e6;color:#d9480f}.lkc.g{background:#ebfbee;color:#2b8a3e}
+.lkh{margin:1.2rem 0 .4rem;color:#d9480f}.lkp{font-size:.8rem;background:#fff4e6;color:#d9480f;border-radius:999px;padding:.1rem .55rem;margin-left:.3rem}
+.lkok{background:#ebfbee}.lk-next{margin:.6rem 0 0}.btnlink.lkbtn{background:#f76707}
+
+.kmenu{margin-top:.4rem}

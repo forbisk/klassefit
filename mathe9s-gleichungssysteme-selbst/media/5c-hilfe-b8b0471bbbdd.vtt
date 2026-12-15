@@ -1,0 +1,52 @@
+WEBVTT
+
+NOTE Video-Hilfe 5c (Mathe Klasse 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:05.561
+Hallo! In Aufgabe 5c zählst du
+Hühner und Kaninchen auf einem Hof.
+
+2
+00:00:05.761 --> 00:00:08.946
+Zusammen sind es 16 Köpfe und 52 Beine.
+
+3
+00:00:09.696 --> 00:00:16.688
+Schritt 1: Leg die Variablen fest. x ist die
+Anzahl der Hühner, y die Anzahl der Kaninchen.
+
+4
+00:00:17.438 --> 00:00:23.551
+Schritt 2: Jedes Tier hat
+einen Kopf. Also: x + y = 16.
+
+5
+00:00:23.751 --> 00:00:31.807
+Ein Huhn hat 2 Beine, ein
+Kaninchen 4. Also: 2x + 4y = 52.
+
+6
+00:00:32.557 --> 00:00:39.030
+Schritt 3: Nimm die Kopf-Gleichung
+mal 2: 2x + 2y = 32.
+
+7
+00:00:39.230 --> 00:00:45.872
+Zieh sie von der Bein-Gleichung ab.
+2x fällt weg: 2y = 20, also y = 10.
+
+8
+00:00:46.072 --> 00:00:53.330
+Setz y = 10 in x + y = 16
+ein: x = 16 − 10 = 6.
+
+9
+00:00:53.530 --> 00:01:04.405
+Antwort: Auf dem Hof sind 6 Hühner und 10 Kaninchen.
+Probe: 6 · 2 + 10 · 4 = 12 + 40 = 52. Passt!
+
+10
+00:01:05.055 --> 00:01:08.252
+Den Rechenweg und den Antwortsatz
+schreibst du ins Heft.

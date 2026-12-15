@@ -1,0 +1,42 @@
+WEBVTT
+
+NOTE Video-Hilfe K2a (Sinus- und Kosinussatz 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:11.209
+Ein Dreieck hat die Seiten a = 7,5 cm, b = 9 cm
+und c = 10 cm. Gesucht sind alle drei Winkel.
+
+2
+00:00:11.409 --> 00:00:19.723
+Drei Seiten, kein Winkel: Das ist SSS. Dafür nimmst
+du den Kosinussatz, nach dem Winkel umgestellt.
+
+3
+00:00:20.473 --> 00:00:38.161
+Schritt 1: cos α = (b² + c² − a²) :
+(2bc) = (81 + 100 − 56,25) : 180 ≈ 0,6931.
+
+4
+00:00:38.361 --> 00:00:43.217
+Mit cos⁻¹: α ≈ 46,1°.
+
+5
+00:00:43.967 --> 00:01:07.823
+Schritt 2: cos β = (56,25 + 100 − 81)
+: 150 ≈ 0,5017, also β ≈ 59,9°.
+
+6
+00:01:08.573 --> 00:01:20.887
+Schritt 3: Winkelsumme.
+γ = 180° − 46,1° − 59,9° = 74,0°.
+
+7
+00:01:21.087 --> 00:01:25.813
+Probe: Der größte Winkel γ liegt
+gegenüber der längsten Seite c. Passt.
+
+8
+00:01:26.463 --> 00:01:30.171
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Winkel ein.

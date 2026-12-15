@@ -1,0 +1,45 @@
+WEBVTT
+
+NOTE Video-Hilfe S3c (Statistik · Gym 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.477
+Aufgabe 3c: Wie stark streuen die Werte um den
+Mittelwert? Das sagt dir die Standardabweichung.
+
+2
+00:00:07.677 --> 00:00:12.659
+Die Werte: 20; 20; 25; 19; 21. Der
+Mittelwert ist 21 – die grüne Linie.
+
+3
+00:00:13.409 --> 00:00:18.803
+Schritt 1: Von jedem Wert den Mittelwert
+abziehen. Das sind die Abweichungen.
+
+4
+00:00:19.003 --> 00:00:24.541
+Abweichungen: −1; −1; 4; −2; 0.
+
+5
+00:00:25.291 --> 00:00:32.225
+Schritt 2: Alle Abweichungen
+quadrieren. So wird nichts negativ.
+
+6
+00:00:32.425 --> 00:00:38.219
+Quadrate: 1; 1; 16; 4; 0. Summe: 22.
+
+7
+00:00:38.969 --> 00:00:43.835
+Schritt 3: Durch die Anzahl 5
+teilen und die Wurzel ziehen.
+
+8
+00:00:44.035 --> 00:00:50.988
+s = √(22 : 5) = √4,4 ≈ 2,10.
+
+9
+00:00:51.638 --> 00:00:59.555
+Heißt: Die Werte liegen im Schnitt etwa
+2,1 vom Mittelwert weg. Rechenweg ins Heft!

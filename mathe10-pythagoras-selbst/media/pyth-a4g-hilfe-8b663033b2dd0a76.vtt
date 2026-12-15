@@ -1,0 +1,45 @@
+WEBVTT
+
+NOTE Video-Hilfe A4g (Satz des Pythagoras 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:10.014
+Quadratische Pyramide: a = 6 m, h = 4 m.
+Gesucht: Seitenhöhe hₛ und Mantelfläche M.
+
+2
+00:00:10.764 --> 00:00:15.223
+Schritt 1: Schneide durch die Spitze
+und die Mitte einer Grundkante.
+
+3
+00:00:15.223 --> 00:00:17.453
+Da ist ein rechtwinkliges Dreieck.
+
+4
+00:00:17.653 --> 00:00:28.008
+Katheten: h = 4 m und die halbe Grundkante
+6 : 2 = 3 m. hₛ ist die Hypotenuse.
+
+5
+00:00:28.208 --> 00:00:39.630
+hₛ² = 4² + 3² = 16 + 9 = 25,
+also hₛ = √25 = 5 m.
+
+6
+00:00:40.380 --> 00:00:47.628
+Schritt 2: Der Mantel besteht aus 4 gleichen
+Dreiecken mit Grundseite a und Höhe hₛ.
+
+7
+00:00:47.828 --> 00:00:52.992
+Ein Dreieck: ½ · 6 · 5 = 15 m².
+
+8
+00:00:53.192 --> 00:00:57.863
+Vier Dreiecke: M = 4 · 15 = 60 m².
+
+9
+00:00:58.513 --> 00:01:02.650
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

@@ -1,0 +1,33 @@
+WEBVTT
+
+NOTE Video-Hilfe Z2e (Prüfung Teil 1 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:10.897
+Schreibe 0,000083 als a · 10ⁿ
+mit 1 ≤ a < 10. Wie groß ist n?
+
+2
+00:00:11.647 --> 00:00:22.709
+Schritt 1: a muss zwischen 1 und 10 liegen.
+Das Komma muss also hinter die 8: a = 8,3.
+
+3
+00:00:23.459 --> 00:00:28.363
+Schritt 2: Zähle die Sprünge. Das
+Komma wandert 5 Stellen nach rechts.
+
+4
+00:00:28.563 --> 00:00:33.549
+Kleine Zahl (kleiner als 1) heißt:
+negativer Exponent. Also n = −5.
+
+5
+00:00:33.749 --> 00:00:43.430
+Ergebnis: 0,000083 = 8,3 · 10⁻⁵,
+also n = −5.
+
+6
+00:00:44.080 --> 00:00:48.201
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

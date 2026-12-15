@@ -1,0 +1,42 @@
+WEBVTT
+
+NOTE Video-Hilfe F2f (Sinusfunktion 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:05.758
+Der Graph gehört zu y = a · sin
+x mit a > 0. Gesucht ist a.
+
+2
+00:00:06.508 --> 00:00:11.592
+Schritt 1: Such den höchsten Punkt
+der Welle. Er liegt bei x = 90°.
+
+3
+00:00:11.792 --> 00:00:15.196
+Geh von dort waagerecht zur
+y-Achse. Du landest bei 8.
+
+4
+00:00:15.396 --> 00:00:19.197
+Der größte y-Wert ist die
+Amplitude. Also ist a = 8.
+
+5
+00:00:19.947 --> 00:00:25.622
+Kontrolle: Der Tiefpunkt liegt
+bei −8. Passt, denn er ist −a.
+
+6
+00:00:26.372 --> 00:00:30.981
+Schritt 2: Die Gleichung
+ist also y = 8 · sin x.
+
+7
+00:00:31.181 --> 00:00:40.862
+Nicht y = sin(8x), das ändert die Periode. Und
+nicht y = 8 + sin x, das schiebt die Welle nur hoch.
+
+8
+00:00:41.512 --> 00:00:45.350
+Trag a = 8 ein und wähl y = 8 · sin x aus.

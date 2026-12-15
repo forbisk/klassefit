@@ -1,0 +1,52 @@
+WEBVTT
+
+NOTE Video-Hilfe T5e (Trigonometrie · Gym 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:08.352
+Aufgabe 5e: Der Baum steht auf der anderen
+Flussseite – messen geht nicht. Der Sinussatz hilft.
+
+2
+00:00:08.552 --> 00:00:16.148
+Gegeben: AB = 150 m, Winkel
+bei A 53°, bei B 67°. Gesucht:
+
+3
+00:00:16.148 --> 00:00:22.828
+die Entfernung von A zum
+Baum C – also die Seite b.
+
+4
+00:00:23.578 --> 00:00:35.644
+Schritt 1: Der dritte Winkel. Winkelsumme
+im Dreieck: γ = 180° − 53° − 67° = 60°.
+
+5
+00:00:36.394 --> 00:00:37.955
+Schritt 2: Sinussatz.
+
+6
+00:00:37.955 --> 00:00:43.977
+Jede Seite geteilt durch den Sinus vom
+gegenüberliegenden Winkel ergibt dasselbe.
+
+7
+00:00:44.177 --> 00:00:51.760
+b liegt β gegenüber, c liegt γ
+gegenüber. Also: b : sin β = c : sin γ.
+
+8
+00:00:52.510 --> 00:01:03.775
+Schritt 3: Nach b umstellen: b = c · sin
+β : sin γ = 150 · sin 67° : sin 60°.
+
+9
+00:01:03.975 --> 00:01:12.379
+Ergebnis: b ≈ 159,4 m. Der Baum
+ist etwa 159,4 m von A entfernt.
+
+10
+00:01:13.029 --> 00:01:17.150
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

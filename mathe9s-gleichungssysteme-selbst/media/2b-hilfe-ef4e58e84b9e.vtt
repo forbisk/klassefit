@@ -1,0 +1,57 @@
+WEBVTT
+
+NOTE Video-Hilfe 2b (Mathe Klasse 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:05.665
+Hallo! In Aufgabe 2b löst du ein
+Gleichungssystem mit dem Einsetzungsverfahren.
+
+2
+00:00:05.865 --> 00:00:13.176
+Gleichung I: x + 3y = 13.
+Gleichung II: 2x + y = 6.
+
+3
+00:00:13.926 --> 00:00:23.600
+Schritt 1: Stell Gleichung I nach x um. Rechne auf
+beiden Seiten minus 3y. Dann gilt: x = 13 − 3y.
+
+4
+00:00:24.350 --> 00:00:34.246
+Schritt 2: Setz diesen Term für x in
+Gleichung II ein. Klammern nicht vergessen:
+
+5
+00:00:34.246 --> 00:00:36.968
+2 · (13 − 3y) + y = 6.
+
+6
+00:00:37.168 --> 00:00:46.155
+Klammer auflösen: 26 − 6y + y = 6.
+Zusammenfassen: 26 − 5y = 6.
+
+7
+00:00:46.355 --> 00:00:54.274
+Minus 26 auf beiden Seiten: −5y = −20.
+Dann durch −5 teilen: y = 4.
+
+8
+00:00:55.024 --> 00:01:05.263
+Schritt 3: Setz y = 4 in
+x = 13 − 3y ein: x = 13 − 3 · 4 = 1.
+
+9
+00:01:05.463 --> 00:01:08.672
+Die Lösung ist L = {(1 |
+4)}. Im Bild siehst du:
+
+10
+00:01:08.672 --> 00:01:12.482
+Die beiden Geraden schneiden
+sich genau im Punkt (1 | 4).
+
+11
+00:01:13.132 --> 00:01:17.660
+Den Rechenweg schreibst du ins
+Heft. Hier gibst du nur x und y ein.

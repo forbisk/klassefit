@@ -1,0 +1,46 @@
+WEBVTT
+
+NOTE Video-Hilfe S5c (Statistik · Gym 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:01.676
+Aufgabe 5c:
+
+2
+00:00:01.676 --> 00:00:09.006
+Der Quartilsabstand zeigt, wie breit die mittlere
+Hälfte der Daten ist – die Box im Boxplot.
+
+3
+00:00:09.756 --> 00:00:15.848
+Schritt 1: Ohne Sortieren geht hier gar
+nichts. Also: der Größe nach ordnen.
+
+4
+00:00:16.048 --> 00:00:29.436
+Sortiert: 15; 16; 24;
+27; 33; 33; 34; 34; 40.
+
+5
+00:00:30.186 --> 00:00:38.110
+Schritt 2: Der Median ist der 5. Wert, also
+33. Er teilt die Daten in zwei Hälften.
+
+6
+00:00:38.860 --> 00:00:43.993
+Schritt 3: Q₁ ist der Median der unteren
+Hälfte: 15; 16; 24; 27 → Q₁ = 20.
+
+7
+00:00:44.193 --> 00:00:48.828
+Q₃ ist der Median der oberen
+Hälfte: 33; 34; 34; 40 → Q₃ = 34.
+
+8
+00:00:49.028 --> 00:00:56.615
+Quartilsabstand: Q₃ − Q₁ = 34 − 20 = 14.
+
+9
+00:00:57.265 --> 00:01:04.465
+Achtung: Der Median selbst gehört bei ungerader
+Anzahl zu keiner Hälfte. Rechenweg ins Heft!

@@ -1,0 +1,47 @@
+WEBVTT
+
+NOTE Video-Hilfe K3e (Körper 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:08.575
+Ein Kegel hat r = 6 cm und h = 8 cm. Gesucht
+sind die Seitenlinie s und die Oberfläche O.
+
+2
+00:00:09.325 --> 00:00:18.698
+Schritt 1: h, r und s bilden ein rechtwinkliges
+Dreieck. s ist die längste Seite.
+
+3
+00:00:18.898 --> 00:00:31.115
+Pythagoras:
+s² = r² + h² = 6² + 8² = 36 + 64 = 100.
+
+4
+00:00:31.315 --> 00:00:34.789
+Also s = √100 = 10 cm.
+
+5
+00:00:35.539 --> 00:00:42.297
+Schritt 2: Oberfläche = Grundkreis
+plus Mantel: O = π · r² + π · r · s.
+
+6
+00:00:42.497 --> 00:00:51.430
+Einsetzen:
+O = π · 6² + π · 6 · 10 = 36π + 60π = 96π.
+
+7
+00:00:51.630 --> 00:00:58.572
+Im Taschenrechner: 96 mal π,
+gleich. Das ergibt ungefähr 301,59.
+
+8
+00:00:58.772 --> 00:01:04.160
+Auf eine Dezimalstelle
+gerundet: O ≈ 301,6 cm².
+
+9
+00:01:04.810 --> 00:01:08.947
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   var API = "/api/gas/hefter", L = {}, URLS = {};
-  var TITEL = { "mathe7-ka1-berichtigung": "Berichtigung KA 1 (7a)", "mathe8b-test-gleichungen-berichtigung": "Berichtigung Test Gleichungen (8b)" };
+  var TITEL = { "mathe7-ka1-berichtigung": "Berichtigung KA 1 (7a)", "mathe8b-test-gleichungen-berichtigung": "Berichtigung Test Gleichungen (8b)", "mathe8b-ka1-berichtigung": "Berichtigung KA 1 (8b)" };
   function post(b) { return fetch(API, { method: "POST", cache: "no-store", body: JSON.stringify(b), headers: { "Content-Type": "text/plain;charset=utf-8" } }); }
   function el(tag, cls, txt) { var e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
   function zeit(z) { try { return new Date(z).toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch (e) { return ""; } }
@@ -27,7 +27,7 @@
     var by = {}; fotos.forEach(function (f) { var s = by[f.seite] = by[f.seite] || {}; (s[f.a] = s[f.a] || []).push(f); });
     Object.keys(by).forEach(function (seite) {
       var sec = el("div", "hfp-seite"); sec.appendChild(el("div", "muted", TITEL[seite] || seite));
-      Object.keys(by[seite]).sort(function (a, b) { return a.charAt(0) === b.charAt(0) ? (+a.slice(1)) - (+b.slice(1)) : a < b ? -1 : 1; }).forEach(function (a) {
+      Object.keys(by[seite]).sort(function (a, b) { return a.charAt(0) === b.charAt(0) ? ((parseInt(a.slice(1), 10) || 0) - (parseInt(b.slice(1), 10) || 0)) || (a < b ? -1 : a > b ? 1 : 0) : a < b ? -1 : 1; })   /* 14.12.2026: auch „B2b“ (KA1 8b) */.forEach(function (a) {
         var row = el("div", "hfp-a"); row.appendChild(el("span", "hfp-nr", "Aufgabe " + a.slice(1) + " · Satz " + a.charAt(0)));
         by[seite][a].forEach(function (f) { var fig = el("figure", "hfp-t"), b = el("button"); b.type = "button"; b.setAttribute("aria-label", "Foto vergrößern"); b.textContent = "…";
           b.onclick = function (ev) { ev.stopPropagation(); zoom(f.id, token); };

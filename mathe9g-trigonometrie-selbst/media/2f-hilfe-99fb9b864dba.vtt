@@ -1,0 +1,59 @@
+WEBVTT
+
+NOTE Video-Hilfe T2f (Trigonometrie · Gym 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:01.184
+Hallo!
+
+2
+00:00:01.184 --> 00:00:07.656
+In Aufgabe 2f kennst du eine Seite und einen Winkel
+– und sollst die beiden anderen Seiten berechnen.
+
+3
+00:00:07.856 --> 00:00:16.977
+Gegeben: a = 9 cm und α = 62°. Der rechte
+Winkel liegt bei C. Gesucht sind b und c.
+
+4
+00:00:17.727 --> 00:00:29.434
+Schritt 1: Seiten benennen. a liegt α gegenüber –
+die Gegenkathete. b liegt an α an – die Ankathete.
+
+5
+00:00:29.434 --> 00:00:31.892
+c ist die Hypotenuse.
+
+6
+00:00:32.642 --> 00:00:41.105
+Schritt 2: Für b brauchst du Gegenkathete und
+Ankathete. Das ist der Tangens: tan α = a : b.
+
+7
+00:00:41.305 --> 00:00:48.876
+Umstellen: b = a : tan α. Im
+Taschenrechner: 9 geteilt durch tan 62.
+
+8
+00:00:49.076 --> 00:00:51.891
+Ergebnis: b ≈ 4,8 cm.
+
+9
+00:00:52.641 --> 00:01:00.255
+Schritt 3: Für c brauchst du Gegenkathete und
+Hypotenuse. Das ist der Sinus: sin α = a : c.
+
+10
+00:01:00.455 --> 00:01:09.023
+Umstellen: c = a : sin
+α = 9 : sin 62° ≈ 10,2 cm.
+
+11
+00:01:09.223 --> 00:01:12.586
+Kontrolle: c ist die längste Seite. Passt!
+
+12
+00:01:13.236 --> 00:01:17.373
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur die Ergebnisse ein.

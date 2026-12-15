@@ -1,0 +1,48 @@
+WEBVTT
+
+NOTE Video-Hilfe T5f (Trigonometrie · Gym 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:05.894
+Aufgabe 5f hat eine Falle: Es gibt zwei
+passende Dreiecke! Schau genau hin.
+
+2
+00:00:06.094 --> 00:00:14.589
+Gegeben: a = 8 cm, b = 9 cm
+und α = 46°. Gesucht ist β.
+
+3
+00:00:15.339 --> 00:00:24.262
+Schritt 1: Sinussatz – diesmal mit dem
+gesuchten Winkel oben: sin β : b = sin α : a.
+
+4
+00:00:24.462 --> 00:00:38.447
+Mal b rechnen: sin β = b · sin α
+: a = 9 · sin 46° : 8 ≈ 0,8093.
+
+5
+00:00:39.197 --> 00:00:47.679
+Schritt 2: Umkehrtaste: β₁ ≈ 54,0°.
+Das ist der spitze Winkel.
+
+6
+00:00:48.229 --> 00:00:56.057
+Aber: Der Kreis um C mit Radius a trifft
+die Grundlinie zweimal – in B₁ und in B₂.
+
+7
+00:00:56.807 --> 00:01:07.029
+Schritt 3: Der stumpfe Winkel hat denselben
+Sinuswert: β₂ = 180° − β₁ ≈ 126,0°.
+
+8
+00:01:07.229 --> 00:01:13.804
+Probe: α + β₂ = 46° + 126,0° < 180°.
+Also gibt's das zweite Dreieck wirklich.
+
+9
+00:01:14.454 --> 00:01:18.214
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du beide Winkel ein.

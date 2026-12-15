@@ -1,0 +1,42 @@
+WEBVTT
+
+NOTE Video-Hilfe K4e (Körper 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:08.521
+Das Eis besteht aus einer Halbkugel und einem
+Kegel, beide mit r = 4 cm. Der Kegel ist 9 cm hoch.
+
+2
+00:00:08.721 --> 00:00:12.166
+Die Idee: Gesamtvolumen = Halbkugel
+plus Kegel.
+
+3
+00:00:12.916 --> 00:00:21.180
+Schritt 1: Halbkugel.
+V = 2/3 · π · r³ = 2/3 · π · 4³.
+
+4
+00:00:21.380 --> 00:00:29.874
+Im Taschenrechner: 2 ÷ 3 × π × 4³.
+Das ergibt ungefähr 134,04 cm³.
+
+5
+00:00:30.624 --> 00:00:46.054
+Schritt 2: Kegel. V = 1/3 · π · r²
+· h = 1/3 · π · 4² · 9 ≈ 150,80 cm³.
+
+6
+00:00:46.804 --> 00:00:56.744
+Schritt 3: zusammenzählen.
+134,04 + 150,80 = 284,84.
+
+7
+00:00:56.944 --> 00:01:01.828
+Gerundet: V ≈ 284,8 cm³.
+
+8
+00:01:02.478 --> 00:01:06.599
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

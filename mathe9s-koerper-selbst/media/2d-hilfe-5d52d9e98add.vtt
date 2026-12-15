@@ -1,0 +1,48 @@
+WEBVTT
+
+NOTE Video-Hilfe 2d (Mathe Klasse 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:09.876
+Hallo! In Aufgabe 2d berechnest du die Oberfläche
+eines Kegels mit r = 5 cm und h = 12 cm.
+
+2
+00:00:10.426 --> 00:00:16.758
+Die Oberfläche besteht aus Grundkreis
+und Mantel: O = π · r² + π · r · s.
+
+3
+00:00:17.508 --> 00:00:22.305
+Schritt 1: Für den Mantel brauchst du
+die Mantellinie s. Die ist nicht gegeben.
+
+4
+00:00:23.055 --> 00:00:35.138
+Im Kegel steckt ein rechtwinkliges Dreieck aus h,
+r und s. Mit Pythagoras gilt: s² = h² + r².
+
+5
+00:00:35.888 --> 00:00:49.280
+s² = 12² + 5² = 144 + 25 = 169.
+Also ist s = √169 = 13 cm.
+
+6
+00:00:50.030 --> 00:00:59.549
+Schritt 2: Grundkreis: π · 5² = 25π,
+das sind etwa 78,5 cm².
+
+7
+00:01:00.299 --> 00:01:10.723
+Schritt 3: Mantel: π · 5 · 13 = 65π,
+das sind etwa 204,2 cm².
+
+8
+00:01:10.923 --> 00:01:24.128
+Zusammen: O = 25π + 65π = 90π ≈ 282,7 cm².
+Tipp: Erst ganz am Ende runden.
+
+9
+00:01:24.778 --> 00:01:28.860
+Den Rechenweg schreibst du ins Heft.
+Hier gibst du nur das Ergebnis ein.

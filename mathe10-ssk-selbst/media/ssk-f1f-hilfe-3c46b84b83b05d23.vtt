@@ -1,0 +1,46 @@
+WEBVTT
+
+NOTE Video-Hilfe F1f (Sinus- und Kosinussatz 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.812
+Ein Dreieck hat a = 9 cm, b = 8 cm
+und den Flächeninhalt 27 cm².
+
+2
+00:00:07.812 --> 00:00:12.413
+Gesucht ist der Winkel γ zwischen a und b.
+
+3
+00:00:13.163 --> 00:00:18.637
+Schritt 1: Flächensatz:
+A = ½ · a · b · sin γ.
+
+4
+00:00:18.837 --> 00:00:29.827
+Nach sin γ umstellen: sin γ = 2A
+: (a · b) = 54 : 72 = 0,75.
+
+5
+00:00:30.577 --> 00:00:37.669
+Schritt 2: Mit sin⁻¹
+bekommst du γ₁ ≈ 48,6°.
+
+6
+00:00:37.869 --> 00:00:48.651
+Achtung: Auch ein stumpfer Winkel hat
+denselben Sinus: γ₂ = 180° − 48,6° = 131,4°.
+
+7
+00:00:48.851 --> 00:00:55.352
+Beide Dreiecke haben dieselben Seiten
+a und b und dieselbe Fläche 27 cm².
+
+8
+00:00:55.352 --> 00:00:57.757
+Also gibt es zwei Lösungen.
+
+9
+00:00:58.407 --> 00:01:02.166
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du beide Winkel ein.

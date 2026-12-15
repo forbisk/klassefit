@@ -1,0 +1,42 @@
+WEBVTT
+
+NOTE Video-Hilfe R4 (Ähnlichkeit 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:10.842
+Kegel: r = 4 cm, h = 8 cm. Oben wird eine Spitze
+mit h = 6 cm und r = 3 cm abgeschnitten. Gesucht:
+
+2
+00:00:10.842 --> 00:00:12.584
+Volumen vom Rest.
+
+3
+00:00:13.334 --> 00:00:16.765
+Die Idee: Rest = großer
+Kegel minus Spitze.
+
+4
+00:00:17.515 --> 00:00:27.490
+Schritt 1: V
+groß = ⅓ · π · 4² · 8 ≈ 134,0 cm³.
+
+5
+00:00:28.240 --> 00:00:37.487
+Schritt 2: V
+Spitze = ⅓ · π · 3² · 6 ≈ 56,5 cm³.
+
+6
+00:00:38.237 --> 00:00:46.684
+Schritt 3: V
+Rest = 134,0 − 56,5 ≈ 77,5 cm³.
+
+7
+00:00:46.884 --> 00:00:55.761
+Tipp: Im Taschenrechner erst am Ende
+runden. Genau ist das 74π : 3 ≈ 77,5.
+
+8
+00:00:56.411 --> 00:01:00.532
+Den Rechenweg schreibst du ins Heft.
+Hier trägst du nur das Ergebnis ein.

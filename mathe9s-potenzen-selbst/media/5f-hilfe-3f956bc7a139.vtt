@@ -1,0 +1,45 @@
+WEBVTT
+
+NOTE Video-Hilfe 5f (Mathe Klasse 9), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.776
+Hallo! In Aufgabe 5f kennst du das Volumen eines
+Zylinders und den Radius. Gesucht ist die Höhe h.
+
+2
+00:00:07.976 --> 00:00:15.673
+Gegeben sind V = 141,37 cm³ und r = 3 cm.
+
+3
+00:00:16.423 --> 00:00:21.478
+Schritt 1: Schreib die
+Formel hin: V = π · r² · h.
+
+4
+00:00:22.228 --> 00:00:31.205
+Schritt 2: Stell nach h um. h wird mit π · r²
+malgenommen. Also teilst du beide Seiten durch π · r².
+
+5
+00:00:31.405 --> 00:00:35.723
+Jetzt steht h allein: h = V : (π · r²).
+
+6
+00:00:36.473 --> 00:00:47.541
+Schritt 3: Zahlen einsetzen. r² ist
+3² = 9. Also h = 141,37 : (π · 9).
+
+7
+00:00:47.741 --> 00:00:59.555
+Im Taschenrechner: 141,37 ÷ (
+π × 9 ) =. Das ergibt etwa 5,0001.
+
+8
+00:00:59.755 --> 00:01:03.329
+Auf ganze Zentimeter gerundet: h ≈ 5 cm.
+
+9
+00:01:03.979 --> 00:01:13.005
+Probe: π · 9 · 5 ≈ 141,37. Passt!
+Den Rechenweg schreibst du ins Heft.
