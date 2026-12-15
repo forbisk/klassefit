@@ -1,0 +1,38 @@
+WEBVTT
+
+NOTE Video-Hilfe Q5a (Quadratische Funktionen 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.979
+Gesucht ist der Scheitelpunkt von
+y = x² + 8x + 12. Wir ergänzen quadratisch.
+
+2
+00:00:08.729 --> 00:00:16.416
+Schritt 1: Nimm die Zahl vor x, also
+8. Die Hälfte ist 4, und 4² = 16.
+
+3
+00:00:17.166 --> 00:00:27.856
+Schritt 2: 16 dazu und gleich wieder
+weg: y = x² + 8x + 16 − 16 + 12.
+
+4
+00:00:28.606 --> 00:00:39.783
+Schritt 3: Die ersten drei Teile sind eine
+binomische Formel: x² + 8x + 16 = (x + 4)².
+
+5
+00:00:39.983 --> 00:00:49.841
+Rest zusammenfassen: −16 + 12 = −4.
+Also y = (x + 4)² − 4.
+
+6
+00:00:50.591 --> 00:01:00.127
+Schritt 4: Scheitel ablesen. Das Vorzeichen
+in der Klammer dreht sich um: S(−4 | −4).
+
+7
+00:01:00.777 --> 00:01:07.981
+Trag xS = −4 und yS = −4 ein. Den
+Rechenweg schreibst du ins Heft.

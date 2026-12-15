@@ -1,0 +1,43 @@
+WEBVTT
+
+NOTE Video-Hilfe F2d (Sinusfunktion 10a), Sprecher: Adrian (ElevenLabs), synthetische Stimme
+
+1
+00:00:00.800 --> 00:00:07.331
+Gegeben ist f(x) = sin x. Du sollst
+g(x) = 4 · sin x dazu skizzieren.
+
+2
+00:00:07.531 --> 00:00:14.828
+Die Idee: Jeder y-Wert von sin x wird mal
+4 genommen. Die Welle wird 4-mal so hoch.
+
+3
+00:00:15.578 --> 00:00:25.103
+Schritt 1: Die Nullstellen bleiben, denn
+0 · 4 = 0. Also wieder 0°, 180° und 360°.
+
+4
+00:00:25.853 --> 00:00:35.333
+Schritt 2: Der Hochpunkt bei 90° geht von 1
+hoch auf 1 · 4 = 4. Neuer Punkt: (90° | 4).
+
+5
+00:00:35.533 --> 00:00:46.262
+Der Tiefpunkt bei 270° geht von −1 runter
+auf −1 · 4 = −4. Neuer Punkt: (270° | −4).
+
+6
+00:00:47.012 --> 00:00:53.923
+Schritt 3: Verbinde alles zu einer
+glatten Welle. Die Periode bleibt 360°.
+
+7
+00:00:54.123 --> 00:01:00.202
+Achtung: Nicht y = sin(4x) zeichnen.
+Das wäre eine viel schnellere Welle.
+
+8
+00:01:00.852 --> 00:01:04.615
+Skizziere das im Heft. Dann tippst
+du auf Prüfen und vergleichst.
