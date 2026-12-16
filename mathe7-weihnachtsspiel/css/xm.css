@@ -188,3 +188,13 @@ body.xb .sg-hudbtn{left:1rem!important;right:auto!important;bottom:1rem!importan
 
 .xm-fw{position:fixed;inset:0;z-index:300;background:#000a;display:flex;align-items:center;justify-content:center;padding:1rem}.xm-fw-box{background:#fff;border:.35rem solid #e65100;border-radius:1.4rem;padding:1.4rem 1.2rem;max-width:26rem;text-align:center;box-shadow:0 .6rem 2rem #000a}.xm-fw-ico{font-size:3rem;line-height:1}.xm-fw-box h2{margin:.4rem 0;color:#b71c1c;font-size:1.5rem}.xm-fw-box p{font-size:1.15rem;font-weight:700;margin:.4rem 0 1rem}
 #xbFw{position:fixed;right:.6rem;bottom:.5rem;z-index:55;max-width:34rem;font-size:1.05rem}#xbFw>button{border:0;border-radius:.9rem;background:#000000b3;color:#fff;font-weight:800;font-size:1.05rem;padding:.35rem .8rem}.xb-fw-liste{margin-top:.3rem;background:#150d3af2;color:#fff;border-radius:1rem;padding:.6rem .9rem;max-height:60vh;overflow:auto}.xb-fw-liste table{border-collapse:collapse;width:100%;font-size:1.25rem;font-weight:800}.xb-fw-liste td{padding:.15rem .6rem;border-bottom:1px solid #ffffff33}.xb-fw-liste td:nth-child(n+2){text-align:right;white-space:nowrap}.xb-fw-liste p{margin:.2rem 0;font-weight:700}
+/* 16.12.2026 inf6 (Gemini-Runde 1): nur mit CFG.pkZusammen / CFG.beamerLayout="inf6" – Mathe-Seiten unverändert */
+.xm-nb{white-space:nowrap}
+body.xb-inf6 .xb-tresore{flex-wrap:nowrap}
+body.xb-inf6 .xb-tresor{flex:0 1 auto;min-width:0;max-width:36rem}
+body.xb-inf6 .xb-bk-klein{text-wrap:balance}
+body.xb-inf6 .xb-santa{bottom:0;height:7.6rem}
+body.xb-inf6 .xb-sb{top:auto;bottom:.6rem}
+body.xb-inf6 .xb-sl{display:none}   /* Schlitten lief sonst durch die Hinweis-Blase; der Weihnachtsmann steht jetzt in der Blase */
+body.xb-inf6 .xb-unten{font-size:1.7rem}
+body.xm-inf6 .xm-gross:disabled{opacity:1;background:#bdbdbd;color:#212121;box-shadow:0 4px 0 #9e9e9e;cursor:default}   /* 16.12.2026: Kontrast des deaktivierten Knopfs */

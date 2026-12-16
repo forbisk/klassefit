@@ -280,6 +280,7 @@
   var LEHRER_WERKZEUG = { "informatik6-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe7-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 7a (Grinch + Tannenbaum) */
     "mathe8-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 8b (Grinch + Tannenbaum + Escape) */
+    "informatik6-weihnachtsspiel": [["📽️ Beamer 6a", "beamer.html?klasse=6a"], ["📽️ Beamer 6b", "beamer.html?klasse=6b"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 17.12.2026: Weihnachtsspiel Informatik 6a/6b (je Klasse eigener Spielstand) */
     "informatik8-programmieren": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 10.12.2026: gleiche Programmier-Stationen für die 8. Klasse (8a) */
     "mathe10-ka1-vorbereitung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe10-ka1-verbesserung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 11.12.2026: KA1 verbessern 10a (individuelle Themen, Foto-Pflicht) */
@@ -688,7 +689,7 @@
     var rest = all.filter(function (s) { return s.art !== "test" && !hauptOf(s) && !isHA(s) && !isWerkzeug(s) && !isTeil1(s) && !isProbepruefung(s); });
     var tests = all.filter(function (s) { return s.art === "test"; });
     /* 15.12.2026 (KM-119, Paulius): Mathe-Weihnachtsspiel 7a/8b für Schüler als eigener Block GANZ UNTEN (wie das Informatik-Weihnachtsspiel leicht zu finden); Lehrkräfte sehen es unverändert im Thema „Weihnachtsspiel“ */
-    var xmSpiel = (S.sess && S.sess.rolle === "lehrer") ? [] : rest.filter(function (s) { return /^mathe\d+-weihnachtsspiel$/.test(String(s.key || "")); });
+    var xmSpiel = (S.sess && S.sess.rolle === "lehrer") ? [] : rest.filter(function (s) { return /^(mathe|informatik)\d+-weihnachtsspiel$/.test(String(s.key || ""));   /* 17.12.2026: + Informatik 6a/6b */ });
     if (xmSpiel.length) rest = rest.filter(function (s) { return xmSpiel.indexOf(s) < 0; });
     var themen = themenListe(rest);
     var t1 = teil1Thema(all, false);
