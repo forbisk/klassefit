@@ -281,6 +281,7 @@
     "mathe7-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 7a (Grinch + Tannenbaum) */
     "mathe8-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 8b (Grinch + Tannenbaum + Escape) */
     "informatik6-weihnachtsspiel": [["📽️ Beamer 6a", "beamer.html?klasse=6a"], ["📽️ Beamer 6b", "beamer.html?klasse=6b"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 17.12.2026: Weihnachtsspiel Informatik 6a/6b (je Klasse eigener Spielstand) */
+    "mathe10-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachts-Showdown 10a (allgemeines Teamspiel, 18.12.) */
     "informatik8-programmieren": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 10.12.2026: gleiche Programmier-Stationen für die 8. Klasse (8a) */
     "mathe10-ka1-vorbereitung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe10-ka1-verbesserung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 11.12.2026: KA1 verbessern 10a (individuelle Themen, Foto-Pflicht) */

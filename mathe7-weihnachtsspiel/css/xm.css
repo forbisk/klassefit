@@ -188,6 +188,30 @@ body.xb .sg-hudbtn{left:1rem!important;right:auto!important;bottom:1rem!importan
 
 .xm-fw{position:fixed;inset:0;z-index:300;background:#000a;display:flex;align-items:center;justify-content:center;padding:1rem}.xm-fw-box{background:#fff;border:.35rem solid #e65100;border-radius:1.4rem;padding:1.4rem 1.2rem;max-width:26rem;text-align:center;box-shadow:0 .6rem 2rem #000a}.xm-fw-ico{font-size:3rem;line-height:1}.xm-fw-box h2{margin:.4rem 0;color:#b71c1c;font-size:1.5rem}.xm-fw-box p{font-size:1.15rem;font-weight:700;margin:.4rem 0 1rem}
 #xbFw{position:fixed;right:.6rem;bottom:.5rem;z-index:55;max-width:34rem;font-size:1.05rem}#xbFw>button{border:0;border-radius:.9rem;background:#000000b3;color:#fff;font-weight:800;font-size:1.05rem;padding:.35rem .8rem}.xb-fw-liste{margin-top:.3rem;background:#150d3af2;color:#fff;border-radius:1rem;padding:.6rem .9rem;max-height:60vh;overflow:auto}.xb-fw-liste table{border-collapse:collapse;width:100%;font-size:1.25rem;font-weight:800}.xb-fw-liste td{padding:.15rem .6rem;border-bottom:1px solid #ffffff33}.xb-fw-liste td:nth-child(n+2){text-align:right;white-space:nowrap}.xb-fw-liste p{margin:.2rem 0;font-weight:700}
+
+/* 16.12.2026 Klasse 10 (Weihnachts-Showdown 10a): nur mit body.xm-k10 (Schalter XM_CFG.txt.klasse10) – Mathe 7/8 unverändert */
+body.xm-k10 #app.xm-in{animation-name:xmin10}
+@keyframes xmin10{from{transform:translateY(14px)}to{transform:none}}
+body.xm-k10 .xm-karte{position:relative;z-index:1;background:#fff;opacity:1}
+body.xm-k10 .xm-etage span,body.xm-k10 .xm-etage b{white-space:nowrap}
+body.xm-k10 .xm-etage.e5{width:70%}body.xm-k10 .xm-etage.e4{width:78%}body.xm-k10 .xm-etage.e3{width:86%}body.xm-k10 .xm-etage.e2{width:93%}
+body.xm-k10 .xm-nb{white-space:nowrap}
+body.xm-k10 .xb-santa-fluss{position:static;height:auto;inset:auto;z-index:auto;animation:none;display:flex;justify-content:center;padding:.35rem 1rem .1rem;pointer-events:none}
+body.xm-k10 .xb-santa-fluss .xb-sb{position:static;transform:none;animation:none;font-size:1.7rem;padding:.25rem 1.2rem}
+body.xm-k10 .xb-teampunkte span{color:#1f2340}
+body.xm-k10 .xb-teampunkte span[style*="--tt:#fff"],body.xm-k10 .xb-teampunkte span[style*="--tt:#ffffff"]{color:#fff}
+body.xm-k10 .sg-hudbtn.sg-float{display:none!important}
+body.xm-k10 .xb-main{padding:.5rem 2rem .4rem}
+body.xm-k10 .xb-h{font-size:2.3rem;margin:.1rem 0 .35rem}
+body.xm-k10 .xb-story{font-size:1.3rem;padding:.35rem 1.2rem;margin-bottom:.5rem}
+body.xm-k10 .xb-tresor{padding:.5rem 1.2rem}
+body.xm-k10 .xb-schl span{font-size:2.4rem}
+body.xm-k10 .xb-vorne{margin-top:.4rem;padding:.3rem 1.2rem .4rem}
+body.xm-k10 .xb-vorne h2{font-size:1.4rem;margin:0 0 .2rem}
+body.xm-k10 .xb-tresore{flex-wrap:nowrap}
+body.xm-k10 .xb-tresor{flex:1 1 0;min-width:0;max-width:30rem}
+body.xm-k10 .xb-bk-klein{font-size:1.35rem}
+body.xm-k10 .xb-offen{font-size:1.6rem}
 /* 16.12.2026 inf6 (Gemini-Runde 1): nur mit CFG.pkZusammen / CFG.beamerLayout="inf6" – Mathe-Seiten unverändert */
 .xm-nb{white-space:nowrap}
 body.xb-inf6 .xb-tresore{flex-wrap:nowrap}
