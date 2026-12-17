@@ -195,10 +195,11 @@
   function weiterZiel() {
     var m = /[?&]weiter=([^&#]*)/.exec(location.search); if (!m) return "";
     var w; try { w = decodeURIComponent(m[1]); } catch (e) { return ""; }
-    var p = /^([a-z0-9][a-z0-9\-]*)\/([A-Za-z0-9_\-]+(?:\.[A-Za-z0-9_\-]+)?)?$/.exec(w);
-    return p && w.indexOf("..") < 0 ? "../" + w : "";
+    /* Passwort-Fix 17.12.2026: strenge Allowlist – nur relativer Pfad <ordner>/<datei>, kein //, kein http:, kein .. */
+    var p = /^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+$/.exec(w);
+    return p && w.indexOf("..") < 0 && w.indexOf("//") < 0 ? "../" + w : "";
   }
-  function gehWeiter() { var z = weiterZiel(); if (z) { try { history.replaceState(null, "", location.pathname); } catch (e) {} location.replace(z); return true; } return false; }
+  function gehWeiter() { var z = weiterZiel(); if (z) { try { history.replaceState(null, "", location.pathname); } catch (e) {} location.replace(z + "?kf_retry=1"); return true; } return false; }   /* kf_retry: Schleifenschutz der Zielseite (Passwort-Fix 17.12.2026) */
   /* 09.11.2026: Nichts aus dem Speicher anzeigen, bevor der Server Sitzung + klassengefilterte Liste bestätigt hat (vorher blitzte die
      Liste vom letzten Mal auf – bei geteilten Geräten auch die eines anderen Kontos). Bis dahin nur ein neutraler Ladezustand.
      Der Cache dient nur noch als Offline-Notanzeige und nur für genau dasselbe Konto. */
@@ -872,7 +873,7 @@
     var kids = [header()];
     if (S.offline) kids.push(h("div", { class: "banner", text: "Offline – Anzeige vom letzten Mal. Zum Öffnen der Seiten brauchst du Internet." }));
     if (S.sess.rolle === "lehrer" && S.sv) { kids.push.apply(kids, schuelersichtView()); app.replaceChildren.apply(app, kids); return; }
-    if (S.sess.rolle === "lehrer" && !S.schulform) kids.push(schulformWahl()); else if (S.sess.rolle === "lehrer") kids.push(teacherTabs()); else { var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null; if (antw) kids.push(antw); if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */ kids.push(stufenMenu(S.seiten.filter(kopSichtbar).filter(eigeneKlasse), S.sess.klasse, eigeneStufeGet, eigeneStufeSet)); }
+    if (S.sess.rolle === "lehrer" && !S.schulform) kids.push(schulformWahl()); else if (S.sess.rolle === "lehrer") kids.push(teacherTabs()); else { var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null; if (antw) kids.push(antw); if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */ if (window.KFGami && KFGami.portalKarte) { try { kids.push(KFGami.portalKarte()); } catch (e) {} } /* KM-129: Wappen/XP (privat, nur eigene Daten) */ kids.push(stufenMenu(S.seiten.filter(kopSichtbar).filter(eigeneKlasse), S.sess.klasse, eigeneStufeGet, eigeneStufeSet)); }
     app.replaceChildren.apply(app, kids);
     maybe6bGrundlagenPopup();
   }
@@ -1871,6 +1872,7 @@
       !S.dashKlasse ? classCards(d, vU) : null,
       lzBox,
       window.KFMotivLehrer && lzOk(d) && vU.sch.length ? KFMotivLehrer.box(h, d, vU, { titel: S.dashKlasse ? "Klasse " + S.dashKlasse : "", open: function (id) { openDetail(id); } }) : null,   // KM-50: Lernserien (nur Lehrkraft)
+      window.KFGami && KFGami.lehrerLink && S.dashKlasse ? KFGami.lehrerLink(S.dashKlasse) : null,   // KM-129: Klassen-Wappen am Beamer (anonyme Summe)
       lzOk(d) && v.sch.length ? null : h("div", { class: "tiles" }, [[v.sch.length, "Schüler"], [week, "aktiv (7 Tage)"], [started, "mit Fortschritt"], [v.sch.length - started, "ohne Fortschritt"]].map(function (t) { return h("div", { class: "tile glass" }, h("b", { text: String(t[0]) }), h("span", { text: t[1] })); })),
       lzOk(d) && v.sch.length ? null : h("div", { class: "aklg", title: "Gezählt werden nur Minuten mit geöffneter Lernseite und Bedienung (Tippen/Scrollen) in der letzten Minute, nur bei Anmeldung im Portal." },
         h("span", { class: "akbar" }), h("span", { text: "Aktivität: Ø Minuten pro Tag, letzte 7 Tage, Ziel " + AK_ZIEL + " · ↑↓ Trend zu den 7 Tagen davor · x/7 aktive Tage" + (d.aktivMin && d.aktivMin.seit ? " · Messung seit " + akFmtDay(d.aktivMin.seit) : " · noch keine Daten") })),

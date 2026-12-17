@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="de" data-kf="klassen-wappen">
+<head>
+<meta charset="utf-8">
+<title>KlasseFit – Klassen-Wappen (Beamer)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../fp/brand/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="stylesheet" href="kf-gamification.css?v=20261217s1">
+<style>
+/* Beamer: groß, ruhig, anonym (nur Klassen-Summe/Schnitt, nie Namen oder Einzelwerte) */
+html,body{margin:0;height:100%}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(ellipse at 50% 30%,#1e2a4a 0%,#0b1020 70%);color:#f1f5f9;display:flex;flex-direction:column;min-height:100vh}
+.kw-kopf{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;padding:14px 28px;font-size:min(1.8vw,3vh);color:#e2e8f0;font-weight:700}
+.kw-kopf select,.kw-kopf button{font:inherit;font-size:min(1.6vw,2.8vh);border-radius:12px;border:2px solid #486ead;background:#18233c;color:#f1f5f9;padding:6px 12px}
+.kw-main{flex:1;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:center;gap:3vw;padding:0 4vw 3vh}
+.kw-wappen{position:relative;width:min(44vw,72vh);aspect-ratio:1;margin:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.kw-wappen img{width:100%;height:100%;object-fit:contain}
+.kw-klasse{position:absolute;left:0;right:0;top:41%;transform:translateY(-50%);text-align:center;font-size:min(10vw,15vh);font-weight:900;letter-spacing:.02em;color:#fde68a;text-shadow:0 4px 0 #7c4a03,0 10px 24px rgba(0,0,0,.6)}
+.kw-stufe{position:absolute;left:50%;bottom:21%;transform:translateX(-50%);width:26%;aspect-ratio:1}
+.kw-stufe img{filter:drop-shadow(0 6px 10px rgba(0,0,0,.6))}
+.kw-text h1{margin:0 0 .2em;font-size:min(4.4vw,7vh);line-height:1.05}
+.kw-text h1 b{color:var(--kw-akz,#fde68a)}
+.kw-gross{font-size:min(3.2vw,5vh);font-weight:800;margin:.6em 0 .2em;text-wrap:balance}
+.kw-klein{font-size:min(1.9vw,3.2vh);color:#cbd5e1;margin:.2em 0}
+.kw-balken{height:min(2.6vw,4vh);border-radius:99px;background:#18233c;border:3px solid #486ead;overflow:hidden;margin:.5em 0 .2em}
+.kw-balken i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);border-radius:99px;transition:width 1s ease}
+.kw-etappen{display:flex;gap:1vw;margin-top:1em}
+.kw-etappe{flex:1;border:3px solid #8fb0dc;border-radius:16px;padding:.5em .6em;text-align:center;font-size:min(1.8vw,3vh);color:#e2e8f0;white-space:nowrap}
+.kw-etappe.ok{border-color:#facc15;color:#fde68a;background:rgba(250,204,21,.1)}
+.kw-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.kw-etappe .kw-ico{display:inline-block;min-width:1.2em;font-weight:900}
+.kw-etappe.ok .kw-ico{color:#4ade80}
+.kw-etappen-titel{font-size:min(1.5vw,2.6vh);color:#e2e8f0;margin:.9em 0 .25em;font-weight:700}
+.kw-etappen{margin-top:.25em}
+.kw-tresor{margin-top:1.2em;display:flex;align-items:baseline;flex-wrap:wrap;gap:.2em .6em;min-height:1.2em}
+.kw-code-label{font-size:min(2.2vw,3.8vh);font-weight:700;color:#e2e8f0}
+.kw-zu-text{font-size:min(1.9vw,3.2vh);color:#cbd5e1}
+.kw-tresor button,.kw-kopf #kwCode{white-space:nowrap;font:inherit;font-size:min(1.6vw,2.8vh);font-weight:700;border:2px solid #8fb0dc;border-radius:12px;padding:6px 12px;background:#18233c;color:#f1f5f9;cursor:pointer}
+.kw-kopf #kwCode.kw-primaer{border-color:#facc15;background:#facc15;color:#1f1300;font-weight:800}
+.kw-kopf #kwCode[disabled]{opacity:.55;cursor:not-allowed}
+.kw-code{white-space:nowrap;font-size:min(4.6vw,8vh);font-weight:900;letter-spacing:.12em;color:#fde68a;font-family:ui-monospace,Consolas,monospace}
+.kw-status{position:fixed;left:20px;bottom:12px;font-size:min(1.5vw,2.6vh);font-weight:600;color:#e2e8f0;background:rgba(11,16,32,.7);padding:3px 10px;border-radius:8px}
+.kw-hinweis{max-width:640px;margin:20vh auto;text-align:center;font-size:22px;color:#cbd5e1}
+@media (max-width:820px){.kw-kopf{font-size:18px}.kw-kopf select,.kw-kopf button{font-size:16px}.kw-status{position:static;align-self:flex-start;margin:0 0 8px 14px;font-size:15px}.kw-code-label{font-size:16px}.kw-zu-text{font-size:15px}.kw-etappen-titel{font-size:14px}.kw-main{grid-template-columns:1fr}.kw-wappen{width:min(80vw,46vh)}.kw-text h1{font-size:30px}.kw-gross{font-size:24px}.kw-klein,.kw-etappe{font-size:15px}.kw-balken{height:18px}.kw-code{white-space:nowrap;font-size:34px}.kw-tresor button{font-size:16px}.kw-klasse{font-size:16vw}}
+</style>
+</head>
+<body>
+<div class="kw-kopf"><span>🛡️ Klassen-Wappen</span><span><select id="kwKlasse" aria-label="Klasse"></select> <button id="kwCode" type="button" hidden></button> <button id="kwVoll" type="button">⛶ Vollbild</button></span></div>
+<main class="kw-main" id="kw" aria-live="polite"></main>
+<div class="kw-status" id="kwStatus"></div>
+<script src="config.js"></script>
+<script src="kf-gamification.js?v=20261217s1"></script>
+<script>
+/* KM-129 Stufe 1: anonyme Klassen-Summe für den Beamer. Daten: Aktion gami_klasse (nur lesend, im Server-Entwurf in RO_AKTIONEN).
+   Abfrage alle 60 s, nie parallel (in-flight), Backoff bei Fehlern, Pause bei verstecktem Tab. Demo nur mit ?demo (erfundene Zahlen). */
+(function () {
+"use strict";
+var G = window.KFGami, q = new URLSearchParams(location.search), DEMO = q.has("demo");
+var sess = null; try { sess = JSON.parse(localStorage.getItem("tfgs_portal_v1") || "null"); } catch (e) {}
+var LEHRER = !!(sess && sess.rolle === "lehrer");
+var KLASSEN = ["5a","5b","6a","6b","7a","7b","8a","8b","9a","9b","9s","10a"];
+var klasse = q.get("klasse") || (sess && sess.klasse) || "8b";
+var ETAPPEN = [30, 80, 150];   /* Ø XP pro aktivem Kind in dieser Woche */
+var INTERVALL = 60000, busy = false, fehler = 0, timer = null, codeAn = false, letzte = null;
+var sel = document.getElementById("kwKlasse");
+KLASSEN.forEach(function (k) { var o = document.createElement("option"); o.value = k; o.textContent = "Klasse " + k; if (k === klasse) o.selected = true; sel.appendChild(o); });
+sel.onchange = function () { klasse = sel.value; codeAn = false; history.replaceState(null, "", "?klasse=" + klasse + (DEMO ? "&demo" : "")); laden(true); };
+document.getElementById("kwVoll").onclick = function () { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen(); };
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c]; }); }
+function demo() { var h = 0; for (var i = 0; i < klasse.length; i++) h = (h * 31 + klasse.charCodeAt(i)) % 997;
+  return { ok: true, klasse: klasse, aktiv: 14 + h % 11, xp_schnitt: 1500 + (h * 37) % 4200, xp_woche_schnitt: 40 + h % 90, demo: true }; }
+function zeigen(d) {
+  letzte = d; var st = G.stufen, wenig = d.xp_schnitt == null || d.xp_woche_schnitt == null;   /* Server liefert bei < 3 aktiven Kindern keine Schnitte (Rückschlussschutz) */
+  var xs = wenig ? 0 : +d.xp_schnitt || 0, xw = wenig ? 0 : +d.xp_woche_schnitt || 0;
+  var i = 0; while (i + 1 < st.length && xs >= st[i + 1].ab) i++;
+  var n = st[i + 1], anteil = n ? (xs - st[i].ab) / (n.ab - st[i].ab) : 1, et = 0; ETAPPEN.forEach(function (g, k) { if (xw >= g) et = k + 1; });
+  var wk = G.woche(), code = et ? G.tresorCode(wk, et) : "";
+  document.getElementById("kw").innerHTML =
+    '<div class="kw-wappen"><img src="' + G.bild("klassenwappen") + '" alt=""><div class="kw-klasse">' + esc(d.klasse) + '</div>' + (wenig ? "" : '<div class="kw-stufe"><img src="' + G.bild(st[i].id) + '" alt="Klassen-Stufe ' + esc(st[i].name) + '"></div>') + '</div>' +
+    '<div class="kw-text"><h1>Klasse ' + esc(d.klasse) + (wenig ? "" : ': <b>' + esc(st[i].name) + '</b>') + '</h1>' +
+    '<p class="kw-klein">Gemeinsam gesammelt – ohne Rangliste, ohne Namen.</p>' +
+    (wenig ? '<p class="kw-klein">Die Klassen-Stufe erscheint, sobald mindestens 3 aus der Klasse diese Woche geübt haben.</p>' :
+    '<div class="kw-balken" role="progressbar" aria-valuenow="' + Math.round(anteil * 100) + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + (anteil * 100).toFixed(1) + '%"></i></div>' +
+    '<p class="kw-klein">' + (n ? Math.round(anteil * 100) + " % der Klassen-XP bis " + esc(n.name) : "Höchste Klassen-Stufe erreicht!") + '</p>') +
+    '<p class="kw-gross">' + G.zahl(d.aktiv) + " aus der " + esc(d.klasse) + ' haben diese Woche geübt</p>' +
+    '<p class="kw-etappen-titel">Wochenetappen – gemeinsamer Einsatz der Klasse in dieser Woche:</p>' +
+    '<div class="kw-etappen">' + ETAPPEN.map(function (g, k) { var ok = et > k; return '<div class="kw-etappe' + (ok ? " ok" : "") + '"><span class="kw-ico" aria-hidden="true">' + (ok ? "✓" : "🔒") + '</span> Etappe ' + (k + 1) + '<span class="kw-sr"> ' + (ok ? "geschafft" : "noch offen") + '</span></div>'; }).join("") + '</div>' +
+    '<div class="kw-tresor">' + (LEHRER || DEMO ? (et ? (codeAn ? '<span class="kw-code-label">Klassen-Code:</span> <span class="kw-code">' + code + '</span>' : "") : '<span class="kw-zu-text">🔒 Noch keine Wochenetappe geschafft – der Klassen-Code kommt mit Etappe 1.</span>') : "") + '</div></div>';
+  var b = document.getElementById("kwCode");
+  if (b) { var darf = LEHRER || DEMO; b.hidden = !darf || !letzte; b.disabled = !et; b.className = et && !codeAn ? "kw-primaer" : "";
+    b.textContent = !et ? "🔒 Tresor noch zu" : (codeAn ? "Code verbergen" : "🔐 Klassen-Code zeigen"); b.onclick = function () { codeAn = !codeAn; zeigen(letzte); }; }
+  var jetzt = new Date();
+  document.getElementById("kwStatus").textContent = (d.demo ? "Demo mit erfundenen Zahlen · " : "") + "Stand: " + jetzt.toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit" }) + ", " + jetzt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit" }) + " Uhr";
+}
+function planen() { clearTimeout(timer); var w = fehler ? Math.min(600000, INTERVALL * Math.pow(2, fehler)) : INTERVALL; timer = setTimeout(function () { laden(false); }, w); }
+function laden(sofort) {
+  if (busy) return; if (document.hidden && !sofort) return planen();
+  if (DEMO) { zeigen(demo()); return planen(); }
+  if (!LEHRER || !window.PORTAL_API) { document.getElementById("kw").innerHTML = '<p class="kw-hinweis">Bitte zuerst im <a href="./" style="color:#fde68a">Portal</a> als Lehrkraft anmelden.</p>'; return; }
+  busy = true; var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
+  fetch(window.PORTAL_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "gami_klasse", token: sess.token, klasse: klasse }), signal: ctl ? ctl.signal : undefined })
+    .then(function (r) { return r.json(); })
+    .then(function (d) { if (!d || !d.ok) throw new Error((d && d.error) || "x"); fehler = 0; zeigen(d); })
+    .catch(function () { fehler++; if (!letzte) document.getElementById("kw").innerHTML = '<p class="kw-hinweis">Die Klassen-Daten kommen nach dem nächsten Server-Update. Vorschau: <a href="?klasse=' + esc(klasse) + '&demo" style="color:#fde68a">Demo ansehen</a></p>'; document.getElementById("kwStatus").textContent = "Keine Verbindung – nächster Versuch später."; })
+    .then(function () { clearTimeout(to); busy = false; planen(); });
+}
+document.addEventListener("visibilitychange", function () { if (!document.hidden) laden(true); });
+laden(true);
+})();
+</script>
+</body>
+</html>

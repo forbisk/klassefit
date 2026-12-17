@@ -26,34 +26,36 @@ body{font-family:system-ui,"Segoe UI",sans-serif;background:linear-gradient(135d
 .sc-wrap,.sc-loading{min-height:100%;display:flex;align-items:center;justify-content:center}
 .sc-spin{width:44px;height:44px;border:5px solid rgba(255,255,255,.35);border-right-color:#fff;border-radius:50%;animation:sc-r .8s linear infinite}
 @keyframes sc-r{to{transform:rotate(360deg)}}
-.box{background:#fff;border-radius:18px;padding:32px 36px;max-width:380px;width:90%;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
+.box{background:#fff;border-radius:18px;padding:32px 36px;max-width:400px;width:90%;box-sizing:border-box;box-shadow:0 20px 50px rgba(0,0,0,.35);text-align:center}
 .lock{font-size:40px}
 h1{font-size:20px;margin:6px 0 2px;color:#0f172a}
 .sub{margin:4px 0 16px;color:#475569;font-size:14px}
-#staticrypt-password{font-family:inherit;width:100%;box-sizing:border-box;font-size:18px;padding:12px;border:2px solid #cbd5e1;border-radius:10px;outline:none}
-#staticrypt-password:focus{border-color:#0f766e}
-.remember{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;color:#334155;font-size:15px;cursor:pointer;user-select:none}
-.remember input{width:18px;height:18px;accent-color:#0f766e;margin:0}
-#staticrypt-button{font-family:inherit;margin-top:12px;width:100%;font-size:17px;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;cursor:pointer}
-#staticrypt-button:disabled{opacity:.7;cursor:progress}
-.err{color:#dc2626;min-height:20px;font-size:14px;margin-top:8px}
-small{display:block;margin-top:14px;color:#94a3b8}
-.pl{display:block;margin-top:14px;color:#0f766e;font-size:14px;text-decoration:underline}
+#kf-text{font-size:18px;line-height:1.4;color:#0f172a;margin:14px 0 18px;font-weight:600}
+.kf-btn{font-family:inherit;display:block;width:100%;box-sizing:border-box;font-size:17px;padding:12px;border:0;border-radius:10px;background:#0f766e;color:#fff;cursor:pointer;text-decoration:none;margin-top:10px}
+.kf-btn.sec{background:#e2e8f0;color:#0f172a}
+.kf-btn:focus-visible{outline:3px solid #1e3a8a;outline-offset:2px}
+.sub2{margin:14px 0 0;color:#64748b;font-size:13px}
+/* Von StatiCrypt erwartete IDs bleiben im DOM, sind aber nie sichtbar (kein Passwortformular) */
+#staticrypt-form{display:none!important}
 </style>
 </head>
 <body class="staticrypt-body">
 <div id="staticrypt_loading" class="sc-loading"><div class="sc-spin" aria-label="Wird geladen"></div></div>
 <div id="staticrypt_content" class="sc-wrap hidden">
-<form id="staticrypt-form" class="box" action="#" method="post">
-<div class="lock">🔒</div>
+<div id="kf-hinweis" class="box" role="status" aria-live="polite">
+<div class="lock" id="kf-icon" aria-hidden="true">🔒</div>
 <h1>Prüfungsfit Mathe – Abschlussprüfung Klasse 10</h1>
 <p class="sub">Theodor Fontane Gemeinschaftsschule · Lehrer P. Kurlavičius</p>
-<input id="staticrypt-password" type="password" name="password" placeholder="Passwort" autocomplete="current-password" autofocus>
-<label id="staticrypt-remember-label" class="remember hidden"><input id="staticrypt-remember" type="checkbox" name="remember" checked> Angemeldet bleiben</label>
-<button id="staticrypt-button" type="submit">Öffnen</button>
-<div id="staticrypt-error" class="err" role="alert" aria-live="polite"></div>
-<a id="sc-portal" class="pl hidden" href="#">Stattdessen mit Benutzername + Code anmelden (Portal)</a>
-<small>Das Passwort bekommst du von deinem Lehrer.</small>
+<p id="kf-text"></p>
+<button type="button" id="kf-retry" class="kf-btn hidden">Nochmal versuchen</button>
+<a id="kf-portal" class="kf-btn sec" href="#">Zurück zum Portal</a>
+<p class="sub2">Melde dich im Portal mit deinem Benutzernamen und deinem Code an.</p>
+</div>
+<form id="staticrypt-form" action="#" method="post" aria-hidden="true" hidden>
+<input id="staticrypt-password" type="password" name="password" tabindex="-1" autocomplete="off">
+<label id="staticrypt-remember-label"><input id="staticrypt-remember" type="checkbox" name="remember" checked></label>
+<button id="staticrypt-button" type="submit" tabindex="-1"></button>
+<div id="staticrypt-error"></div>
 </form>
 </div>
 <script>
@@ -656,7 +658,7 @@ exports.init = init;
 })());
   var templateError = "Falsches Passwort.",
       isRememberEnabled = true,
-      staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"26ffaf8268a337b63d82b900020607bfdb4c2b78c4512f984ce045e9d76d5f30c834d36b73eb8033f9b4cc118559b3d34561eaa8142561e3ba181326316f94e8536916434546e03f852a8194236f50a56bbb4f37b6a6810defdf18c2890884b94ca5af6540572d5c0f97a764b019e78eab1a31de47eb3e59bbbfddf1365edbf6e3343ea399fb64b8b5f73ddb562d67e03fd353b852c83ddf2bbf1dc042738e0d2186ef587ff82c747a79b3b6cc7743a2080ffdf5e8c4407451c716b1ab705eef46e45916ef6102930f20bae9e2b4aeccd33f85abfd5de5eaf2c940b031a5f55e8faadde0c14105bad47833756ef95dea2d779f7959a817657e86b3d7bb6139b34c27637ff5fc4e8bc418f2c2c90c53790547e90ee5ea3dd0e9d016314b9fe2266d7ecdcd8823afe873802f957fbbf4753fbbe471abb844e0edb56d27be7677c32a12a3cc5c5f726267eec0b5abb9dd1363e2d820f0db9291b6651ea8e42fd5d718340115d997334fdc7c928fa80d4927fdf6ae3f42b0cd340c08059c10c4b433781cc017daa94d8909e5f0e3b8980e1e341d821f71f253104958a03c9cabcc1eb0c36cd92cdb3ac3e893905564db137331c36e2877f4efa69381cc39089ebbafefe9ec43c7b35917abefc560218c245283d4adad0c895d575a529f4996420bf0d4e1eab9f7cf130ead45dd826b41c40f358508f62159268c1f4f239e058d61ae2a86cd3e92846601297b8da33f92d97b453739333e5cac8c9f3fd9e3c05630082c16103ec07db11d0a80229c10d4ee6c200869821567c83db52134b38f14e8e5a76692239ae8109af58f726c2fd794418b8973308fe329b638875eccc8803f9a857c67a3f11342f1c7c49c4952182924e3ed33cd2f090f9db31d339b9caba35cf290ea321b8a023ba9ab642d6099f1d11d585fb14a333ed28b7b16aae4fb2baa91bed0c3f8d6eaa9036fad0ed063a1b489066c9f7776abb92eda459cc8b27fd83ad1a041b37c4df8d6200842954a89fa853097cce75f4b05a3304c1c30c5093a12850a3b01b91d7547e884263a55f50dc4c2b5b1f9c1bc8448a0548943dee1753cfc2a0baa948d534e0d78879809abc9e7c8cd1cb2df4969f74f505b18de32f41b5a0737fc6bd1d25e9dcb26071b4d02b4e94a5a90a2bbb896e69a82e8fa0e349549a683c049e268de3d55574bfaf0c6bbd3cc0ac67a8bab034998ebebb60aa030ef2e3575d1b9f5f60904ba31ca18fa5eb2fc0a2db58d88daf335d0fd89e2275aef48bf40634507faa8a9aec46236b412a669d8a1d6f523b968b4895a78aa76a492757a9f7bbe138c0b4e772963d025f33bca5168bec110621526e18bc9bcd8fa6e81e5232ec620526bf8e8a9f611ecb50d1a15ccd251203efee4e19b3484165697ef22f6f3365c56f5c1f89772c52582212751827122afd04242dc769db7d05b3000fcbf825eccec58fe92d0d6ddb48263c5d6e42abb6a0416844c251d08b3733e54b877704d5f50c7801bb9148ef911e7616dd3b602d0caddd656a6116e8ee87be1095e8729c6981da73a5f8130ea091297c23e9ac4d0b16a9f70c2fe4e69b836315a34da1b0aee4237fda37d70e9a4a55c17b86f3dff1c65bd13d395006c2e25ab41dfc6e04834f048f1af1a113523e3ed5b05b40f965a2c4fba0da72883e5c4a4059ebed335089985417ee3edcc6373032ae7d94cc63dbc0a330c61bc769e15cb9a8a4af6a1b6d96a0a7b03f517937b27f228bb4c3fd483364852a040304182626e4a4ef39de28c2c919af1ab099d22183a16c8170ec8afa0e43ed13c1e005992fc737fff4ea7134536ecab85445520a98d5031361b5f623f6fd86b0c81c2addeeafbf8635baceab13ac68369692e672ed2e8b3172d09e0159b04abfa0d80dd281181d9d2258e777d28ca5e4a2e6ae5e298ba8855d7732d9f433afd4d7ad50294a47050cb00cdd1302a0bcd7a30cb46a8c4e60c1d9c99b002d2de891bea8e280317054138088c2a743b8786ca691b2db5a5fcfecfe393834f2c5efc34cd977f370a664fae6ec89eb3175e9cb071eab82f8500b81711b1e415bc38db2d8c33e8197617f5a13378669f055fa48ede0e6057de4934ada57c15a0803ecfce55145853cfbec1705f3b61f0a50306e53a4e89a6507d433e420f517c3a24edfbf27fa4713816ca0873623e2d75d8ea5414d6671b3b4b8a337d41bcf62f22f966e734ff95c576263a2a19082290f2e7786b1f05417e29cb20d4bbf8de81b29991d46773f849387fc1cdc4de3408c8b5b63af6daeb74ecf59368070da5d9fe3fd5e94fbd63ae439ca5f51482146f2cfae97f778e8c9d793c8f2c47a665be6e9134fea58444e012e9fe8b4d1cedad0eb1af0c2e8469a02290f35351703ac45f56c548c52a00bb38c843d368575bb1c82c384ee73b2cc355e52c2a82f6c7f034cc2b335b83eeab1bc9964e1fd5a3d51d18fcc542973fe0c0fb778a4c30e48d7a33351ebd039c1356dd1a1404da7f19d2472f9f4170748c67e454c19a26ef775c4bdec6142f8d8c57954662d1dd4799328a8729bc37f68f79abc680516b94375edc66da4cab266a5d34c324cf4bf4b7ae93eb10702d3f2707444707483270b45771d18de3575d3c58d7d1dc4c4020c4012c0226a2f2b49d2ba43f5b1370632fa92023c58071a6ecdd700412438739ff6d153a745ea5f82b7ac340f0e682db4b090b8f4ce83177aba9ec783428496039fb2eb8699d8568b491586b8daac534450fa2a4dccb6717a70ee664ba3918b89ab46708ef88744174dc138d950fd09a9b07096d42596cc1fa1457283c37a1b2c7b8146c4895eb09f62c0915f889007ddf478a427cb7a662fc596c4464a7e3e1dad6307a8873a912b6d118cfbf1b58b74c2ee4658b0f18d5df717c3f08e702461c4d1098a7f7aabc4c9772ad305ec27217193b3170fc3dcddc5d590a75dcf5977f270e9b2f9779628e643b4546062bac4bb18dadf72245df83e7e41c8117675068c41b98b52cde26f287b2699e0ee8deba56742ffd91198046b4ee0790f0927eee237aefab56e915dec12507b37bbec3d5e0ed01c3c238a2286503283e52f7bb96dfc35fd10950925498199eeffe816ed7217261b78189223da07ee675eab9a02610ed1ec1f8d69aa23e83b6f98eb5c26b661c81be44d9ae8516507e2debf5d7c467a2d3e44bb0031085fcca7ba04f6fa48b3dabf612d4a76dc9ef7c63a575165a63cb8e730564be2d2660bc3bd05072e77f021d6481588be9646ae56aa1c9aae092abd8e4949349e50895c41337305ad4259732e1437e88fd5cce42952a00f96cc02db130d3328440a59be046c07839976085b0e8b55d03bbc51b43ceeab139b3849a833e2d9b0238d4cab99ea3f1df05a9b4ce0a2aec6a29f678218f354c3704dccf203459e3032bd836a6f120f765b8c14b6f59a304e6850c162e12dce1b58594c63a40e76b499a29138819f2933ed3c826c8b3415ef243fd34edebeb87e24120e2b7134a96293e4c3bc6ee90c474c695a8f80e3de43367bb1212e69c07cc2eb6ecc8f50402ead91ccac43f738d88b04d5260e115178a286394f0bf4ad1aa534d1f4731ef4011e2e7771ff035f51b17750833ed8a9f6ad5baeb1206c248c77a44936cd243e1c40913e39b739d04060013bd127cf4fad657e5ce064b1dad55947860e315da73e4f569654faf7d3cb41cc46a2497b160b67c4576c0f7e4ccb292c1ca015783143d2f7e90db05194eacd38c24182fb3ebf9d39aa314bcc8585c37bf7c3c5dd809ec68a9d290297debe466241e5b5f3ed34dca566349a9b6dec2f5ff35e074c2335aa44a743481e49785c2e963721d8cbb1ad63796acada90cf6d516b8c59deb4122107d209be59accb947f67817ee3ee3136d9fb99ff4d9c2d9478c661e3e0bae51c61719976306891bbf8bf5638b387a632165113f5a171a6e84a6d0fa8f08fa0b49baa5c5e81db8dbdd2446043a1209bd81394afa5907ed4b9a83fe09e555a3ae5599c5620eb3d37f6fcf31ff8a0d1c5edbe930bda1116771186597b689991febb742fb63feb0aefe61c8a123db9bfb08e04458b4595360d3e3f9faeedea31aa02ea577cd2f4922b668b406814ab70e8e61c465f1a91a5493a2136d8da5bd0946a68d801584c56558f20d64e5c6389893e9f4e09fe0691fb473e8c796f6039ee5b588dafe0ff045b16102da2c9380dc498297949211cd5bdad8d85ef54bbd02be0376f8307fe9781f265a204dc26cf6a1f3a4dfe1a226cf8403bb0ef2d41e6f2e92d9fe84ba128439d7484d9c8ca5626dd377eabd174f0c9962bf6b37645ae1256f30f7182b6cf448c4e86a05e52568c31a45d90aea963523f3f3b21d8b73eb5a132aadf62fc17b3818d3af9aaba0ef771429bdd54a8f31a420297941f6aca9929176f275653d55c78b7ad35da5a5081c4e134ae693cedd7e6c0f4523133b3df9791a62188430b7e3788b57fbde5de910c8d961f33deff83ce4baaab26a6b67dabe80aec124289d0cabfe9294fbdc840db9cd82e7010b2d163ecf1401b015ee13afc2b9972652ba933741221fb60fbe4e37bc249e4e8c5c648565939ffde6243acf687ca64e63823a2b22d8bed2e9b2c102bf9578b786882b10d8caa51f5063f8604655b09198d4dd254a9aa3a109ce199784dbbfa2addf738ece936cbb01fa213f73e733b5947700e800c8ec91991ace4fb5c5cd8823cd7b43d976924105e6fa61ebf4b5a50ab009656c4703edb58c8b4d30c2465e52aaecdfbe9399b869a5aedd46068cade612bb8884653037","isRememberEnabled":true,"rememberDurationInDays":0,"staticryptSaltUniqueVariableName":"88b39122786e10803d92034530fba962"};
+      staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"b4b20c0905df88c4cffb2963d69f17cfd89e393a86473bedd657b4c378ab1c12abe8afeb28125231bb55ff371a792a4d0b238d20485535ecbb6c4a0d41749fc03960f2c472ccb9b93e54833bfa922e8d8b660368d7ef83ffa2e73812a7f03fbf34ef663016666582f44b23de771d2d235a3986e6b7bee2e3820030cd12c5401e7207fc3309c342a1f02743cb95c00a6fe9c068f8e42320b2c5ed3507b053fc60d27b6e7e304a9d6d2886c0a34936edee4d4e9fab89e8c573b599bc2e01620e4da874228d8cfb0df832535bf1542a542bd54184e77835ab123baa5c75c8fc34d1ce5705f3fcb37aeb8d41175d15cdefce5ea781f9aacac1f75a42d4b5caa8f7617ffbb42e1de6f0efef92ec1248276b7902c8f1ed4622caae1cd23ca8662ca78f52c289eddb9266fd6d4186f52d0e9dd401311c95e81ea38d4dd2c02707aa9fd586ca263139b9c190815407cb14cb3a6dd4b3f41044205880484cc4fe61144311e29b59c3c9bc5e0f3f35df1a63dae649e8054cb120efb1632dc3d600c204cdb01ae8d4ab570ae04c64dea036e5caf06aab2eabfb546d9e4c1376bf2d83567ea0951cfc6402f4ba5fa04b1d7a10494bdcf5cb153b7f14a973e6e747d272354459aa0a16d0ed54f317d45e896cb7f83285f51ffdf532c9902d5852b8c19889c2b6f78a6158fd2ff7f8c71776eaaa50b94629c8b6c6f18b43ecb2470a9bb30ce781c9cdd5d6bc16389ec9665595934355be3e9e0a0f92cee4e3b57755e4eb489b91a2ea0cadcbf3df4716654f6be7419268ac3ab61c38ad9c5d4da5e5f5e02908ba40b2a582cb4b81aac878c1c15caa53c35bb627dbfc2f4f8537e441a14eee3f54a7e1c75790c09b156624a7964952e9e9930ccdff96c503f272b7254641802dc3a0032bb2226a881217f9d06db3a8a910d424c38bec3fa3d53bcd4a38c541fb1fbbc2e04330921eaac60c2ef7a5ea6b2b84ba952d6c7d8f3c24167344143891d28d41459b7b66577ef8db84facc669c5643149768ca600187b3a32f1b5d039127a305ee613709a7bbfcf42404d0976f62e094fc66575affd89b04191c54e0d141081d15343dfd44e24af8b7db87ac1ab5c345fdc47b1dbf242b1766bca7dd6521ebb3e26e50147da771242ec750f1d50bc27e29e3860617093e69879307cae9ff4d7eb636bfd7c581efd3fcbb5f0cf4e9e4a9461f634ecd7eed23773852438b1e75ffc6ab5770bcbe4815dad1d73ad650709002917800a7101dc614660b9af572875ca7011e5ab1d9f781d9373f7a9e2a6ea89da2c3d1365cf4a76bf5eb8e10470a8f12f0dc691664ccc2ef899cfd4a1a8283b0a59bc32040c1a60e359d54f53cd928e20fa66abad3627a0eb06a2e565e220bb62a36451ad99ecbf64bed8adcfcb421c922d766824bf7804f3204631eaf2c4d55b2d59560d75134257bc151d00daf96e5859127f9054f49af9d7ab46e36796d542f18237dc52a9a83d68f5d23ce1e9377a0ebe1b8fb60f805a390accfdb2e29e6552672a282f2440231e2edb36c28782fbb2b25e8f7923a212e3f4833ac1157116ba7ebe4c0e0b8f8c938c315d61ac3c418f2de728bc92f7a88e20f8fcd635be7eaaccc1894aa1f8c5b47a1e63c817485304a51ebc247e1fe0deeedfc831a1ba481fe3018bd2bb399471241a1656104ec53875cc744b15b5b402af9ac8b87975d1306ae60d8e23ed7022219b7614b920ba3e47331cd973f5cce8928d2de23b91917e114b7eb7eed80f2c4476db28ac811df516c172118767ecf2df7a52c2d6d11b0956fb82eb05d44ce2b7722e6bb2db835aa082c8e609466cafbba3b05ad5216e471d71ba31fad4e016fbe40135f9ba66b22d69f720c1390384eb0c7b4daf07801b3791fd7199276f5386bcba4fd56e2329bed1f5063dbc9aa8d6e3ac60d04efd8949893751f19aa012fc23804dd37c2c98b519b02120a00ab57eccd4ac7fedc0e5f5dfcfaffdf8f3d0ba2a8b80eb9c7185288359b32d0b77d9aa61acf12b0313ed520d6b0440dcb263841855f20de702d815604e2b80c395a3e32188894a9235d77291fbe046877a2bd3b56075e0e4772f51816e4e66cbda8a5967a7385cf4339718901c874fb5193ee4b0db2b0640962d398eb1e3e04ace5aa3aff51b03ddcdfb7afde8a7243dc87393ea2e78d898ef7af060e822185b561c52c69e962b3e3859d2f071d577e7c29d6a40316849e7a2d05548d7a95823bd11aa7f4659e058d55651ea117fc432176860447e87898d19344705e936816287b1c4a4b1b45e85fa1b2cd60ab9021050de7f382a11013334b9b7e81f2347a4d296c197204f395772d2c5ab00ff4e99ef4ec5c07c176f71b15d063f80b6d1c8aaac95c455c83608ab309eda9f1d9e1be664523e9fcf828cd9aac494dd78d716e6f23d96918a29b998a0148972662a5a815778f7cbc0183e99fe03b33dfdcfc8ce14618a24432403fbf3fbacb3ce3c7d8fe6a580de3c7b89a75a20150d09abd95a5515aefd180f044627dc36f3f208e3591bd9ad6cb531bec0ef276a2141aad4b7aee8afbec465c9aca0ef9fa1b6a87dec051e7fbfac3eb36250b6ff5d757b44372571ca7c21326fc27676695b847e09bbd03aad01044631b1475b5215f41730935dce88bf74cdc0c57200d7a8a8d7fb703800134ce5ed6a1ab25763f5e6549b3cddaf8c770fe44f4dcdc3a2ababdb59ba275c96ec3c5eea4dc0ca26f53275eebd4f272f6c4e87439ddd5e0f47d26cf4ec44e64a39a8f1b8f95c04f554fbd65b3a438d90592d0d87f4e2dd3815558da5db9df51ad1e2288988a4b9abda3d125595a614278def88c997fa332461f5c25f4afc14f8c29fccb311ea8713e06c488625b658c15c7dc0d153232ca3da5a566e1b3cf610474b1eafef4506dbf22f4109274f9c2ab25ae32c95a5c02bc9f5156c27f40462396de88a4f0594aa7d902ea5a868bad937780b875c00823a7d10b9002dc0e80efd35367fbc819736bea18299f0681c0fafc0ba3ca0a0b10c191e3411138fefc502ed318c83e39d12f049e506780ad70ddba982bbcaffddc0051bf4cfcccb7759c64a008c843b781d3248ae663f1eefe47b84b050b32e4c1439c471ff6b5f38e2221ac4e0a36c25b5c4fe84b8000b5aeaa5c39d51e9deb031a7469a2dd621491c6b797a5cfcb0640e7bac62650585f926f528068ba5851cc8e72eb4ffa829a5d7f693c961faf4b2d9d5035fbf4fa6c54fc32a96d498f9bffd05f5902ea5da29a232156c4914606c7d7f4eeab0d504baf6e5dac9f27cdbf8f251f68972889d5a66eeda4396e896cd444a75fe22526677353a46f820b32d2721b8b0ed238f5eddea3d0b21850dd617b970f73f5f03c0fbf91e1cc09835aeb774e3806bb159e4095f5758d40ff704c1f27c772b8aff30c3639be6f3ea21e0c3a50bdde2b3668642da6bd487c830a913aa5821e47f5e5145e7131a0c428adc36e53c5829ec94ccbe98b9f8c17fbd08b86eb2b5eecbf44fd799a80f5422522db7ea9bae949c8d2d3688a1b863a2c5422045c8e764c08ffdaaefe8ddebb416f598c65f8119ca45c006ac8c666a3efab673c4a325530ce4e00f3758f861b81b9f5819b9c7157a6509d29db26f490c4de16eabe38429d2816fdf2a72a52ae0070b435d3d94fb1f1100e668c1a3d034142d858588ad86eee61b2273efb941b8b884e584df93780bfb8bb555472cbc12fca6a2d7f10908c08375b931dc0cdb2cf66adc1d53b0dc7ca9dd3c008f8c5503ce293d74e8f926bcb2c0ae5528e17bda652f801d0fc3956352cb2ca4f4cb0768f5cbf282447284e2fdd44475743a1e6ca5d9a7d942f04e9405d592cc781e4365d9abcd8b93a8c9cdad9efb0055e9d5a6fcd69c14eb0372078acba9328488142ef9eea74ed3ac8c0aca6422a5543bc003eb8e81eddd85f15ec4ee96d33a8e2318bdeb04b12a0ebedcd3053560272504013d425ba9a492403e2076332ecdf8bcc9bd9a6e7c8fc995967c9033f78e9caf64090f7abe619e10b41f2fdc37c43cdca442441d4eb873a665b14206a761c6b73d71c4034699b20eba3a9348b228f95278e4d0f5c6b04190e9fd8179d97c6e0ba3e3be8e2352ffdf32f973bff9edd4225e54395fa1d6d1aef7f4673b75ab5ab65289501257c5f65c8f3c248cdb1e5da8699a246be5f10cf18ac47d6372c668569a7f45d6492bfbbb4986f7d30efc225fe40f39f34a3034aaead282a61a2993a561cc4634cc781d81495fb13b5d5226433f0be9bb94ee3c14c7c5ac12f507385db8c9743a1eb81ef3eca2c94dd515f0b5d21bf72acd8c487a9b478a4004dfd42edf950c85efadae2b83d317b89ec83a7fb31c9506711b13c26d8126dc663f260f116b3aaf58d8a9e548493002a772fe838409d0c087facc94d93693adbccf20a2cb03aa2bf73d3c3046574c5f5b002db014da0fe140103a12b72cf5b32ce99344cfebc2d21da1a50bd92bc02ba39c7af7d3e56b2edb00da925e945a51e0b3b797434b11c13c12dc89d1704b3bad685e67f57e47d7de70fcb81116791343e80056c3013ea6327d0d81c8474923f696714d52a7f0bd31a5341c551717e5a4bc7351e095f3f9fb73dec4db2a44ea50639a1056dca48c0a8e0d84fd2458f59b67e07c92fdc94fe8f4aa2baa5a2664444874553416b7daa189e7eb68c3fd08d5791379d5a87ce9836e25e1061c8be19403854868ab41d115ea76c585fa02eb3af38d9b9f52bdbbc23221502fca3c15e3c4035259f5b9e6809afd6c7f7625f296b37f043cd05fcaa1f8f0102cac703fb7a3be68a90a4cd7295ecc4bac04b436c06b62914e6b7076874b511f7d1dcf14a7d73527feb4eeb273787604695f6eab4bf13697c663999bb25edca9a0498a5a9bc32157fef284ee75f834e9bf14e5fda23d7859b59b2bcb4ad520734344936bdebeedd1e1656aec0ae2fbf304e20301c85471f57d163e6f0216eeea2142c14fc6739ad7f7dd051c8f5f4a3ae2bdeb9b9b878196b76e498ab1eef1b93e6de965c44e5320bf938e5a37245a190b36c4079ceb8f5649755aeacbfbfacf364c4d75dd860cb208d26e59e05b416b4f563f701417d56c92b37595ce7072a091362c3b226dd79f82b59a23afbfe8d129170c79fda95801012916be01b61a1436dd2906aac9cf4838e1c992875fc8fc3523730bcf4eb4bfaa74aa95116bff944d9f687b301fe7d15c1bd77a4b3c240db2b086c5cae1d56c08bfd9505cc923a3112a51b25066fbe1b4e356730dee18a0b1d4573d02f7109afe44335132c58ef0a97b00724caf0","isRememberEnabled":true,"rememberDurationInDays":0,"staticryptSaltUniqueVariableName":"88b39122786e10803d92034530fba962"};
   // eigener Speicher-Schluessel je Ordner, damit "Angemeldet bleiben" fuer alle Seiten EINES Ordners gilt
   // und sich die Ordner (verschiedene Passwoerter, gleiche Domain) nicht gegenseitig abmelden.
   var templateConfig = {
@@ -666,9 +668,26 @@ exports.init = init;
     clearLocalStorageCallback: null
   };
   var staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
-  // Wer im Portal mit eigenem Benutzernamen + Code angemeldet ist, wird hier nicht nach dem Seiten-Passwort gefragt:
-  // Die Seite holt sich mit der Portal-Sitzung den Schluessel (vom Server, nur fuer sichtbare Seiten) und entschluesselt damit.
-  var SITE = "pruefungsfit-mathe", PORTAL_LINK = "1" === "1";
+  /* Passwort-Fix 17.12.2026: kein Klassenpasswort-Formular und kein zweites Login mehr.
+     Fehlergruende werden getrennt behandelt: ok | abgelehnt | nicht_freigegeben | netzfehler.
+     Nur ein ausdrueckliches Server-Signal (relogin bzw. HTTP 401/403 mit JSON) gilt als "abgelehnt". */
+  var SITE = "pruefungsfit-mathe";
+  var STRICT = document.documentElement.getAttribute("data-strict") === "1";
+  var KEY = "tfgs_sc_" + SITE, EXP = "tfgs_sc_exp_" + SITE, RETRY = "kf_gate_retry_" + SITE;
+  var WEITER_RE = /^[a-zA-Z0-9_-]+(?:\/[a-zA-Z0-9_.-]+)?$/;
+  var TXT = {
+    offline: "Gerade keine Verbindung zu KlasseFit",
+    strict: "Für diese Seite wird eine aktive Verbindung benötigt.",
+    gesperrt: "Diese Seite ist für dich gerade nicht freigeschaltet.",
+    veraltet: "Schlüssel veraltet – bitte neu über das Portal öffnen",
+    schleife: "Die Seite konnte nicht geöffnet werden. Bitte öffne sie noch einmal über das Portal."
+  };
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) {} }
+  function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
+  function ssSet(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
+  function ssDel(k) { try { sessionStorage.removeItem(k); } catch (e) {} }
   function okF(f) { return /^[a-z0-9][a-z0-9\-]*$/.test(f); }
   function parseGate(own, g) {
     var m = {};
@@ -689,88 +708,173 @@ exports.init = init;
     var u = String(profil.benutzer || "").toLowerCase();
     return GATE_BIS[u] || 0;                 /* Fallback für ältere Backends; build.py prüft Gleichheit mit portal.js */
   }
+  function readRec() { var rec = {}; try { rec = JSON.parse(lsGet("tfgs_portal_gates") || "{}") || {}; } catch (e) { rec = {}; } return rec; }
   function clearExpiredGate() {
     try {
-      var exp = localStorage.getItem("tfgs_sc_exp_" + SITE);
+      var exp = lsGet(EXP);
       if (exp && Date.now() > parseInt(exp, 10)) {
-        localStorage.removeItem("tfgs_sc_" + SITE);
-        localStorage.removeItem("tfgs_sc_exp_" + SITE);
-        var rec = {}; try { rec = JSON.parse(localStorage.getItem("tfgs_portal_gates") || "{}") || {}; } catch (e) {}
-        if (rec[SITE]) { delete rec[SITE]; localStorage.setItem("tfgs_portal_gates", JSON.stringify(rec)); }
+        lsDel(KEY); lsDel(EXP);
+        var rec = readRec();
+        if (rec[SITE]) { delete rec[SITE]; lsSet("tfgs_portal_gates", JSON.stringify(rec)); }
       }
     } catch (e) {}
   }
-  function clearPortalGateForSite() {
+  /* Compare-and-Delete: nur loeschen, wenn noch genau der Wert vom Beginn dieses Aufrufs gespeichert ist
+     (ein zwischenzeitlich vom Portal in einem anderen Tab neu gesetzter Schluessel bleibt erhalten). */
+  function compareDelete(before) {
     try {
-      var rec = {}; try { rec = JSON.parse(localStorage.getItem("tfgs_portal_gates") || "{}") || {}; } catch (e) {}
-      var k = localStorage.getItem("tfgs_sc_" + SITE);
-      if (rec[SITE] && k === rec[SITE]) localStorage.removeItem("tfgs_sc_" + SITE);
-      localStorage.removeItem("tfgs_sc_exp_" + SITE);
-      if (rec[SITE]) { delete rec[SITE]; localStorage.setItem("tfgs_portal_gates", JSON.stringify(rec)); }
+      if (before === null || before === undefined) return;
+      if (lsGet(KEY) !== before) return;
+      lsDel(KEY); lsDel(EXP);
+      var rec = readRec();
+      if (rec[SITE]) { delete rec[SITE]; lsSet("tfgs_portal_gates", JSON.stringify(rec)); }
     } catch (e) {}
   }
-  async function portalKey() {
-    try {
-      if (/staticrypt_logout/.test(location.hash + location.search) || !window.fetch) return false;
-      var sess = JSON.parse(localStorage.getItem("tfgs_portal_v1") || "null"), base = portalBase();
-      if (!sess || !sess.token || base === null) return false;
-      var ctl = window.AbortController ? new AbortController() : null, timer = ctl && setTimeout(function () { ctl.abort(); }, 9000);
-      var cfg = await (await fetch(base + "portal/config.js", { signal: ctl ? ctl.signal : undefined })).text();
-      var api = (cfg.match(/PORTAL_API\s*=\s*'(https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec)'/) || [])[1];
-      if (!api) return false;
-      var res = await (await fetch(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "sitzung", token: sess.token }), signal: ctl ? ctl.signal : undefined })).json();
-      if (timer) clearTimeout(timer);
-      if (!res || !res.ok || !res.seiten) return false;
-      var all = {};
-      res.seiten.forEach(function (s) { if (!s.gate || !okF(String(s.ordner))) return; var m = parseGate(s.ordner, s.gate); Object.keys(m).forEach(function (f) { if (!all[f] || f === s.ordner) all[f] = m[f]; }); });
-      if (!all[SITE]) return false;
-      var bis = gateBisFor(res.profil), rec = {}; try { rec = JSON.parse(localStorage.getItem("tfgs_portal_gates") || "{}") || {}; } catch (e) {}
-      Object.keys(all).forEach(function (f) {
-        localStorage.setItem("tfgs_sc_" + f, all[f]); rec[f] = all[f];
-        if (bis) localStorage.setItem("tfgs_sc_exp_" + f, String(bis));
-        else localStorage.removeItem("tfgs_sc_exp_" + f);
-      });   // Abmelden im Portal raeumt diese Schluessel wieder auf; befristete Konten setzen tfgs_sc_exp_*
-      localStorage.setItem("tfgs_portal_gates", JSON.stringify(rec));
-      return true;
-    } catch (e) { return false; }
+  function localKey() { var k = lsGet(KEY); return k && /^[0-9a-f]{64}$/.test(k) ? k : null; }
+  function portalSession() { try { var ps = JSON.parse(lsGet("tfgs_portal_v1") || "null"); return !!(ps && ps.token); } catch (e) { return false; } }
+  /* Allowlist fuer ?weiter=: nur relativer Pfad <ordner>/<datei>, kein //, kein http:, kein .. */
+  function safeWeiter(w) {
+    w = String(w || "");
+    if (!WEITER_RE.test(w) || w.indexOf("..") >= 0 || w.indexOf("//") >= 0 || /[:\\]/.test(w)) return "";
+    return w;
   }
-  window.addEventListener("load", async function () {
-    var hasPortal = false;
-    try { var ps = JSON.parse(localStorage.getItem("tfgs_portal_v1") || "null"); hasPortal = !!(ps && ps.token); } catch (e) {}
-    clearExpiredGate();
+  function weiterParam() {
+    var b = portalBase(); if (b === null) return "";
+    var rest = location.pathname.slice(b.length + SITE.length + 1) || "index.html";
+    return safeWeiter(SITE + "/" + rest);
+  }
+  function portalUrl(withWeiter) {
+    var b = portalBase(); if (b === null) return null;
+    var w = withWeiter ? weiterParam() : "";
+    return b + "portal/" + (w ? "?weiter=" + w : "");
+  }
+  /* Schleifenschutz: vor jeder Umleitung wird kf_gate_retry_<ordner> in sessionStorage gesetzt; das Portal haengt
+     beim Ruecksprung zusaetzlich ?kf_retry=1 an. Kommt die Seite damit zurueck, ohne zu entschluesseln, wird NICHT
+     erneut umgeleitet, sondern ein Hinweis gezeigt. Nach erfolgreichem Entschluesseln wird die Markierung geloescht. */
+  function retrySeen() {
+    var q = false;
+    try { q = new URLSearchParams(location.search).get("kf_retry") === "1"; } catch (e) {}
+    if (q) {
+      ssSet(RETRY, "1");
+      try { var u = new URL(location.href); u.searchParams.delete("kf_retry"); history.replaceState(null, "", u.pathname + u.search + u.hash); } catch (e) {}
+    }
+    return q || ssGet(RETRY) === "1";
+  }
+  function clearRetry() { ssDel(RETRY); }
+  function redirectPortal() {
+    var url = portalUrl(true);
+    if (!url || retrySeen()) { showNotice(TXT.schleife, false); return; }
+    ssSet(RETRY, "1");
+    location.replace(url);
+  }
+  function showNotice(text, retry, icon) {
+    var t = document.getElementById("kf-text"); if (t) t.textContent = text;
+    var ic = document.getElementById("kf-icon"); if (ic && icon) ic.textContent = icon;
+    var rb = document.getElementById("kf-retry"); if (rb) rb.classList.toggle("hidden", !retry);
+    var pl = document.getElementById("kf-portal"), pu = portalUrl(false); if (pl && pu) pl.href = pu;
+    document.getElementById("staticrypt_loading").classList.add("hidden");
+    document.getElementById("staticrypt_content").classList.remove("hidden");
+  }
+  function fetchTimeout(url, opt, ctl) {
+    opt = opt || {};
+    if (ctl) opt.signal = ctl.signal;
+    return fetch(url, opt);
+  }
+  /* Ergebnis: {st:"ok"|"abgelehnt"|"nicht_freigegeben"|"netzfehler", before:<Schluessel vorher>} */
+  async function portalKey(before) {
+    var ctl = null, timer = null;
+    try {
+      if (/staticrypt_logout/.test(location.hash + location.search) || !window.fetch) return { st: "netzfehler" };
+      var sess = null; try { sess = JSON.parse(lsGet("tfgs_portal_v1") || "null"); } catch (e) {}
+      var base = portalBase();
+      if (!sess || !sess.token || base === null) return { st: "netzfehler" };
+      ctl = window.AbortController ? new AbortController() : null;
+      var timedOut = false;
+      timer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, 9000);
+      var r1 = await fetchTimeout(base + "portal/config.js", { cache: "no-store" }, ctl);
+      if (!r1 || !r1.ok) return { st: "netzfehler" };
+      var cfg = await r1.text();
+      var api = (cfg.match(/PORTAL_API\s*=\s*'(https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_\-]+\/exec)'/) || [])[1];
+      if (!api) return { st: "netzfehler" };
+      var res = await fetchTimeout(api, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "sitzung", token: sess.token }) }, ctl);
+      var txt = await res.text();
+      if (timedOut) return { st: "netzfehler" };
+      var j = null; try { j = txt && txt.trim() ? JSON.parse(txt) : null; } catch (e) { j = null; }
+      var validJson = !!(j && typeof j === "object");
+      if (res.status === 401 || res.status === 403) return { st: validJson ? "abgelehnt" : "netzfehler" };
+      if (res.status !== 200 || !validJson) return { st: "netzfehler" };
+      if (j.relogin === true) return { st: "abgelehnt" };
+      if (j.ok !== true || !Array.isArray(j.seiten)) return { st: "netzfehler" };   // ok:false ohne relogin = Serverproblem, kein Logout
+      var all = {};
+      j.seiten.forEach(function (s) { if (!s || !s.gate || !okF(String(s.ordner))) return; var m = parseGate(s.ordner, s.gate); Object.keys(m).forEach(function (f) { if (!all[f] || f === s.ordner) all[f] = m[f]; }); });
+      if (!all[SITE]) return { st: "nicht_freigegeben" };
+      var bis = gateBisFor(j.profil), rec = readRec();
+      Object.keys(all).forEach(function (f) {
+        lsSet("tfgs_sc_" + f, all[f]); rec[f] = all[f];
+        if (bis) lsSet("tfgs_sc_exp_" + f, String(bis));
+        else lsDel("tfgs_sc_exp_" + f);
+      });   // Abmelden im Portal raeumt diese Schluessel wieder auf; befristete Konten setzen tfgs_sc_exp_*
+      lsSet("tfgs_portal_gates", JSON.stringify(rec));
+      return { st: "ok" };
+    } catch (e) { return { st: "netzfehler" }; }
+    finally { if (timer) clearTimeout(timer); }
+  }
+  /* Entschluesseln mit gespeichertem Schluessel. Ergebnis: "ok" | "kein" (kein Schluessel) | "veraltet" (Schluessel passt nicht) */
+  async function tryDecrypt(hadKey) {
+    var k = localKey();
+    if (!k) return hadKey ? "veraltet" : "kein";
     var r = { isSuccessful: false };
-    /* Mit Portal-Sitzung zuerst serverseitig pruefen (Freigabe/Konto). Verweigert → Portal-Gate fuer diese Seite loeschen, kein bleibendes Unlock. */
-    if (hasPortal) {
-      var pk = await portalKey();
-      if (!pk) clearPortalGateForSite();
-      r = await staticrypt.handleDecryptOnLoad();
-      if (!r.isSuccessful && pk) r = await staticrypt.handleDecryptOnLoad();
-    } else {
-      r = await staticrypt.handleDecryptOnLoad();
+    try { r = await staticrypt.handleDecryptOnLoad(); } catch (e) { r = { isSuccessful: false }; }
+    if (r && r.isSuccessful) { clearRetry(); return "ok"; }
+    /* StatiCrypt loescht einen nicht passenden gespeicherten Schluessel selbst; sicherheitshalber Compare-and-Delete */
+    compareDelete(k);
+    return "veraltet";
+  }
+  async function start() {
+    var before = lsGet(KEY);
+    clearExpiredGate();
+    var hadKey = !!localKey();
+    var logout = /staticrypt_logout/.test(location.hash + location.search);
+    if (portalSession() && !logout) {
+      var pr = await portalKey(before);
+      if (pr.st === "ok") {
+        var d = await tryDecrypt(true);
+        if (d === "ok") return;
+        showNotice(TXT.veraltet, false); return;
+      }
+      if (pr.st === "abgelehnt") { compareDelete(before); redirectPortal(); return; }
+      if (pr.st === "nicht_freigegeben") { compareDelete(before); clearRetry(); showNotice(TXT.gesperrt, false); return; }
+      /* netzfehler: gespeicherten Schluessel BEHALTEN */
+      if (STRICT) { showNotice(TXT.strict, true); return; }
+      if (localKey()) {
+        var d2 = await tryDecrypt(true);
+        if (d2 === "ok") return;
+        showNotice(TXT.veraltet, false); return;
+      }
+      showNotice(TXT.offline, true); return;
     }
-    if (!r.isSuccessful) {
-      var pl = document.getElementById("sc-portal"), b = portalBase(), rest = b === null ? "" : location.pathname.slice(b.length + SITE.length + 1);
-      if (PORTAL_LINK && pl && b !== null && /^[A-Za-z0-9_\-]*(\.[A-Za-z0-9_\-]+)?$/.test(rest)) { pl.href = b + "portal/?weiter=" + SITE + "/" + rest; pl.classList.remove("hidden"); }
-      document.getElementById("staticrypt_loading").classList.add("hidden");
-      document.getElementById("staticrypt_content").classList.remove("hidden");
-      if (isRememberEnabled) document.getElementById("staticrypt-remember-label").classList.remove("hidden");
-      document.getElementById("staticrypt-password").focus();
+    /* Ohne Portal-Sitzung */
+    if (STRICT) { redirectPortal(); return; }   // Tests/Loesungen/Lehrer-Seiten: immer ueber das Portal
+    if (hadKey && !logout) {
+      var d3 = await tryDecrypt(true);
+      if (d3 === "ok") return;
+      showNotice(TXT.veraltet, false); return;
     }
-  });
-  document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
-    e.preventDefault();
-    var inp = document.getElementById("staticrypt-password"),
-        btn = document.getElementById("staticrypt-button"),
-        err = document.getElementById("staticrypt-error");
-    var pw = inp.value.trim();
-    if (!pw) { inp.focus(); return; }
-    btn.disabled = true; err.textContent = "";
-    var r = await staticrypt.handleDecryptionOfPage(pw, document.getElementById("staticrypt-remember").checked);
-    if (!r.isSuccessful) {
-      btn.disabled = false;
-      err.textContent = templateError;
-      inp.select();
+    redirectPortal();
+  }
+  window.addEventListener("load", function () { start().catch(function () { showNotice(TXT.offline, true); }); });
+  var rb = document.getElementById("kf-retry"); if (rb) rb.addEventListener("click", function () { location.reload(); });
+  /* bfcache (Zurueck-Taste nach Abmelden): neu laden, damit der aktuelle Speicherstand gilt */
+  window.addEventListener("pageshow", function (e) { if (e.persisted) location.reload(); });
+  /* Portal-Sitzung in anderem Tab geloescht/gewechselt: Portal-Schluessel dieser Seite leeren bzw. neu pruefen */
+  window.addEventListener("storage", function (e) {
+    if (e.key !== "tfgs_portal_v1" && e.key !== null) return;
+    if (e.oldValue === e.newValue && e.key !== null) return;
+    if (!portalSession()) {
+      var rec = readRec(), k = lsGet(KEY);
+      if (rec[SITE] && k === rec[SITE]) { lsDel(KEY); lsDel(EXP); }
     }
+    location.reload();
   });
 })();
 </script>

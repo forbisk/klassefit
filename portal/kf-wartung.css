@@ -1,0 +1,32 @@
+/* Hinweis Nacht-Updatefenster (17.12.2026): Pop-up als Karte am unteren Rand ohne Sperr-Hintergrund (Seite bleibt bedienbar,
+   damit z. B. die Erfolgskarte beim Wappen-Aufstieg nie verdeckt oder blockiert wird), Glocken-Info, Schüler-Hinweisglocke. Farben fest mit WCAG-AA-Kontrast, unabhängig vom Wappen-Theme. */
+.kfw-pop{position:fixed;inset:0;z-index:90;display:flex;align-items:flex-end;justify-content:center;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none;overflow:auto}
+.kfw-card{position:relative;box-sizing:border-box;width:100%;max-width:440px;max-height:calc(100dvh - 32px);overflow:auto;background:#ffffff;color:#0f172a;border:2px solid #0f766e;border-radius:18px;padding:22px 22px 18px;box-shadow:0 18px 48px rgba(15,23,42,.38);pointer-events:auto;font-size:17px;line-height:1.5;text-align:left}
+.kfw-nacht .kfw-card{border-color:#3730a3}
+.kfw-card h2{margin:0 36px 10px 0;font-size:21px;line-height:1.3;color:#0f5132;overflow-wrap:anywhere;hyphens:manual;text-transform:none;letter-spacing:normal}
+.kfw-nacht .kfw-card h2{color:#312e81}
+.kfw-card p{margin:0 0 16px;color:#0f172a;overflow-wrap:anywhere}
+.kfw-ico{font-size:34px;line-height:1;margin:0 0 8px}
+.kfw-x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;border-radius:12px;background:transparent;color:#0f172a;font-size:28px;line-height:1;cursor:pointer}
+.kfw-x:hover{background:#e2e8f0}
+.kfw-ok{display:block;width:100%;min-height:48px;padding:12px 18px;border:0;border-radius:14px;background:#0f766e;color:#ffffff;font:inherit;font-size:18px;font-weight:700;cursor:pointer}
+.kfw-nacht .kfw-ok{background:#3730a3}
+.kfw-ok:hover{filter:brightness(1.08)}
+.kfw-x:focus-visible,.kfw-ok:focus-visible,.kfw-glocke:focus-visible{outline:3px solid #1d4ed8;outline-offset:2px}
+.kfw-info{display:flex;gap:10px;align-items:flex-start;margin:10px 0 4px;padding:10px 12px;border-radius:12px;border:1px solid #94a3b8;background:#f1f5f9;color:#0f172a;font-size:14px;line-height:1.45}
+.kfw-info p{margin:0;overflow-wrap:anywhere}
+.kfw-info-ico{flex:0 0 auto;font-size:18px;line-height:1.3}
+.kfw-glocke{min-width:44px;min-height:40px;font-size:18px;line-height:1}
+.kfw-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.kfw-top h3{margin:0;font-size:20px}
+.kfw-sheet{max-width:460px}
+@media (max-width:420px){.kfw-card{padding:20px 16px 16px;font-size:16px}.kfw-card h2{font-size:19px}}
+@media (prefers-color-scheme:dark){
+ .kfw-card{background:#0f172a;color:#f1f5f9;border-color:#2dd4bf}
+ .kfw-nacht .kfw-card{border-color:#a5b4fc}
+ .kfw-card h2{color:#5eead4}.kfw-nacht .kfw-card h2{color:#c7d2fe}
+ .kfw-card p,.kfw-x{color:#f1f5f9}.kfw-x:hover{background:#1e293b}
+ .kfw-ok{background:#2dd4bf;color:#042f2e}.kfw-nacht .kfw-ok{background:#a5b4fc;color:#1e1b4b}
+ .kfw-info{background:#1e293b;color:#f1f5f9;border-color:#64748b}
+}
+@media (prefers-reduced-motion:no-preference){.kfw-card{animation:kfw-in .18s ease-out}@keyframes kfw-in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}

@@ -1,0 +1,106 @@
+/* KlasseFit Gamification Stufe 1 (KM-129) – Quelle _lib/kf-gamification.css. Themes färben NUR Gamification-Elemente
+   (Rahmen, Akzente, Kopf, Level-/Erfolgs-/Avatar-Karten, Statusleisten) – Aufgabenkarten bleiben unverändert schlicht. */
+/* generiert von wcag_themes.py – WCAG AA geprüft, siehe kontrast-bericht.md */
+.kfgm-root[data-kfgm-theme="akademiker"]{--kfgm-bg:#f4f6f9;--kfgm-karte:#ffffff;--kfgm-text:#182230;--kfgm-akzent:#1d5bbf;--kfgm-akzent-2:#0f766e;--kfgm-rand:#cbd5e1;--kfgm-rand-ui:#7791b0;--kfgm-auf-akzent:#ffffff}
+.kfgm-root[data-kfgm-theme="bronze"]{--kfgm-bg:#fbf6f1;--kfgm-karte:#fffdfb;--kfgm-text:#2c1a10;--kfgm-akzent:#9a4d1c;--kfgm-akzent-2:#6b4423;--kfgm-rand:#d6b49c;--kfgm-rand-ui:#bb835b;--kfgm-auf-akzent:#fffdfb}
+.kfgm-root[data-kfgm-theme="silber"]{--kfgm-bg:#eef2f6;--kfgm-karte:#ffffff;--kfgm-text:#17202a;--kfgm-akzent:#3b556e;--kfgm-akzent-2:#0273ae;--kfgm-rand:#b8c6d4;--kfgm-rand-ui:#728eaa;--kfgm-auf-akzent:#ffffff}
+.kfgm-root[data-kfgm-theme="gold"]{--kfgm-bg:#fef9ec;--kfgm-karte:#fffdf7;--kfgm-text:#291d05;--kfgm-akzent:#8f5b00;--kfgm-akzent-2:#b45309;--kfgm-rand:#e5c46b;--kfgm-rand-ui:#b18a1f;--kfgm-auf-akzent:#fffdf7}
+.kfgm-root[data-kfgm-theme="platin"]{--kfgm-bg:#eef6f7;--kfgm-karte:#ffffff;--kfgm-text:#10252b;--kfgm-akzent:#0e6473;--kfgm-akzent-2:#4f46e5;--kfgm-rand:#9ec7cf;--kfgm-rand-ui:#5095a2;--kfgm-auf-akzent:#ffffff}
+.kfgm-root[data-kfgm-theme="diamant"]{--kfgm-bg:#0f172a;--kfgm-karte:#18233c;--kfgm-text:#f1f5f9;--kfgm-akzent:#38bdf8;--kfgm-akzent-2:#a78bfa;--kfgm-rand:#334e7b;--kfgm-rand-ui:#486ead;--kfgm-auf-akzent:#18233c}
+.kfgm-root[data-kfgm-theme="supernova"]{--kfgm-bg:#170d29;--kfgm-karte:#24153e;--kfgm-text:#faf5ff;--kfgm-akzent:#f472b6;--kfgm-akzent-2:#facc15;--kfgm-rand:#5b348c;--kfgm-rand-ui:#804fbe;--kfgm-auf-akzent:#24153e}
+
+.kfgm-root{--kfgm-bg:#f4f6f9;font-family:inherit;color:var(--kfgm-text)}
+.kfgm-karte{display:block;width:100%;text-align:left;cursor:pointer;margin:12px 0;padding:14px 16px 10px;border-radius:20px;
+  border:2px solid var(--kfgm-rand-ui);background:linear-gradient(135deg,var(--kfgm-karte) 0%,var(--kfgm-bg) 100%);
+  box-shadow:0 10px 24px -14px rgba(15,23,42,.45),inset 0 1px 0 rgba(255,255,255,.5);font:inherit;color:var(--kfgm-text);position:relative;overflow:hidden;clip-path:inset(0 round 20px)}
+.kfgm-karte::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;border-radius:18px 18px 0 0;background:linear-gradient(90deg,var(--kfgm-akzent),var(--kfgm-akzent-2))}
+.kfgm-karte:focus-visible{outline:3px solid var(--kfgm-akzent);outline-offset:3px}
+.kfgm-karte-innen{display:flex;align-items:center;gap:14px}
+.kfgm-wappen-rahmen{flex:0 0 auto;width:92px;height:92px;display:grid;place-items:center;filter:drop-shadow(0 8px 10px rgba(0,0,0,.28))}
+.kfgm-wappen{width:100%;height:100%;object-fit:contain}
+.kfgm-glanz{animation:kfgmGlanz 3.2s ease-in-out infinite}
+@keyframes kfgmGlanz{50%{filter:drop-shadow(0 0 14px rgba(250,204,21,.85)) drop-shadow(0 8px 10px rgba(0,0,0,.28))}}
+.kfgm-aka-stufe{flex:0 0 auto;width:72px;height:72px;border-radius:16px;border:3px solid var(--kfgm-akzent);color:var(--kfgm-akzent);display:grid;place-items:center;font-size:34px;font-weight:800;line-height:1}
+.kfgm-aka-stufe small{font-size:14px;font-weight:700;margin-top:-18px}
+.kfgm-info{flex:1 1 auto;min-width:0}
+.kfgm-titel{font-size:17px;line-height:1.25}
+.kfgm-titel b{color:var(--kfgm-akzent);font-size:20px}
+.kfgm-zeile{display:flex;justify-content:space-between;flex-wrap:wrap;gap:2px 10px;font-size:14px;margin-top:6px}
+.kfgm-xp{font-weight:800;color:var(--kfgm-akzent-2)}
+.kfgm-klein{font-size:13px;opacity:.95}
+.kfgm-balken{height:10px;border-radius:99px;background:var(--kfgm-karte);border:1.5px solid var(--kfgm-rand-ui);overflow:hidden;margin-top:4px}
+.kfgm-balken i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--kfgm-akzent),var(--kfgm-akzent-2));transition:width .6s ease}
+.kfgm-heute{margin-top:8px;margin-bottom:0}
+.kfgm-tempo{margin-top:6px}
+.kfgm-tag{display:inline-block;font-size:12px;font-weight:700;line-height:1.3;padding:1px 9px;border-radius:99px;border:1.5px solid var(--kfgm-rand-ui);color:var(--kfgm-text);background:var(--kfgm-karte)}
+.kfgm-avatar{flex:0 0 auto;width:74px;height:74px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25))}
+.kfgm-mehr{display:block;text-align:right;font-size:13px;font-weight:700;color:var(--kfgm-akzent);margin-top:6px}
+@media (max-width:420px){.kfgm-wappen-rahmen{width:72px;height:72px}.kfgm-avatar{width:56px;height:56px}.kfgm-titel b{font-size:18px}.kfgm-karte-innen{gap:10px}}
+
+/* Panel */
+.kfgm-overlay{position:fixed;inset:0;z-index:2147483000;background:rgba(10,14,28,.62);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px 10px}
+.kfgm-panel{background:#fff;color:#182230;width:min(820px,100%);border-radius:22px;padding:16px 18px 22px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.kfgm-panel-kopf{display:flex;justify-content:space-between;align-items:center}
+.kfgm-panel h2{margin:0;font-size:22px}
+.kfgm-panel h3{margin:18px 0 8px;font-size:17px}
+.kfgm-zu-btn{border:2px solid #7791b0;background:#fff;border-radius:99px;width:40px;height:40px;font-size:18px;cursor:pointer;color:#182230}
+.kfgm-karte-gross{cursor:default}
+.kfgm-hinweis{font-size:14px;color:#334155;margin:8px 0 0}
+.kfgm-lks{list-style:none;margin:0;padding:8px 3px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px}
+/* Level-Karte: 3D-Vorlage karte-level.webp */
+.kfgm-lk{aspect-ratio:452/640;background:url(gami/karte-level.webp) center/100% 100% no-repeat;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:15% 17% 14%;color:#1f2937;position:relative}
+.kfgm-lk b{font-size:clamp(12px,1.6vw,15px);line-height:1.1;margin-top:2px;white-space:nowrap}
+.kfgm-lk small{font-size:clamp(10px,1.3vw,12px);color:#334155;white-space:nowrap}
+.kfgm-lk-bild{position:relative;width:88%}
+.kfgm-wappen-klein{width:100%;height:auto;display:block;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.kfgm-zu .kfgm-wappen-klein{filter:grayscale(1) brightness(1.1) opacity(.45)}
+.kfgm-schloss{position:absolute;inset:0;display:grid;place-items:center;font-size:24px}
+.kfgm-jetzt{box-shadow:0 0 0 3px #1d5bbf;border-radius:8%}
+.kfgm-jetzt::after{content:"Du";position:absolute;top:6%;right:9%;background:#1d5bbf;color:#fff;font-size:11px;font-weight:800;border-radius:99px;padding:2px 7px}
+.kfgm-regeln{margin:0;padding-left:20px;font-size:15px;line-height:1.55}
+.kfgm-chips{display:flex;flex-wrap:wrap;gap:8px}
+.kfgm-chip{display:inline-flex;align-items:center;gap:6px;border:2px solid #7791b0;border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;background:#fff}
+.kfgm-chip input{accent-color:#1d5bbf;margin:0}
+.kfgm-chip:has(input:checked){border-color:#1d5bbf;background:#e8f0fe}
+.kfgm-chip-zu{cursor:not-allowed;border-style:dashed;border-color:#64748b;background:#f8fafc;color:#334155}
+.kfgm-chip small{font-weight:500;color:#475569}
+[data-kfgm-swatch]{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.35)}
+[data-kfgm-swatch="akademiker"]{background:#1d5bbf}[data-kfgm-swatch="bronze"]{background:#9a4d1c}[data-kfgm-swatch="silber"]{background:#94a3b8}
+[data-kfgm-swatch="gold"]{background:#eab308}[data-kfgm-swatch="platin"]{background:#0e6473}[data-kfgm-swatch="diamant"]{background:linear-gradient(135deg,#38bdf8,#a78bfa)}
+[data-kfgm-swatch="supernova"]{background:linear-gradient(135deg,#f472b6,#facc15)}
+/* Avatar-Karte: 3D-Vorlage karte-avatar.webp (Podest) */
+.kfgm-avs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.kfgm-av{display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;font-size:14px}
+.kfgm-av input{position:absolute;opacity:0;pointer-events:none}
+.kfgm-av-karte{display:block;width:100%;aspect-ratio:478/640;background:url(gami/karte-avatar.webp) center/100% 100% no-repeat;position:relative;border-radius:14px;outline:3px solid transparent;outline-offset:2px;transition:transform .15s}
+.kfgm-av-karte img{position:absolute;left:16%;width:68%;bottom:24%;height:auto;filter:drop-shadow(0 8px 8px rgba(0,0,0,.45))}
+.kfgm-av input:checked+.kfgm-av-karte{outline-color:#1d5bbf;transform:translateY(-3px)}
+.kfgm-av input:focus-visible+.kfgm-av-karte{outline-color:#0f766e}
+.kfgm-av-kein{background:#f1f5f9;border:2px dashed #7791b0;display:grid;place-items:center}
+.kfgm-av-kein span{font-size:40px;color:#475569;line-height:1}
+.kfgm-limit{font-weight:600}
+.kfgm-erfolg-schwelle{color:#fff;font-weight:700}
+.kfgm-erfolg-schwelle span{white-space:nowrap}
+.kfgm-tresor{display:flex;gap:8px;margin-top:8px}
+.kfgm-tresor input{flex:1 1 auto;min-width:0;font-size:18px;letter-spacing:.08em;padding:8px 12px;border:2px solid #7791b0;border-radius:12px;text-transform:uppercase}
+.kfgm-tresor button,.kfgm-ok-btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:8px 16px;background:#1d5bbf;color:#fff;cursor:pointer}
+.kfgm-tresor-msg{min-height:1.3em;margin:6px 0 0;font-size:14px}
+.kfgm-ok{color:#166534}.kfgm-nein{color:#9f1239}
+.kfgm-sterne{font-size:15px;margin:4px 0 0}
+@media (max-width:640px){.kfgm-avs{grid-template-columns:repeat(3,minmax(0,1fr))}.kfgm-panel{padding:14px 12px 18px}}
+
+/* Erfolgskarte: 3D-Vorlage karte-erfolg.webp (dunkles Innenfeld -> heller Text) */
+.kfgm-feier-o{align-items:center}
+.kfgm-erfolg{width:min(640px,100%);aspect-ratio:960/618;background:url(gami/karte-erfolg.webp) center/100% 100% no-repeat;color:#fff;display:flex;align-items:center;padding:11% 10%;animation:kfgmPop .45s cubic-bezier(.2,1.4,.4,1)}
+.kfgm-erfolg.kfgm-ruhig{animation:none}
+.kfgm-erfolg-innen{display:flex;align-items:center;gap:4%;width:100%}
+.kfgm-erfolg-wappen{width:40%;height:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.kfgm-erfolg-klein{margin:0;font-size:clamp(12px,2.6vw,16px);color:#e2e8f0}
+.kfgm-erfolg-gross{margin:2px 0 4px;font-size:clamp(26px,7vw,46px);font-weight:800;color:#fde68a;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.kfgm-erfolg .kfgm-ok-btn{margin-top:8px;background:#facc15;color:#1f1300}
+@keyframes kfgmPop{from{transform:scale(.7);opacity:0}}
+@media (prefers-reduced-motion:reduce){.kfgm-glanz,.kfgm-erfolg{animation:none}.kfgm-balken i{transition:none}}
+
+/* Lehrkraft-Link */
+.kfgm-lehrer-link{display:inline-flex;align-items:center;gap:8px;margin:8px 0;padding:6px 12px 6px 6px;border-radius:14px;border:2px solid #7791b0;background:#fff;color:#182230;font-weight:700;text-decoration:none}
+.kfgm-mini{width:34px;height:34px;object-fit:contain}
