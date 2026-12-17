@@ -1,0 +1,14 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "de.klassefit.app",
+      "sha256_cert_fingerprints": [
+        "0D:86:73:EC:8B:EA:67:BE:9D:9A:94:7A:3C:FC:66:BC:1B:B9:EE:9B:B9:EC:3E:4C:7E:D2:31:12:F7:B5:9B:E9",
+        "3E:7B:8B:16:30:AF:5C:40:43:EC:D5:08:49:FE:86:19:07:71:6D:94:D0:2A:2C:B0:D7:AF:7D:A7:6B:C1:07:05",
+        "FC:01:CE:7F:5D:47:42:5B:DA:63:F4:6C:46:A2:D7:D8:FC:10:D9:85:D6:CD:08:02:6B:23:59:05:C5:3A:0A:62"
+      ]
+    }
+  }
+]
