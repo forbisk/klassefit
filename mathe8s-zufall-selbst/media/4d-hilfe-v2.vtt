@@ -1,0 +1,32 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (8s_zufall_4d_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:18.906
+Aufgabe 4d: Urne mit 5 roten, 3 blauen und 2 gelben Kugeln. Gesucht: P(rot oder blau).
+
+2
+00:00:20.756 --> 00:00:42.856
+Idee: P = günstige Kugeln / alle Kugeln. Alle Kugeln zusammen: 5 + 3 + 2 = 10.
+
+3
+00:00:44.706 --> 00:01:05.264
+Denkpause: Rot und blau zählen beide als Treffer — wie viele günstige Kugeln sind es von 10?
+
+4
+00:01:09.764 --> 00:01:20.657
+Schritt 1: 5 + 3 = 8 Treffer → P(rot oder blau) = 8/10.
+
+5
+00:01:22.507 --> 00:01:30.448
+Prüfpause: Kürze 8/10 durch 2!
+
+6
+00:01:34.948 --> 00:01:57.309
+Ergebnis: 8/10 gekürzt durch 2 ergibt P = 4/5 (oder 80 %).
+
+7
+00:01:59.159 --> 00:02:23.714
+Probe (Gegenereignis): „rot oder blau“ = „nicht gelb“ → 1 − 2/10 = 8/10 = 4/5 ✓.
+

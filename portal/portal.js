@@ -20,7 +20,12 @@
   var SF_KEY = "kf_lehrer_schulform";
   function isGymKl(k) { return /^\d+g$/i.test(String(k || "")); }
   function isBereichKl(k) { k = String(k || ""); return !!k && k !== "*" && !/^play$/i.test(k); }
-  function formOfPage(s) { var kl = (s.klassen || []).filter(isBereichKl); return kl.length && kl.every(isGymKl) ? "gym" : "sek"; }
+  /* 15.12.2026 (Klassen 5–10 s/g): eine gemeinsame Seite mit Klassenangabe „5s, 5g“ gehört in BEIDE Bereiche (Sek und Gym), eine reine …g-Seite nur zu Gym,
+     alles andere (auch ohne Klassen, nur play/*) zu Sek. formsOfPage = alle Bereiche der Seite; formOfPage bleibt der Hauptbereich (wie bisher:
+     Gym nur, wenn alle Schulklassen …g sind) für Altaufrufer; inFormOf prüft einen Bereich. Schüler-Menüs sind davon nicht betroffen. */
+  function formsOfPage(s) { var kl = (s.klassen || []).filter(isBereichKl), sek = false, gym = false; kl.forEach(function (k) { if (isGymKl(k)) gym = true; else sek = true; }); if (!kl.length) sek = true; return (sek ? ["sek"] : []).concat(gym ? ["gym"] : []); }
+  function formOfPage(s) { var kl = (s.klassen || []).filter(isBereichKl); return kl.length && kl.every(isGymKl) ? "gym" : "sek"; }   /* unverändert (Test test-portal-bereich.js liest diese Funktion einzeln) */
+  function inFormOf(s, f) { return formsOfPage(s).indexOf(f) >= 0; }
   function sfGet() { try { var v = sessionStorage.getItem(SF_KEY); return v === "gym" || v === "sek" ? v : ""; } catch (e) { return ""; } }
   function sfSet(v) { S.schulform = v; try { if (v) sessionStorage.setItem(SF_KEY, v); else sessionStorage.removeItem(SF_KEY); } catch (e) {} }
   S.schulform = sfGet();
@@ -286,6 +291,7 @@
     "informatik8-programmieren": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 10.12.2026: gleiche Programmier-Stationen für die 8. Klasse (8a) */
     "mathe10-ka1-vorbereitung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe10-ka1-verbesserung-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 11.12.2026: KA1 verbessern 10a (individuelle Themen, Foto-Pflicht) */
+    "mathe10-vorpruefung-probe-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 17.12.2026: Probe-KA Vorprüfung 10a */
     "mathe8-kreise-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe9s-potenzen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 14.12.2026: Mathe 9 Sekundarschule (allgemein, Klasse 9s) */
     "mathe9s-gleichungssysteme-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
@@ -296,6 +302,35 @@
     "mathe8s-funktionen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 14.12.2026: Mathe 8 Sekundarschule (Klasse 8b) */
     "mathe8s-koerper-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe8s-zufall-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "mathe10g-erwartungswert-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* P9 Gym 10 */
+    "mathe10g-zufallsgroessen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* P9 Gym 10 */
+    "mathe10g-skalarprodukt-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* P9 Gym 10 */
+    "mathe10g-vektoren-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* P9 Gym 10 */
+    "mathe10g-exponential-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* P9 Gym 10 */
+    "mathe10g-funktionen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* P9 Gym 10 */
+    "mathe6-vierecke-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe6-konstruktion-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe6-dreiecke-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe6-winkel-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe6-mittelwert-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe6-dreisatz-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe6-rechnen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe6-brueche-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe5-daten-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil B (P2, 15.12.2026) */
+    "mathe5-gleichungen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil B (P2, 15.12.2026) */
+    "mathe5-flaechen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil B (P2, 15.12.2026) */
+    "mathe5-geometrie-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil B (P2, 15.12.2026) */
+    "mathe5-groessen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil A (P1, 15.12.2026) */
+    "mathe5-teilbarkeit-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil A (P1, 15.12.2026) */
+    "mathe5-rechnen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil A (P1, 15.12.2026) */
+    "mathe5-zahlen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 5 Teil A (P1, 15.12.2026) */
+    "mathe7-terme-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe7-daten-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* KlasseFit 5–10 */
+    "mathe7-zinsen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* Mathe 7 Prozent/Zinsen (P1*, 15.12.2026) */
+    "mathe7-prozent-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+"mathe7-selbstarbeit": [["📽️ Beamer-Ansicht", "beamer.html"]],   /* Mathe 7a Fit für die KA: Beamer-Ansicht nachgerüstet */   /* Mathe 7 Prozent/Zinsen (P1*, 15.12.2026) */
+    "mathe8s-geraden-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 8b-Vorlauf 16.12.2026 */
+    "mathe8s-graphen-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 8b-Vorlauf 16.12.2026 */
     "mathe8s-pythagoras-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe8b-probe-ka": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   // 03.12.2026: Mathe-Selbstarbeit mit Beamer-Ansicht (Muster: KF_BEAMER); weitere Seiten = eine Zeile hier + "beamer": true in js/selb-cfg.js
     "mathe10-sinusfunktion-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],   /* 14.12.2026: Klasse 10 Rest – Beamer-Ansicht nachgerüstet */
@@ -310,7 +345,7 @@
   function card(s) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material;
     var vor = !!(istLehrkraft() && VORSCHAU_ART[s.art] && okFolder(s.ordner));
-    if (S.sv) return svCard(s, vor);
+    if (S.sv) return deco(svCard(s, vor), s);
     var setGate = function () {
       if (!(S.gates && S.gates[s.ordner])) return;
       try {
@@ -333,7 +368,7 @@
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: (S.sess && S.sess.rolle === "lehrer") ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
-    return link;
+    return deco(link, s);
   }
   function groups(list) {
     var by = {}, order = [];
@@ -391,7 +426,7 @@
     list.forEach(function (s) { var t = themaOf(s), f = fachKey(s.fach), k = f + "|" + t[0];
       if (!by[k]) { by[k] = { id: k, titel: t[1], ico: t[2], fach: f, sort: 1e9, seiten: [] }; out.push(by[k]); }
       by[k].seiten.push(s); by[k].sort = Math.min(by[k].sort, +s.sort || 0); });
-    out.forEach(function (t) { t.seiten.sort(function (a, b) { return ((ROLLE[a.art] || [3])[0] - (ROLLE[b.art] || [3])[0]) || ((+a.sort || 0) - (+b.sort || 0)); }); });
+    out.forEach(function (t) { t.seiten.sort(function (a, b) { return (rk(a) - rk(b)) || ((+a.sort || 0) - (+b.sort || 0)); }); });
     var spaet = function (t) { return /\|werkzeuge$/.test(t.id) ? 1 : 0; };   // Werkzeuge (Taschenrechner) ans Ende
     out.sort(function (a, b) { return (spaet(a) - spaet(b)) || (a.sort - b.sort); });
     return out;
@@ -439,7 +474,7 @@
     if (!seiten.length) return null;
     var t = themaOf(seiten[0]), fach = fachKey(seiten[0].fach);
     var thema = { id: lehrer ? t[0] : fach + "|" + t[0], titel: "Prüfung Teil 1: ohne Taschenrechner", ico: t[2] || "✏️", fach: fach, seiten: seiten };
-    thema.seiten.sort(function (a, b) { return ((ROLLE[a.art] || [3])[0] - (ROLLE[b.art] || [3])[0]) || ((+a.sort || 0) - (+b.sort || 0)); });
+    thema.seiten.sort(function (a, b) { return (rk(a) - rk(b)) || ((+a.sort || 0) - (+b.sort || 0)); });
     return thema;
   }
   /* KM-67b: Probeprüfung gehört unter Prüfungsvorbereitung, nicht als Kachel „Prüfungswissen“
@@ -474,10 +509,11 @@
   }
   function themaKarte(t) {
     var arten = {}; t.seiten.forEach(function (s) { arten[(ROLLE[s.art] || [3, "Weiteres"])[1]] = 1; });
-    return h("a", { class: "card glass themacard", href: "#", "data-thema": t.id, onclick: function (e) { e.preventDefault(); oeffneThema(t.id); } },
+    var kk = h("a", { class: "card glass themacard", href: "#", "data-thema": t.id, onclick: function (e) { e.preventDefault(); oeffneThema(t.id); } },
       h("div", { class: "ico " + t.fach, text: t.ico, "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: t.titel }), h("div", { class: "s", text: t.seiten.length + (t.seiten.length === 1 ? " Seite" : " Seiten") + " · " + Object.keys(arten).join(" · ") })),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
+    return window.KFMenue ? KFMenue.thema(kk, t.seiten.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); })) : kk;
   }
   /* Im geöffneten Thema nur Merkkarten verlinken (Prüfungsfit bleibt unter „Immer dabei“, keine Doppelung). */
   var EXTRA_THEMEN = { aehnlichkeit: 1, trigonometrie: 1, pythagoras: 1, koerper: 1, teil1: 1, quadratisch: 1 };
@@ -539,7 +575,7 @@
     return "";
   }
   function hatTeile(seiten) { return seiten.length > 1; }
-  function rolleNr(s) { return (ROLLE[s.art] || [3])[0]; }
+  function rolleNr(s) { return rk(s); }
   function teileListe(seiten) {
     var by = {}, out = [];
     seiten.forEach(function (s) { var n = teilName(s); if (!by[n]) { by[n] = { titel: n, unter: teilUnter(n), seiten: [], sort: 1e9 }; out.push(by[n]); } by[n].seiten.push(s); by[n].sort = Math.min(by[n].sort, +s.sort || 0); });
@@ -575,7 +611,7 @@
       if (tt) tt.textContent = name;
       if (ic && !ic.classList.contains("test")) ic.textContent = rolle === "Folien" ? "🎞️" : "🧠";
     }
-    return c;
+    deco(c, s, { teil: !!umbenennen }); return c;
   }
   function oeffneThema(id) {
     S.thema = id; render(); try { window.scrollTo(0, 0); } catch (e) {}
@@ -651,6 +687,9 @@
      Die Sichtbarkeit selbst kommt unverändert vom Server; hier wird nur sortiert. Gemerkt wird die zuletzt gewählte Stufe im NEUEN Schlüssel
      „kf_portal_stufe_v1“ ({u: benutzer, s: stufe}); bestehende Schlüssel bleiben unberührt. Lehrer-Schülersicht: gleiche Regel, nichts gespeichert. */
   var LS_STUFE = "kf_portal_stufe_v1";
+  /* KM-112: einheitliche Typ-Kennzeichnung (portal/kf-menue.js: Theorie / Selbstlernen / Lücken / Test) – nur Darstellung. */
+  function deco(c, s, o) { o = o || {}; o.ha = isHA(s); return window.KFMenue ? KFMenue.decorate(c, s, o) : c; }
+  function rk(s) { return window.KFMenue ? KFMenue.rank(s, { ha: isHA(s) }) : (ROLLE[s.art] || [3])[0]; }
   function stufeVon(k) { var m = /^(\d{1,2})/.exec(String(k || "")); return m ? +m[1] : 0; }
   function seitenStufen(all, eigene) {   // → { key: stufe }
     var g = stufeVon(eigene), ek = String(eigene || "").toLowerCase(), out = {}, offen = [], belegt = {};
@@ -699,6 +738,7 @@
     if (S.thema && !offen) S.thema = "";
     if (offen) {
       box.appendChild(h("div", { class: "thema-kopf" }, h("button", { class: "btn ghost small", text: "‹ Alle Themen", onclick: schliesseThema }), h("h2", { class: "thema-titel", text: offen.ico + " " + offen.titel })));
+      if (window.KFMenue) { var lgT = KFMenue.legende(offen.seiten.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); })); if (lgT) box.appendChild(lgT); }   // KM-112: Ablauf Theorie → Selbstlernen → …
       /* KM-66 (Paulius 01.12.2026): im geöffneten Thema der KF-Bot-Balken nur für das Fach dieses Themas (Startseite: gesamt). Nur Schüler. */
       if (S.sess && S.sess.rolle !== "lehrer" && !S.sv && window.KFStand && KFStand.mountFach) {
         var fachWrap = h("div", { id: "kfStandFach" }); box.appendChild(fachWrap);
@@ -719,6 +759,8 @@
       } else {
         box.appendChild(h("div", { class: "list" }, offen.seiten.map(function (s) { return teilKarte(s, false); })));   // genau eine Seite: Karte unverändert
       }
+      if (window.KFMenue) { KFMenue.teilHinweise(box); KFMenue.themenIcons(box); }   // KM-112 Runde 1
+      if (window.KFMenue) KFMenue.standNachUnten(box);   // KM-112: erst die Karten, dann der Fach-Fortschritt (auf dem Handy sonst unter dem Bildschirmrand)
       return box;
     }
     if (S.sess && S.sess.rolle !== "lehrer" && window.KFStand) {
@@ -738,6 +780,8 @@
     if (testsVor.length) box.appendChild(h("details", { class: "glass testkonto-vor" }, h("summary", { text: "Nur im Testkonto: noch nicht freigegebene Tests (" + testsVor.length + ")" }), h("div", { class: "list" }, testsVor.map(card))));
     if (xmSpiel.length) { box.appendChild(h("h2", { text: "🎄 Weihnachtsspiel" })); box.appendChild(h("div", { class: "list haupt" }, xmSpiel.map(function (s) { var c = card(s); try { c.style.border = "2px solid #c62828"; c.style.background = "linear-gradient(135deg,#fff5f5,#f1fbf3)"; var ic = c.querySelector(".ico"); if (ic) ic.textContent = "🎄"; } catch (e) {} return c; }))); }
     if (!all.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Für dich sind gerade keine Seiten freigeschaltet." })));
+    if (window.KFMenue) KFMenue.themenIcons(box);   // KM-112 Runde 1
+    if (window.KFMenue) KFMenue.legendeNachThemen(box, rest.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); }));
     return box;
   }
   /* Portal-Kopf: Start immer, Zurück eine Ebene (PWA ohne Browser-Chrom). history.back() hier nie – sonst about:blank. */
@@ -765,7 +809,7 @@
     S.thema = ""; S.lthema = ""; S.fthema = ""; S.sv = null;
     if (S.sess.rolle === "lehrer") {
       S.tab = "menue"; sfSet(""); fwSet(""); S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; S.dashDetail = "";
-      var n = { gym: 0, sek: 0 }; S.seiten.forEach(function (s) { n[formOfPage(s)]++; });
+      var n = { gym: 0, sek: 0 }; S.seiten.forEach(function (s) { formsOfPage(s).forEach(function (f) { n[f]++; }); });
       if (n.gym && !n.sek) sfSet("gym"); else if (n.sek && !n.gym) sfSet("sek");   // nur ein Bereich → nächste Ebene (Fachwahl bzw. einziges Fach)
     }
     render();
@@ -873,7 +917,7 @@
     var kids = [header()];
     if (S.offline) kids.push(h("div", { class: "banner", text: "Offline – Anzeige vom letzten Mal. Zum Öffnen der Seiten brauchst du Internet." }));
     if (S.sess.rolle === "lehrer" && S.sv) { kids.push.apply(kids, schuelersichtView()); app.replaceChildren.apply(app, kids); return; }
-    if (S.sess.rolle === "lehrer" && !S.schulform) kids.push(schulformWahl()); else if (S.sess.rolle === "lehrer") kids.push(teacherTabs()); else { var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null; if (antw) kids.push(antw); if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */ if (window.KFGami && KFGami.portalKarte) { try { kids.push(KFGami.portalKarte()); } catch (e) {} } /* KM-129: Wappen/XP (privat, nur eigene Daten) */ kids.push(stufenMenu(S.seiten.filter(kopSichtbar).filter(eigeneKlasse), S.sess.klasse, eigeneStufeGet, eigeneStufeSet)); }
+    if (S.sess.rolle === "lehrer" && !S.schulform) kids.push(schulformWahl()); else if (S.sess.rolle === "lehrer") kids.push(teacherTabs()); else { var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null; if (antw) kids.push(antw); if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */ if (window.KFGami && KFGami.portalKarte) { try { kids.push(KFGami.portalKarte()); } catch (e) {} } /* KM-129: Wappen/XP (privat, nur eigene Daten) */ if (window.KFAbenteuer && KFAbenteuer.portalLeiste) { try { kids.push(KFAbenteuer.portalLeiste()); } catch (e) {} } /* KM-129 Stufe 3: Abenteuer-Modus (privat, kein Polling) */ kids.push(stufenMenu(S.seiten.filter(kopSichtbar).filter(eigeneKlasse), S.sess.klasse, eigeneStufeGet, eigeneStufeSet)); }
     app.replaceChildren.apply(app, kids);
     maybe6bGrundlagenPopup();
   }
@@ -1003,6 +1047,7 @@
         info.push(h("button", { class: "btn ghost small", type: "button", text: "🕸️ Spinnennetz", onclick: function () { window.PortalLuecken._detail(h, k.benutzer); } })); }
     }
     out.push(h("details", { class: "glass sv-info", open: true }, h("summary", { text: "📊 Meine Vorbereitung (Lehrer-Info)" }), h("div", { class: "sv-kpis" }, info)));
+    if (window.KFAbenteuer && KFAbenteuer.portalLeiste) { try { out.push(KFAbenteuer.portalLeiste({ vorschau: true })); } catch (e) {} }
     out.push(stufenMenu(all, k.klasse, function () { return S.svStufe; }, function (n) { S.svStufe = n; }));
     return out;
   }
@@ -1060,7 +1105,7 @@
   function klasseSel(names, cur, onpick) { return wahlSel("Klasse", "wsel-kl", [["", "Alle Klassen"]].concat(names.map(function (k) { return [k, k]; })), cur || "", onpick); }
   function schulformWahl() {
     var n = { gym: 0, sek: 0 }, kl = { gym: {}, sek: {} };
-    S.seiten.forEach(function (s) { var f = formOfPage(s); n[f]++; (s.klassen || []).forEach(function (k) { if (k && k !== "*" && (isGymKl(k) ? "gym" : "sek") === f) kl[f][k] = 1; }); });
+    S.seiten.forEach(function (s) { formsOfPage(s).forEach(function (f) { n[f]++; (s.klassen || []).forEach(function (k) { if (k && k !== "*" && (isGymKl(k) ? "gym" : "sek") === f) kl[f][k] = 1; }); }); });
     var srt = function (o) { return Object.keys(o).sort(function (a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); }).join(", "); };
     var opt = function (f, ico, t) { return h("a", { class: "card glass sfw", href: "#", "data-sf": f, onclick: function (e) { e.preventDefault(); sfSet(f); fwSet(""); S.tab = "menue"; S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; render(); kopPruefen(); } },
       h("div", { class: "ico " + (f === "gym" ? "mathe" : "informatik"), text: ico, "aria-hidden": "true" }),
@@ -1070,9 +1115,10 @@
       h("p", { class: "note", text: "Die Auswahl gilt, bis du dich abmeldest oder den Tab schließt. Wechseln geht jederzeit oben über die Auswahlliste „Bereich“." }));
   }
 
-  function inForm(s) { return !S.schulform || formOfPage(s) === S.schulform; }
+  function inForm(s) { return !S.schulform || inFormOf(s, S.schulform); }
   /* ---------- Lehrer-Seiten: Bereich → Fach → Themen → Theorie/Folien, Missionen bzw. Selbstarbeit, Hausaufgaben, Tests (09.11.2026, t18u) ---------- */
   function rolleT(s) {
+    if (window.KFMenue) { var kt = KFMenue.typ(s, { ha: isHA(s) }); return [KFMenue.TY[kt].rank, KFMenue.kopfText(kt, fachWahlOf(s))]; }   // KM-112: gleiche Typen/Reihenfolge wie im Schülermenü
     if (s.art === "test") return [4, "📝 Tests (Schüler sehen sie nur nach Freigabe)"];
     if (isHA(s)) return [3, "🏠 Hausaufgaben"];
     if (s.art === "material" || s.art === "folien") return [0, "🎞️ Theorie & Folien"];
@@ -1101,12 +1147,13 @@
     var n = {}; t.seiten.forEach(function (s) { var r = rolleT(s); n[r[0]] = n[r[0]] || [r[1], 0]; n[r[0]][1]++; });
     var kl = {}; t.seiten.forEach(function (s) { (s.klassen || []).forEach(function (x) { if (isBereichKl(x)) kl[x] = 1; }); });
     var parts = Object.keys(n).sort().map(function (k) { var lab = n[k][0].replace(/^\S+\s/, "").replace(/\s*\(.*\)$/, ""); return n[k][1] + " " + lab; });
-    return h("a", { class: "card glass themacard", href: "#", "data-lthema": t.id, onclick: function (e) { e.preventDefault(); oeffneThemaT(t.id); } },
+    var kk = h("a", { class: "card glass themacard", href: "#", "data-lthema": t.id, onclick: function (e) { e.preventDefault(); oeffneThemaT(t.id); } },
       h("div", { class: "ico " + (S.fach === "informatik" ? "informatik" : S.fach === "mathe" ? "mathe" : "klasse"), text: t.ico, "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: t.titel }), h("div", { class: "s", text: parts.join(" · ") }),
         h("div", { class: "tags" }, Object.keys(kl).sort(function (a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); }).map(function (x) { return h("span", { class: "tag", text: x }); }),
           t.seiten.some(isHA) ? h("span", { class: "tag ha-badge", text: "🏠 HA" }) : null, t.seiten.some(function (s) { return s.art === "test"; }) ? h("span", { class: "tag test", text: "📝 Test" }) : null)),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
+    return window.KFMenue ? KFMenue.thema(kk, t.seiten.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); }), { zaehl: true }) : kk;
   }
   function teacherMenu() {
     var f = faecherForm(), keys = Object.keys(f);
@@ -1132,6 +1179,7 @@
       offen.seiten.forEach(function (s) { var r = rolleT(s)[1]; if (!grp[r]) { grp[r] = []; ord.push(r); } grp[r].push(s); });
       ord.forEach(function (r) { var items = grp[r]; if (/Hausaufgaben/.test(r)) items = haListe(items).map(function (x) { return x.s; });
         box.appendChild(h("h2", { class: "rolle", text: r })); box.appendChild(h("div", { class: "list" }, items.map(function (s) { return hm[s.key] ? haKarte(hm[s.key]) : card(s); }))); });
+      if (window.KFMenue) { KFMenue.koepfe(box); KFMenue.teilHinweise(box); KFMenue.themenIcons(box); }
       /* 29.11.2026: Merkkarten sind ein Werkzeug (Hauptmenü), nicht mehr im Thema wiederholt. */
       return box;
     }
@@ -1140,6 +1188,7 @@
     box.appendChild(h("h2", { text: "Themen · " + FWAHL[S.fach][0] + (S.klasse ? " · Klasse " + S.klasse : "") }));
     if (!themen.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Keine Seiten für diese Auswahl." })));
     else box.appendChild(h("div", { class: "list" }, themen.map(themaKarteT)));
+    if (window.KFMenue) KFMenue.themenIcons(box);   // KM-112 Runde 1
     box.appendChild(h("p", { class: "note", text: "Tests und Hausaufgaben stehen im jeweiligen Thema. Alle Hausaufgaben auf einen Blick: Tab „Hausaufgaben“; Tests freischalten: Tab „Freigaben“." }));
     return box;
   }
@@ -1873,6 +1922,8 @@
       lzBox,
       window.KFMotivLehrer && lzOk(d) && vU.sch.length ? KFMotivLehrer.box(h, d, vU, { titel: S.dashKlasse ? "Klasse " + S.dashKlasse : "", open: function (id) { openDetail(id); } }) : null,   // KM-50: Lernserien (nur Lehrkraft)
       window.KFGami && KFGami.lehrerLink && S.dashKlasse ? KFGami.lehrerLink(S.dashKlasse) : null,   // KM-129: Klassen-Wappen am Beamer (anonyme Summe)
+      S.sess && S.sess.rolle === "lehrer" ? h("a", { class: "btn small", id: "kbLink", target: "_blank", rel: "noopener", href: "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : ""), text: "📽️ Klassen-Beamer" + (S.dashKlasse ? " (" + S.dashKlasse + ")" : "") + " – live, ohne Namen", style: "display:inline-block;margin:0 0 8px 8px" }) : null,   // KM-135: zentrale Klassen-Beamer-Ansicht (nur Lehrkraft)
+      window.KFAbenteuer && KFAbenteuer.lehrerKnopf ? KFAbenteuer.lehrerKnopf() : null,   // KM-129 Stufe 3: Abenteuer-Vorschau (ohne Schuelerlogin)
       lzOk(d) && v.sch.length ? null : h("div", { class: "tiles" }, [[v.sch.length, "Schüler"], [week, "aktiv (7 Tage)"], [started, "mit Fortschritt"], [v.sch.length - started, "ohne Fortschritt"]].map(function (t) { return h("div", { class: "tile glass" }, h("b", { text: String(t[0]) }), h("span", { text: t[1] })); })),
       lzOk(d) && v.sch.length ? null : h("div", { class: "aklg", title: "Gezählt werden nur Minuten mit geöffneter Lernseite und Bedienung (Tippen/Scrollen) in der letzten Minute, nur bei Anmeldung im Portal." },
         h("span", { class: "akbar" }), h("span", { text: "Aktivität: Ø Minuten pro Tag, letzte 7 Tage, Ziel " + AK_ZIEL + " · ↑↓ Trend zu den 7 Tagen davor · x/7 aktive Tage" + (d.aktivMin && d.aktivMin.seit ? " · Messung seit " + akFmtDay(d.aktivMin.seit) : " · noch keine Daten") })),

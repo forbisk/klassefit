@@ -1,0 +1,19 @@
+/* Einheitliche KlasseFit Animationen & data-fx Figur-Hervorhebungen (17.12.2026) */
+:root{--kf-t:.45s;--kf-ease:cubic-bezier(.2,.8,.2,1)}
+.step{transition:opacity var(--kf-t) ease,transform var(--kf-t) var(--kf-ease),filter var(--kf-t) ease,box-shadow var(--kf-t) ease,background-color var(--kf-t) ease,color var(--kf-t) ease}
+svg .step:not(.visible){transform:none}
+[data-fx-ab],[data-fx-nur]{transition:opacity var(--kf-t) ease}
+[data-fx-hl]{transition:filter var(--kf-t) ease,background-color var(--kf-t) ease,box-shadow var(--kf-t) ease,opacity var(--kf-t) ease}
+html.fxjs [data-fx-ab]:not(.fx-on){opacity:0}
+[data-fx-nur]:not(.fx-on){opacity:0}
+.fx-hl{filter:drop-shadow(0 0 8px rgba(253,126,20,.92))}
+svg .fx-hl{filter:drop-shadow(0 0 7px rgba(232,89,12,.95))}
+/* Aktueller Klick-Schritt: kein gelber Hintergrund, kein Text-Pfeil vor Textkästen */
+.step.k9now{background:#fff;border-radius:12px;box-shadow:0 0 0 3px #fd7e14}
+.step.k9now::before{content:none!important}
+.figwrap.step.k9now,.ffig.step.k9now,.figbox.step.k9now,.step.k9now:has(>svg){background:none!important;box-shadow:none!important}
+table .fx-hl{filter:none;background:#fff4e6;box-shadow:inset 0 0 0 4px #fd7e14}
+body.no-anim .step,body.no-anim [data-fx-ab],body.no-anim [data-fx-nur],body.no-anim [data-fx-hl]{transition:none!important}
+@media (prefers-reduced-motion:reduce){.step,[data-fx-ab],[data-fx-nur],[data-fx-hl]{transition-duration:.01s!important}}
+
+.hint{background:#eff6ff;border-left-color:#3b82f6}

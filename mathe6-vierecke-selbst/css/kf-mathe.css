@@ -1,0 +1,111 @@
+/* KlasseFit Mathe-Design (KM-84, Vorschlag von Paulius am 07.12.2026 freigegeben) – Pilot: mathe8-kreise-selbst.
+   Gemeinsame Quelle: _lib/kf-mathe.css (Kopien per sync.py). Als LETZTES Stylesheet einbinden. Nur Optik: keine Logik, keine IDs/Klassen/Schlüssel verändert.
+   Palette: Marke #1FA34A (Logo), Text/Knopf #15803D, hell #6CC24A, weich #E8F8EC; Muss #15803D durchgezogen · Soll #1D4ED8 gestrichelt · Kann #7C3AED gepunktet;
+   Links #0A62C9; Fläche wie Portal (Mint #D9F3EE · Blau #DBE7FF · Lavendel #F1E4FF, Glas). Schriften bleiben Nunito + Fredoka.
+   WCAG: kleine Schrift nie in #1FA34A/#6CC24A auf Weiß (3,3 : 1 bzw. 2,2 : 1) – dafür #15803D (5,0 : 1). */
+:root{
+  --kfm-brand:#1FA34A;--kfm-brand-2:#6CC24A;--kfm-ink:#15803D;--kfm-soft:#E8F8EC;
+  --kfm-muss:#15803D;--kfm-soll:#1D4ED8;--kfm-kann:#7C3AED;--kfm-link:#0A62C9;--kfm-bad:#E11D48;--kfm-warn:#C2410C;
+  --kfm-tx:#0B1220;--kfm-mut:#475569;--kfm-line:rgba(15,23,42,.12);--kfm-glass:rgba(255,255,255,.66);--kfm-glass-b:rgba(255,255,255,.8);
+  --kfm-shadow:0 10px 30px rgba(15,23,42,.12);--kfm-logo:url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20512%20512%22%20width=%22512%22%20height=%22512%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22g%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%236CC24A%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%231FA34A%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width=%22512%22%20height=%22512%22%20rx=%22112%22%20fill=%22url(%23g)%22/%3E%3Cg%20fill=%22%23FFFFFF%22%3E%3Crect%20x=%2280%22%20y=%22115%22%20width=%2256%22%20height=%22300%22/%3E%3Cpolygon%20points=%22136,240%20228,115%20296,115%20136,318%22/%3E%3Cpolygon%20points=%22150,270%20186,240%20270,372%20270,415%20236,415%20136,312%20136,284%22/%3E%3Crect%20x=%22266%22%20y=%22235%22%20width=%2256%22%20height=%22180%22/%3E%3Crect%20x=%22266%22%20y=%22235%22%20width=%22168%22%20height=%2246%22/%3E%3Crect%20x=%22266%22%20y=%22304%22%20width=%22134%22%20height=%2242%22/%3E%3Crect%20x=%22286%22%20y=%22180%22%20width=%2240%22%20height=%2236%22/%3E%3Crect%20x=%22340%22%20y=%22146%22%20width=%2240%22%20height=%2270%22/%3E%3Crect%20x=%22394%22%20y=%22106%22%20width=%2240%22%20height=%22110%22/%3E%3C/g%3E%3C/svg%3E");
+  /* Variablen der Selbstarbeits-App (app.css) auf die neue Palette */
+  --pri:#15803D;--pk:#15803D;--tx:#0B1220;--mut:#475569;--ok:#15803D;--bad:#E11D48;--cb:rgba(15,23,42,.12);--sh:0 8px 24px rgba(15,23,42,.10);
+  --bg:#D9F3EE;--bg2:#DBE7FF;
+}
+html{background:#D9F3EE}
+body{color:var(--kfm-tx);background:radial-gradient(60vmax 60vmax at -15% -15%,rgba(52,211,184,.45),transparent 70%),radial-gradient(50vmax 50vmax at 115% 35%,rgba(110,168,255,.40),transparent 70%),radial-gradient(46vmax 46vmax at 15% 115%,rgba(197,155,255,.38),transparent 70%),linear-gradient(160deg,#D9F3EE,#DBE7FF 55%,#F1E4FF) fixed}
+a{color:var(--kfm-link)}
+/* ---- Kopf: Glas + Logo ---- */
+html body .top{background:var(--kfm-glass);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);color:var(--kfm-tx);border-radius:0;border-bottom:1px solid var(--kfm-glass-b);box-shadow:0 6px 22px rgba(15,23,42,.10)}
+html body .brand{position:relative;font-size:0;padding-left:52px;min-height:42px;justify-content:center;color:var(--kfm-tx)}
+html body .brand::before{content:"";position:absolute;left:0;top:50%;width:42px;height:42px;margin-top:-21px;border-radius:12px;background:var(--kfm-logo) center/cover no-repeat;box-shadow:0 4px 12px rgba(31,163,74,.35)}
+html body .brand b{font-size:1.15rem;color:var(--kfm-tx)}html body .brand small{font-size:.8rem;opacity:1;color:var(--kfm-mut);font-weight:700}
+html body .tstat span{background:var(--kfm-glass-b);border:1px solid var(--kfm-line);color:var(--kfm-tx);font-weight:700}
+html body .kfm-ring circle:first-child{stroke:#15803D;stroke-opacity:.22}html body .kfm-ring circle:nth-child(2){stroke:#15803D}
+@media (max-width:700px){html body .top{background:rgba(255,255,255,.93)}}
+/* Beamer-Eintrag im Menü (kf-beamer.js, nur Lehrkraft): grün statt Violett */
+html body #kfbNavLink{color:#15803D;font-weight:700}
+html body .warn.info{background:#E8F8EC;border-color:#86D39B;color:#14532D}
+/* ---- Karten ---- */
+.card,.task{background:rgba(255,255,255,.84);border:1px solid var(--kfm-line);box-shadow:var(--kfm-shadow)}
+.card.info{background:rgba(255,255,255,.78)}
+.ap-hero{background:var(--kfm-glass-b);border:1px solid var(--kfm-glass-b);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ap-hero .kick{color:var(--kfm-ink)}
+.chip{background:rgba(255,255,255,.84);border:1px solid var(--kfm-line)}
+a.card.thema.done{background:linear-gradient(180deg,var(--kfm-soft),#fff)}
+.task.solved{background:linear-gradient(180deg,var(--kfm-soft),#fff)}
+/* ---- Muss / Soll / Kann: Farbe UND Rahmenart (durchgezogen · gestrichelt · gepunktet) ---- */
+.task{border-width:2px;border-top-width:6px}
+.task.lv-muss{border-style:solid;border-color:var(--kfm-muss)}
+.task.lv-soll{border-style:dashed;border-color:var(--kfm-soll)}
+.task.lv-kann{border-style:dotted;border-color:var(--kfm-kann);border-width:3px;border-top-width:6px}
+.lvl.muss,.lv.muss{background:var(--kfm-muss)}.lvl.soll,.lv.soll{background:var(--kfm-soll)}.lvl.kann,.lv.kann{background:var(--kfm-kann)}
+.lvl.soll{outline:2px dashed var(--kfm-soll);outline-offset:2px}.lvl.kann{outline:2px dotted var(--kfm-kann);outline-offset:2px}
+.lvh{border-left-style:solid}.lvh.muss{border-color:var(--kfm-muss);color:var(--kfm-muss);border-left-style:solid}
+.lvh.soll{border-color:var(--kfm-soll);color:var(--kfm-soll);border-left-style:dashed}.lvh.kann{border-color:var(--kfm-kann);color:#6D28D9;border-left-style:dotted}
+/* ---- Knöpfe, Eingaben, Auswahl ---- */
+button,.btnlink,.lw-btn{background:var(--kfm-ink);color:#fff}
+html body .btnlink{background:var(--kfm-ink);box-shadow:0 4px 14px rgba(21,128,61,.30);font-weight:700}
+html body .btnlink.ghostlink{background:transparent;color:var(--kfm-tx);border:2px solid var(--kfm-line);box-shadow:none}
+.b-check,.b-self{background:var(--kfm-ink)}
+.ghost2{background:var(--kfm-glass-b);color:var(--kfm-tx);border:2px solid var(--kfm-line)}
+.fld input,.opt{background:#fff;border:2px solid var(--kfm-line);color:var(--kfm-tx)}
+.fld input:focus{outline:3px solid rgba(31,163,74,.35);border-color:var(--kfm-ink)}
+.opt.sel{background:var(--kfm-soft);border-color:var(--kfm-ink);color:var(--kfm-tx);box-shadow:inset 0 0 0 1px var(--kfm-ink)}
+button:focus-visible,a:focus-visible,.opt:focus-visible{outline:3px solid rgba(31,163,74,.55);outline-offset:2px}
+.fhint a,a.b-folie{color:var(--kfm-link)}
+.tip{background:#FEFCE8}.loes{background:#EAF1FF;border-color:#BFD3F8}
+.pill{background:var(--kfm-soft);border-color:#9AD9AE;color:var(--kfm-ink)}
+.fb.good,.okb{color:var(--kfm-ink)}
+/* ---- Fortschritt ---- */
+.pbar{background:rgba(15,23,42,.10)}.pbar i{background:linear-gradient(90deg,var(--kfm-brand-2),var(--kfm-brand))}
+.ring .rbg{stroke:rgba(15,23,42,.10)}
+#apg stop:first-child{stop-color:#6CC24A}#apg stop:last-child{stop-color:#1FA34A}
+html body .kf-st-bar i{background:linear-gradient(90deg,var(--kfm-brand-2),var(--kfm-brand))}
+html body .kf-st-open{background:var(--kfm-ink)}
+/* ---- Fußleiste ---- */
+.ap-nav{background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border-top:1px solid var(--kfm-glass-b)}
+.ap-nav a{color:var(--kfm-mut);font-weight:700}.ap-nav a.on{color:var(--kfm-ink);background:var(--kfm-soft)}
+.pager a{background:var(--kfm-glass-b);border-color:var(--kfm-line)}
+.rg:hover{background:rgba(31,163,74,.08)}
+::selection{background:rgba(31,163,74,.25)}
+
+/* ================= Lehrkraft-Übersicht (lehrer.html, Präfix lw-) ================= */
+.lw-kopf{position:relative;background:var(--kfm-glass-b);color:var(--kfm-tx);border:1px solid var(--kfm-glass-b);box-shadow:var(--kfm-shadow);padding-left:4.6rem;min-height:3.8rem;display:flex;flex-direction:column;justify-content:center;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.lw-kopf::before{content:"";position:absolute;left:1rem;top:50%;width:2.7rem;height:2.7rem;margin-top:-1.35rem;border-radius:.8rem;background:var(--kfm-logo) center/cover no-repeat;box-shadow:0 4px 12px rgba(31,163,74,.35)}
+.lw-kopf h1{color:var(--kfm-tx)}.lw-k{opacity:1;color:var(--kfm-mut)}
+.lw button.hell,.lw .lw-btn.hell{background:var(--kfm-glass-b);color:var(--kfm-tx);border:2px solid var(--kfm-line)}
+.lw-tip{color:var(--kfm-mut)}
+.lw-wrap{background:rgba(255,255,255,.88);border-color:var(--kfm-line)}
+.lw-tab th,.lw-tab tfoot td,.lw-tab th:first-child{background:var(--kfm-soft)}
+.lw-tab th small,.lw-tab td.zu{color:var(--kfm-mut)}
+.lw-tab th,.lw-tab td{border-bottom-color:var(--kfm-line)}
+.lw-tab td.c2{background:#C9F0D6;color:#0B5C2C}
+button:focus-visible,a:focus-visible{outline-color:rgba(31,163,74,.6)}
+
+/* ================= Beamer-Ansicht (beamer.html, Präfix kfb-): dunkel wie Portal-Dunkelmodus, Grün statt Lila ================= */
+body.kfb-body{--bg1:#04201D;--bg2:#0B1633;--pri:#15803D;--pk:#6CC24A;--ok:#4ADE80;--gelb:#FBBF24;--rot:#FB7185;--mut:#CFE0DA;--tx:#fff}
+body.kfb-body{background:radial-gradient(1100px 700px at 10% -10%,#0F5132,transparent 60%),radial-gradient(900px 600px at 100% 110%,rgba(110,168,255,.22),transparent 60%),linear-gradient(160deg,var(--bg1),var(--bg2));background-color:#0B1633;min-height:100vh}
+html:has(body.kfb-body){background:#0B1633}
+.kfb-titel{position:relative;padding-left:3.6rem;min-height:2.8rem}
+.kfb-titel::before{content:"";position:absolute;left:0;top:50%;width:2.8rem;height:2.8rem;margin-top:-1.4rem;border-radius:.8rem;background:var(--kfm-logo) center/cover no-repeat;box-shadow:0 4px 14px rgba(31,163,74,.45)}
+.kfb-bar i,.kfb-sec-bar .f{background:linear-gradient(90deg,#6CC24A,#1FA34A)}
+.kfb-tile{background:linear-gradient(to top,rgba(108,194,74,.85) var(--p),rgba(255,255,255,.11) var(--p))}
+.kfb-tile.a1,.kfb-leg .a1{border-color:#4ADE80;border-style:solid}
+.kfb-tile.a2,.kfb-leg .a2{border-color:#60A5FA;border-style:dashed}
+.kfb-tile.a3,.kfb-leg .a3{border-color:#A78BFA;border-style:dotted}
+.kfb-ton-k button{background:#15803D}
+.kfb-btn{background:#15803D}
+
+/* Kontrast (WCAG AA, Gemini-Prüfung KM-84): kleine Schrift auf Mint/Grün-Flächen dunkler */
+html body .fb.good,html body .okb,html body .lvh.muss,html body .sync.ok{color:#166534}
+html body a.kf-theorie{color:#0B5F58}
+html body .rp-flag{color:#64748B}html body .nzcard.leise{color:#5B6670}
+/* Beamer-Matrix: Niveau auch ohne Farbe lesbar – Buchstabe M / S / K in der Kachel, kräftigere Ränder */
+.kfb-tile{border-width:3px}
+.kfb-tile.a1::before,.kfb-tile.a2::before,.kfb-tile.a3::before{position:absolute;left:.3rem;top:.12rem;font:800 .8rem/1 "Nunito",system-ui,sans-serif;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.7);letter-spacing:.02em}
+.kfb-tile.a1::before{content:"M"}.kfb-tile.a2::before{content:"S"}.kfb-tile.a3::before{content:"K"}
+.kfb-viele .kfb-tile.a1::before,.kfb-viele .kfb-tile.a2::before,.kfb-viele .kfb-tile.a3::before{font-size:.72rem;left:.18rem;top:.06rem}
+.kfb-leg i.a1,.kfb-leg i.a2,.kfb-leg i.a3{width:1.3rem;height:1.3rem;display:inline-grid;place-items:center;vertical-align:-.3rem;font:800 .78rem/1 "Nunito",system-ui,sans-serif;color:#fff;border-width:3px}
+.kfb-leg i.a1::after{content:"M"}.kfb-leg i.a2::after{content:"S"}.kfb-leg i.a3::after{content:"K"}
+.kfb-tile.hang::after{width:.75rem;height:.75rem;background:#FBBF24;box-shadow:0 0 0 2px #000,0 0 0 4px #fff}

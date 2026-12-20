@@ -16,7 +16,26 @@ var AREAS = [
   { id: "pot",  name: "Potenzen", re: /potenz/i },
   { id: "qfk",  name: "Quadratische Funktionen", re: /qfunk|quadrat/i },
   { id: "koe",  name: "Körper", re: /\bk[89]skoe-/ },  /* 14.12.2026: Mathe 8/9 Sek (Prismen und Zylinder / Pyramide, Kegel, Kugel) */
-  { id: "stat", name: "Statistik", re: /statistik|haeufig/i }
+  { id: "stat", name: "Statistik", re: /statistik|haeufig/i },
+  { id: "erw", name: "Erwartungswert", re: null },
+  { id: "zgr", name: "Zufallsgrößen", re: null },
+  { id: "skp", name: "Skalar- und Vektorprodukt", re: null },
+  { id: "vek", name: "Vektoren", re: null },
+  { id: "exs", name: "Exponential und Sinus", re: null },
+  { id: "fkp", name: "Funktionen und Parameter", re: null },
+  { id: "vie", name: "Vierecke", re: null },
+  { id: "kon", name: "Konstruieren", re: null },
+  { id: "dri", name: "Dreiecke", re: null },
+  { id: "win", name: "Winkel", re: null },
+  { id: "mit", name: "Mittelwert", re: null },
+  { id: "pro", name: "Proportionalität", re: null },
+  { id: "gbr", name: "Gebrochene Zahlen", re: null },
+  { id: "bru", name: "Brüche", re: null },
+  { id: "fla", name: "Flächen und Körper", re: null },
+  { id: "geo", name: "Geometrie", re: null },
+  { id: "groe", name: "Größen", re: null },
+  { id: "teil", name: "Teilbarkeit", re: null },
+  { id: "nat", name: "Natürliche Zahlen", re: null }
 ];
 function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function jget(k) { try { return JSON.parse((root.localStorage && localStorage.getItem(k)) || "null"); } catch (e) { return null; } }
@@ -230,6 +249,42 @@ function guessPageArea(k) {
   if (/^k8szuf-/.test(k)) return "baum";
   if (/^k8spyt-/.test(k)) return "pyth";
   if (/^k8sfor-/.test(k)) return "term";
+  /* P9 Gym 10 */
+  if (/^g10fun-/.test(k)) return "fkp";
+  if (/^g10exp-/.test(k)) return "exs";
+  if (/^g10vek-/.test(k)) return "vek";
+  if (/^g10ska-/.test(k)) return "skp";
+  if (/^g10zuf-/.test(k)) return "zgr";
+  if (/^g10erw-/.test(k)) return "erw";
+  /* KlasseFit 5–10 */
+  if (/^k6bru-/.test(k)) return "bru";
+  if (/^k6rec-/.test(k)) return "gbr";
+  if (/^k6dre-/.test(k)) return "pro";
+  if (/^k6mit-/.test(k)) return "mit";
+  if (/^k6win-/.test(k)) return "win";
+  if (/^k6dri-/.test(k)) return "dri";
+  if (/^k6kon-/.test(k)) return "kon";
+  if (/^k6vie-/.test(k)) return "vie";
+  /* Mathe 5 Teil B (P2, 15.12.2026) */
+  if (/^k5geo-/.test(k)) return "geo";
+  if (/^k5fla-/.test(k)) return "fla";
+  if (/^k5glg-/.test(k)) return "term";
+  if (/^k5dat-/.test(k)) return "stat";
+  /* Mathe 5 Teil A (P1, 15.12.2026) */
+  if (/^k5zah-/.test(k)) return "nat";
+  if (/^k5rec-/.test(k)) return "nat";
+  if (/^k5tei-/.test(k)) return "teil";
+  if (/^k5gro-/.test(k)) return "groe";
+  /* KlasseFit 5–10 */
+  if (/^k7dat-/.test(k)) return "stat";
+  if (/^k7term-/.test(k)) return "term";
+  /* Mathe 7 Prozent/Zinsen (P1*, 15.12.2026) */
+  if (/^k7proz-/.test(k)) return "proz";
+  if (/^k7zins-/.test(k)) return "proz";
+  /* 8b-Vorlauf 16.12.2026 */
+  if (/^k8sgra-/.test(k)) return "fkt";
+  if (/^k8sger-/.test(k)) return "fkt";
+  if (/^k8spfk-/.test(k)) return "fkt";   /* 8b-Vorlauf: Probe-KA Lineare Funktionen */
   if (/gl8|gleich/.test(k)) return "term";
   if (/kr8|kreis/.test(k)) return "kreis";
   if (/kg5|komm/.test(k)) return "komm";

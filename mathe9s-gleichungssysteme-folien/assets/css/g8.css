@@ -68,11 +68,10 @@ html.kf-mobil .k9d{grid-template-columns:1fr}html.kf-mobil .k9pic{grid-column:1;
 .tasks.g8:not(.c2):not(.c3) .task-a .a{margin:0}
 .tasks.g8:not(.c2):not(.c3) .task-i{margin-bottom:22px}
 
-/* Klick-Schritte: aktueller Schritt hervorgehoben (k9demo.js setzt .k9now), Pfeil zeigt die neue Zeile */
-.step.k9now{background:#fef08a;border-radius:10px;box-shadow:0 0 0 4px #fde047;position:relative}
-.step.k9now::before{content:"➜";position:absolute;left:-1.15em;top:50%;transform:translateY(-50%);color:#ea580c;font-weight:900}
+/* Klick-Schritte: aktueller Schritt hervorgehoben (k9demo.js setzt 
+.step
 .g8 .wl{padding:2px 6px;margin:2px 0 2px 1.1em}.g8 .wres{margin:4px 0 2px 1.1em;padding:2px 6px}
-.bigline.step.k9now,.takeaway.step.k9now{background:#fef9c3}
+.bigline.step
 /* k9: Handy (390 px) – Aufgabe und Lösung untereinander, größere Schrift */
 html.kf-mobil #stage .tasks.g8 .task-a{display:block!important}
 html.kf-mobil #stage .tasks.g8 .task-a .a{margin-top:8px;padding-left:14px;border-left:4px solid #c7d2fe}

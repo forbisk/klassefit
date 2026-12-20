@@ -52,8 +52,9 @@ html.kf-mobil .schritte{font-size:30px}
 /* Klasse 9 Sek: Ausprobieren-Regler */
 .k9d{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px 36px;align-items:start}
 .k9ctl{display:flex;flex-direction:column;gap:18px}.k9s{display:flex;flex-direction:column;gap:6px;font-size:32px;font-weight:800;background:#fff;border-radius:18px;padding:12px 18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.k9ctl.k9c4{display:grid;grid-template-columns:1fr 1fr;gap:12px}.k9c4 .k9s{font-size:26px;padding:8px 14px}
 .k9s input{width:100%;height:34px;accent-color:#7c3aed}.k9s b{color:#7c3aed}
-.k9out{grid-column:1;display:flex;flex-direction:column;gap:10px}.k9o{font-size:32px;font-weight:800;background:#fef3c7;border-left:10px solid #f59e0b;border-radius:14px;padding:10px 18px}
+.k9out{grid-column:1;display:flex;flex-direction:column;gap:10px}.k9o{font-size:32px;font-weight:800;background:#fff;border-left:10px solid #7c3aed;border-radius:14px;padding:10px 18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .k9pic{grid-column:2;grid-row:1 / span 2}.k9g{width:100%;height:auto;max-height:560px;background:#fff;border-radius:18px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .k9bars{display:flex;flex-direction:column;gap:18px;background:#fff;border-radius:18px;padding:22px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
 .k9bar{display:grid;grid-template-columns:200px 1fr 190px;align-items:center;gap:14px;font-size:30px;font-weight:800}.k9bt{height:44px;background:#f1f5f9;border-radius:12px;overflow:hidden}.k9bt i{display:block;height:100%;border-radius:12px;transition:width .2s}
@@ -70,7 +71,7 @@ html.kf-mobil .k9d{grid-template-columns:1fr}html.kf-mobil .k9pic{grid-column:1;
 
 /* Klick-Schritte: aktueller Schritt hervorgehoben (k9demo.js setzt .k9now), Pfeil zeigt die neue Zeile */
 .step.k9now{background:#fef08a;border-radius:10px;box-shadow:0 0 0 4px #fde047;position:relative}
-.step.k9now::before{content:"➜";position:absolute;left:-1.15em;top:50%;transform:translateY(-50%);color:#ea580c;font-weight:900}
+.step.k9now::before{content:none}
 .g8 .wl{padding:2px 6px;margin:2px 0 2px 1.1em}.g8 .wres{margin:4px 0 2px 1.1em;padding:2px 6px}
 .bigline.step.k9now,.takeaway.step.k9now{background:#fef9c3}
 /* k9: Handy (390 px) – Aufgabe und Lösung untereinander, größere Schrift */
@@ -91,3 +92,109 @@ html.kf-mobil #stage .two.vier{grid-template-columns:repeat(2,1fr)!important}
 
 /* Klasse 8 Sek: Formeln in Kapitelzielen ohne zusaetzliche Haken */
 .goals span span::before,.goals span .tm::before{content:none!important;display:none!important}
+
+/* Schriftliche Division (Kl. 5): Quotientenziffern wachsen oben hinter „a : b =“ (je Klick eine Ziffer), Rechenzeilen darunter folgen derselben Ziffer */
+.gs .qp{transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+@media screen{html:not(.kf-mobil) .gs .qd:not(.visible)+.qp{opacity:0;transform:translateY(24px)}}
+.gs .qd.k9now{background:none;box-shadow:none;border-radius:0}.gs .qd.k9now::before{content:none}
+.step.k9now:has(.gdiv){background:none;box-shadow:none}.step.k9now:has(.gdiv)::before{content:none}
+/* Ausprobieren ohne Bild: Regler links, Ergebnisse rechts statt halbleerer Folie (Gemini Runde 2) */
+.k9np{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.k9np .k9out{grid-column:2;grid-row:1;align-self:start}.k9np .k9pic{display:none}
+html.kf-mobil .k9np{grid-template-columns:1fr}html.kf-mobil .k9np .k9out{grid-column:1;grid-row:auto}
+
+/* ===== 17.12.2026 Rückmeldung Paulius (mathe8s-koerper), gilt für alle Pakete ===== */
+/* Fahrplan (Folie 2): Emoji bekommt eigenen Platz oben rechts, Titel steht darunter – Bild berührt nie den Text */
+.roadmap .stop{height:auto;min-height:200px;padding-top:84px;justify-content:flex-start}
+.roadmap .stop .emoji{font-size:52px;top:14px;right:18px;line-height:1}
+.roadmap .stop b{margin-top:0}
+/* Figuren in Karten: Grafik passt sich der Kartenfläche an (keine Überlappung mehrerer Figuren), Abstand zum Text */
+html:not(.kf-mobil) .two>.card>.figwrap{position:relative;min-height:160px;margin:10px 0}
+html:not(.kf-mobil) .two>.card>.figwrap>svg{position:absolute;inset:0;width:100%!important;height:100%!important;max-height:none!important}
+.card>h3+.figwrap{margin-top:14px}.figwrap+.bigline,.figwrap+.merk,.figwrap+.takeaway{margin-top:18px}
+/* Aktueller Klick-Schritt: kein gelber Hintergrund mehr. Text: weiße Karte mit Akzentrand + Pfeil; Figuren: nie Hintergrund (sonst Überdeckung beim Wechsel) */
+.step.k9now{background:#fff;border-radius:12px;box-shadow:0 0 0 3px #fd7e14}
+.bigline.step.k9now,.takeaway.step.k9now{background:#fff}
+.figwrap.step.k9now,.ffig.step.k9now,.step.k9now:has(>svg){background:none!important;box-shadow:none!important}
+.figwrap.step.k9now::before,.ffig.step.k9now::before,.step.k9now:has(>svg)::before{content:none!important}
+.fxline.k9now,.bigline[data-fx]:not(.step){background:transparent}
+/* Klick-Schritt-Effekte in Figuren (k9demo.js „fx“) */
+[data-fx-ab],[data-fx-nur]{transition:opacity .45s ease}
+html.fxjs [data-fx-ab]:not(.fx-on){opacity:0}
+[data-fx-nur]:not(.fx-on){opacity:0}
+.fx-hl{filter:drop-shadow(0 0 6px rgba(253,126,20,.85))}
+/* Schritt-Zeilen neben einer Figur: aktueller Schritt fett mit Pfeil, frühere Schritte etwas leiser */
+.fxlist .bigline{font-size:34px;line-height:1.25;margin:6px 0 6px 1.1em;padding:4px 10px}
+.fxlist .bigline.step.visible:not(.k9now){color:#475569}
+.fxlist .bigline .nr{display:inline-grid;place-items:center;width:1.35em;height:1.35em;border-radius:50%;background:var(--accent);color:#fff;font-size:.8em;margin-right:.35em;vertical-align:.08em}
+.fxlist .bigline:not(.step)[data-fx]{box-shadow:none}
+html.kf-mobil .fxlist .bigline{font-size:30px}
+
+/* 17.12.2026: Skizzen auf Lösungsfolien (META fig_loesung) nie höher als die Aufgabenfolie – hohe Netze liefen sonst über */
+.slide .task-a .ffig svg{max-height:250px;width:auto;max-width:100%}
+/* 17.12.2026 (t472, Paulius): META fig_gross – Aufgaben- und Lösungsfiguren größer, Beschriftung aus der letzten Reihe lesbar */
+#stage .slide .task-i .ffig.fgross svg{height:330px!important;max-height:330px;width:auto;max-width:100%}
+#stage .slide .task-a .ffig.fgross svg{height:300px!important;max-height:300px;width:auto;max-width:100%}
+
+
+/* ===== 17.12.2026 (Paulius): EINHEITLICHE Animationen für ALLE Decks aus dieser Engine =====
+   Ein Takt für alles: --kf-t (Dauer) und --kf-ease (Kurve) – dieselben Werte wie der Folienwechsel in deck.css (.45 s, cubic-bezier(.2,.8,.2,1)).
+   Text-Schritte: einblenden + 24 px hochgleiten (deck.css). Figurteile (SVG-Schritte, data-fx-ab/-nur): nur einblenden, gleicher Takt.
+   Hervorhebung (data-fx-hl, aktueller Schritt k9now): sanft über denselben Takt, nie gelb. */
+:root{--kf-t:.45s;--kf-ease:cubic-bezier(.2,.8,.2,1)}
+.step{transition:opacity var(--kf-t) ease,transform var(--kf-t) var(--kf-ease),filter var(--kf-t) ease,box-shadow var(--kf-t) ease,background-color var(--kf-t) ease,color var(--kf-t) ease}
+svg .step:not(.visible){transform:none}
+[data-fx-ab],[data-fx-nur]{transition:opacity var(--kf-t) ease}
+[data-fx-hl]{transition:filter var(--kf-t) ease,background-color var(--kf-t) ease,box-shadow var(--kf-t) ease,opacity var(--kf-t) ease}
+.gs .qp{transition:opacity var(--kf-t) ease,transform var(--kf-t) var(--kf-ease)}
+.step.k9now::before{animation:kfpfeil var(--kf-t) var(--kf-ease)}
+@keyframes kfpfeil{from{opacity:0;margin-left:-10px}to{opacity:1;margin-left:0}}
+body.no-anim .step,body.no-anim [data-fx-ab],body.no-anim [data-fx-nur],body.no-anim [data-fx-hl]{transition:none!important}
+@media (prefers-reduced-motion:reduce){.step,[data-fx-ab],[data-fx-nur],[data-fx-hl]{transition-duration:.01s!important}.step.k9now::before{animation:none}}
+/* Ausprobieren-Ausgaben: weiße Karte mit Farbrand statt gelbem Kasten */
+.k9o{background:#fff;border-left-color:var(--accent,#7c3aed);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+/* Tabellen-Zelle im aktuellen Schritt: orange Rahmen, kein gelber Hintergrund */
+table .fx-hl{filter:none;background:#fff4e6;box-shadow:inset 0 0 0 4px #fd7e14}
+
+/* ===== 17.12.2026: Funktionen (mathe8s-funktionen) – große Koordinatensysteme, Wertetabellen, Rechenschritte ===== */
+.kos{display:block}
+.wtab{border-collapse:separate;border-spacing:0;margin:6px auto 10px;font:800 42px/1.1 var(--font-head,Fredoka),Nunito,sans-serif;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #1e3a8a}
+.wtab th,.wtab td{border-right:3px solid #1e3a8a;border-bottom:3px solid #1e3a8a;padding:10px 0;min-width:104px;text-align:center;background:#fff}
+.wtab tr>*:last-child{border-right:0}.wtab tr:last-child>*{border-bottom:0}
+.wtab th{background:#e7f5ff;color:#1864ab;min-width:86px}.wtab tr.yz th{background:#ebfbee;color:#2b8a3e}.wtab tr.qz th{background:#f3f0ff;color:#6741d9;font-size:34px}
+.wtab td .ov{display:grid}.wtab td .ov>*{grid-area:1/1}.wtab td .frag{color:#adb5bd}
+.calcbox{display:grid;margin-top:8px}.calcbox>div{grid-area:1/1}
+.calcbox .bigline{font-size:34px;margin:4px 0;padding:2px 10px}
+.calcbox .cap{font-size:26px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:.06em}
+.fxlist .bigline .lbl{display:inline-block;min-width:5.2em;color:#64748b;font-weight:800;font-size:.82em}
+.opc,.nw,.opc .tm,.nw .tm{white-space:nowrap!important}
+.fxlist .bigline .opc{font-size:.85em}
+.fxlist.eng .bigline{font-size:31px;margin:4px 0 4px 1.1em;padding:3px 10px}
+.c-m{color:#1971c2;font-weight:900}.c-n{color:#2f9e44;font-weight:900}.c-dx{color:#e8590c;font-weight:900}.c-dy{color:#7048e8;font-weight:900}.c-p{color:#c2255c;font-weight:900}
+.fxlist .bigline .fr{font-size:.95em;margin:0 .1em}
+.gleich-gross{font:800 64px/1.2 var(--font-head,Fredoka),Nunito,sans-serif;text-align:center;margin:10px 0 4px}
+/* Übungs-/Lösungsfolien: großes Koordinatensystem (Zahlen aus der letzten Reihe lesbar) */
+#stage .slide .task-i .ffig.fks svg{height:470px!important;max-height:470px;width:auto;max-width:100%}
+#stage .slide .task-a .ffig.fks svg{height:400px!important;max-height:400px;width:auto;max-width:100%}
+html.kf-mobil #stage .slide .ffig.fks svg{height:auto!important;max-height:none;width:100%}
+
+
+/* 17.12.2026: Folie „Proportional oder nicht?“ – zwei Wertetabellen mit Quotient + Auswertung passen sonst nicht in die Karte */
+.vt-klein .wtab{font-size:34px;margin:2px auto 6px}
+.vt-klein .wtab th,.vt-klein .wtab td{padding:5px 0;min-width:92px}
+.vt-klein .wtab tr.qz th{font-size:28px}
+.vt-klein .bigline[style]{margin:2px 0}
+
+/* ===== folien-qs.css – Qualitätsstandard-Nachschärfung aus der Gemini-Zweitprüfung P9 (17.12.2026), gilt für alle Pakete ===== */
+/* A.3 keine unnötigen Gelbflächen: Demo-Ausgaben und Beispiel-Heftblöcke neutral mit Akzentrand */
+.k9o{background:#f8fafc;border-left:10px solid #2563eb;color:#0f172a}
+.hb.ex{background:#f0f9ff;border-left:10px solid #38bdf8}
+/* Antwortoptionen: jede Option in einer eigenen Zeile (kein „A und B nebeneinander, C allein“) */
+.sopts{flex-direction:column;flex-wrap:nowrap;gap:6px}
+/* Lesbarkeit aus der letzten Reihe: Heft-/Übungs-Hinweise dunkler */
+.pa-side .phase{color:#334155}
+/* Formeln nie mitten im Term umbrechen; Fließtext darf silbentrennen */
+.nw,.tm{white-space:nowrap}
+.card p,.card li,.bigline{hyphens:auto;-webkit-hyphens:auto}
+html.kf-mobil .tm{white-space:normal}
+/* Wertetabellen auf Folien Beamer-groß */
+.slide table.wt{font-size:40px}

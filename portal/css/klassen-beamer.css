@@ -1,0 +1,39 @@
+/* KM-135 Zentrale Klassen-Beamer-Ansicht (Lehrerportal). Baut auf css/kf-beamer.css (Informatik-/Selbstarbeit-Beamer-Look) auf. */
+#kkl{display:grid;grid-template-rows:auto 1fr;gap:.7rem;min-height:100vh;padding:.8rem 1.2rem 1.6rem}
+.kkl-laden{font-size:1.4rem;color:#fff}
+.kkl-fuss{position:fixed;left:0;right:0;bottom:.15rem;margin:0;text-align:center;font-size:.7rem;color:#d8d2ffaa;pointer-events:none}
+.kkl-klassen{display:flex;flex-wrap:wrap;gap:.35rem}
+.kkl-klassen button{background:#ffffff1f;padding:.3rem .75rem;border-radius:99px;font-size:.95rem}
+.kkl-klassen button.an{background:var(--pk);box-shadow:0 0 0 3px #ffffff55}
+.kkl-haupt{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) minmax(0,1fr);gap:.8rem;min-height:0}
+.kkl-spalte{display:grid;gap:.8rem;min-height:0;align-content:start}
+.kkl-live{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.kkl-live .zahl{font:600 clamp(3.5rem,13vh,9rem)/1 "Fredoka","Nunito",sans-serif;color:#fff}
+.kkl-live .zahl b{color:var(--ok)}
+.kkl-live .txt{font-size:1.25rem;font-weight:800}
+.kkl-live .sub{color:var(--mut);font-size:.9rem;margin-top:.3rem}
+.kkl-live .bar{width:90%}
+.kkl-h{font-size:1.2rem;margin:0 0 .5rem;display:flex;align-items:center;gap:.4rem}
+.kkl-zeile{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.2rem .6rem;align-items:center;margin:.35rem 0 .55rem}
+.kkl-zeile .nm{font-weight:800;font-size:1.05rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.kkl-zeile .anz{font-weight:800;font-size:1.05rem;white-space:nowrap}
+.kkl-zeile .kfb-sec-bar,.kkl-zeile .kkl-bar{grid-column:1 / -1}
+.kkl-bar{height:1.05rem;border-radius:99px;background:#ffffff1f;overflow:hidden;border:1px solid var(--rand)}
+.kkl-bar i{display:block;height:100%;background:linear-gradient(90deg,#38bdf8,#a78bfa);border-radius:99px;transition:width .6s ease}
+.kkl-bar.f i{background:linear-gradient(90deg,#34d399,#a3e635)}
+.kkl-leer{color:var(--mut);font-size:1rem;margin:.4rem 0}
+.kkl-gate{max-width:40rem;margin:12vh auto;background:var(--karte);border:1px solid var(--rand);border-radius:20px;padding:1.5rem;color:#fff;font-size:1.1rem}
+.kkl-gate a{color:#fff}
+#kkl .kfb-cd-zeit, #kkl .cd{font:600 clamp(3rem,11vh,7rem)/1 "Fredoka","Nunito",sans-serif;text-align:center;font-variant-numeric:tabular-nums}
+#kkl .cd.knapp{color:var(--rot)}
+.kkl-cd-k button,.kkl-toene button{padding:.35rem .6rem;font-size:.9rem}
+.kkl-cd-k,.kkl-toene{display:flex;flex-wrap:wrap;gap:.35rem;justify-content:center}
+.kkl-ruhe-karte{text-align:center}
+.kkl-ruhe-karte .kfb-ruhe-btn{width:100%;font-size:1.35rem;padding:.8rem}
+.kkl-ruhe-karte p{margin:.4rem 0 0;color:var(--mut);font-size:.85rem}
+.kkl-ruhe-an #kkl{outline:.5rem solid var(--rot);outline-offset:-.5rem}
+@media (max-width:1000px){.kkl-haupt{grid-template-columns:1fr 1fr}.kkl-live{grid-column:1 / -1}}
+@media (max-width:640px){.kkl-haupt{grid-template-columns:1fr}.kkl-zeile .nm{white-space:normal}}
+.kkl-unter{font-weight:400;color:var(--mut)}.kkl-unter::before{content:"· "}
+@media (max-width:1000px){.kkl-fuss{position:static;padding:.4rem 1rem 1rem}}
+@media (max-width:640px){.kkl-h{flex-wrap:wrap}.kkl-unter{flex-basis:100%;font-size:.85rem}.kkl-unter::before{content:""}}

@@ -1,0 +1,128 @@
+/* KM-112: einheitliches Menü (Theorie / Selbstlernen / Meine Lücken / Test …). Farbe + Symbol + Beschriftung; Kontrast AA (Text ≥ 4,5:1).
+   Quelle der Farben: --kc Balken/Rand, --kb Hintergrund Tag/Chip, --kt Text darauf, --kg Symbol-Kachel. */
+.kfm-theorie{--kc:#1d4ed8;--kb:#dbeafe;--kt:#1e3a8a;--kg:linear-gradient(145deg,#3b82f6,#1d4ed8)}
+.kfm-selbst{--kc:#15803d;--kb:#dcfce7;--kt:#14532d;--kg:linear-gradient(145deg,#22c55e,#15803d)}
+.kfm-mission{--kc:#0e7490;--kb:#cffafe;--kt:#164e63;--kg:linear-gradient(145deg,#06b6d4,#0e7490)}
+.kfm-karten{--kc:#be185d;--kb:#fce7f3;--kt:#831843;--kg:linear-gradient(145deg,#ec4899,#be185d)}
+.kfm-luecken{--kc:#c2410c;--kb:#ffedd5;--kt:#7c2d12;--kg:linear-gradient(145deg,#fb923c,#c2410c)}
+.kfm-neuezahlen{--kc:#a16207;--kb:#fef3c7;--kt:#713f12;--kg:linear-gradient(145deg,#f59e0b,#b45309)}
+.kfm-ha{--kc:#475569;--kb:#e2e8f0;--kt:#1e293b;--kg:linear-gradient(145deg,#64748b,#334155)}
+.kfm-test{--kc:#6d28d9;--kb:#ede9fe;--kt:#4c1d95;--kg:linear-gradient(145deg,#8b5cf6,#6d28d9)}
+.kfm-pruefung{--kc:#b91c1c;--kb:#fee2e2;--kt:#7f1d1d;--kg:linear-gradient(145deg,#ef4444,#b91c1c)}
+.kfm-werkzeug,.kfm-sonst{--kc:#64748b;--kb:#f1f5f9;--kt:#1e293b;--kg:linear-gradient(145deg,#94a3b8,#64748b)}
+@media (prefers-color-scheme:dark){
+.kfm-theorie{--kc:#60a5fa;--kb:#1e3a8a;--kt:#dbeafe}.kfm-selbst{--kc:#4ade80;--kb:#14532d;--kt:#dcfce7}.kfm-mission{--kc:#22d3ee;--kb:#164e63;--kt:#cffafe}
+.kfm-karten{--kc:#f472b6;--kb:#831843;--kt:#fce7f3}.kfm-luecken{--kc:#fb923c;--kb:#7c2d12;--kt:#ffedd5}.kfm-neuezahlen{--kc:#fbbf24;--kb:#713f12;--kt:#fef3c7}
+.kfm-ha{--kc:#94a3b8;--kb:#334155;--kt:#e2e8f0}.kfm-test{--kc:#a78bfa;--kb:#4c1d95;--kt:#ede9fe}.kfm-pruefung{--kc:#f87171;--kb:#7f1d1d;--kt:#fee2e2}
+.kfm-werkzeug,.kfm-sonst{--kc:#94a3b8;--kb:#1e293b;--kt:#e2e8f0}}
+/* Karte: Farbbalken links + Symbol-Kachel in der Typfarbe */
+.card.kfm{border-left:6px solid var(--kc);min-height:68px}
+.card.kfm .ico{background:var(--kg)}
+.kfm-tag{background:var(--kb);color:var(--kt);border:1px solid var(--kc);font-size:12px;font-weight:800;padding:2px 9px;line-height:1.35;white-space:nowrap}
+.kfm-ic{font-size:1em}
+/* Ablauf-Zeile und Typ-Chips */
+.kfm-legende{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:10px 4px 6px}
+.kfm-legende-t{font-size:13px;font-weight:700;color:var(--ink2)}
+.kfm-folge{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 4px;margin:0;padding:0}
+.kfm-chip{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;line-height:1.3;padding:3px 10px;border-radius:99px;background:var(--kb);color:var(--kt);border:1px solid var(--kc);white-space:nowrap}
+.kfm-pfeil{font-weight:900;color:var(--ink2);padding:0 1px}
+.kfm-folge .kfm-chip{margin-right:0}
+.kfm-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.kfm-chips .kfm-chip{font-size:12px;padding:2px 9px}
+.card .s:has(.kfm-chips){color:var(--ink2)}
+/* Lehrer: Überschriften je Typ im Thema */
+.lmenu h2.kfm-kopf{display:flex;align-items:center;gap:8px;color:var(--kt);background:var(--kb);border:1px solid var(--kc);border-left-width:6px;border-radius:12px;padding:8px 12px;text-transform:none;letter-spacing:0;font-size:16px;margin:18px 4px 8px}
+/* Kleine antippbare Lehrer-Etiketten in Karten (Beamer-Ansicht, normal öffnen): auf Touch-Geräten 44 px hoch */
+@media (pointer:coarse){.card .tag[role=link]{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;font-size:13px}}
+@media (max-width:420px){.kfm-legende{margin:8px 2px 4px}.kfm-folge{gap:6px 2px}.kfm-chip{padding:3px 9px}}
+@media print{.kfm-legende{display:none}}
+
+/* ---- Runde 1 (Gemini) ---- */
+/* Ablauf-Zeile: flache Textfolge statt Pillen, damit sie nicht wie Knöpfe wirkt */
+.kfm-folge .kfm-chip{background:none;border:0;padding:0 2px;border-radius:0;font-weight:800}
+.kfm-legende{cursor:default}
+/* Themen-Kacheln: einheitlicher neutraler linker Rand (auch Kacheln mit mehreren Typen) */
+.themacard{border-left:6px solid #94a3b8}
+@media (prefers-color-scheme:dark){.themacard{border-left-color:#64748b}}
+/* Ältere Fassung: gedämpft, gestrichelter Rand, eigenes Etikett */
+.card.kfm-aelter{border-left-style:dashed;opacity:.92}
+.kfm-alt-tag{background:#f1f5f9;color:#334155;border:1px dashed #64748b;font-size:12px;font-weight:800}
+@media (prefers-color-scheme:dark){.kfm-alt-tag{background:#1e293b;color:#e2e8f0;border-color:#94a3b8}}
+.kfm-teilhinweis{margin:-2px 6px 8px;font-size:13px;line-height:1.4;color:var(--ink2);font-weight:600}
+
+/* ---- Kopfzeile und Lehrer-Tabs (Hinweis aus KM-109): Tippflächen mindestens 44 px; Tabs bei 390 px umbrechen statt abschneiden ---- */
+.top .navrow .btn, .top .acts .btn, .top .acts button, .thema-kopf .btn{min-height:44px}
+.top .acts button{min-width:44px}
+@media (max-width:560px){
+  .tabs{flex-wrap:wrap;overflow-x:visible}
+  .tabs button{min-height:44px;flex:0 1 auto}
+  .tabs-wrap::after{display:none}
+  .tabs.mehr{-webkit-mask-image:none;mask-image:none}
+}
+
+/* ---- Runde 2 (Gemini) ---- */
+/* Linker Rand: ALLE Themen-Kacheln neutral. Ein-Typ-Themen tragen zusätzlich .card.kfm (höhere Spezifität) und blieben sonst farbig. */
+.card.themacard, .card.themacard.kfm, .card.kfm-einzelthema{border-left:6px solid #94a3b8}
+@media (prefers-color-scheme:dark){.card.themacard, .card.themacard.kfm, .card.kfm-einzelthema{border-left-color:#64748b}}
+/* Themen-Symbol: helle Kachel statt Fach-Verlauf, damit auch blasse Emojis (z. B. ⚖️) erkennbar sind */
+.themacard .ico, .kfm-einzelthema .ico{background:#f1f5f9;box-shadow:inset 0 0 0 1px #cbd5e1}
+@media (prefers-color-scheme:dark){.themacard .ico, .kfm-einzelthema .ico{background:#e2e8f0;box-shadow:inset 0 0 0 1px #94a3b8}}
+/* „‹ Alle Themen“ und Titel: Titel immer in eigener Zeile (einheitlicher Umbruch) */
+.thema-kopf .thema-titel{flex:1 0 100%}
+/* Lehrer-Tabs bei 390 px: kompakte Pillen mit Rahmen, kleinere Abstände, 3 je Reihe */
+@media (max-width:560px){
+  .tabs{gap:4px;padding:4px}
+  .tabs button{flex:1 1 calc(33.333% - 4px);min-width:0;padding:8px 4px;font-size:13px;border:1px solid #94a3b8;background:rgba(255,255,255,.55);border-radius:12px;white-space:normal;line-height:1.2}
+  .tabs button[aria-selected=true]{border-color:var(--acc)}
+}
+@media (max-width:560px) and (prefers-color-scheme:dark){
+  .tabs button{border-color:#64748b;background:rgba(30,41,59,.7)}
+  .tabs button[aria-selected=true]{border-color:var(--acc)}
+}
+/* Dunkelmodus: „Mein Stand“-Karten (Startseite, Thema), Balken, Fachschalter, Dialog. !important, weil kf-stand.js sein Stylesheet nachträglich ans Ende von <head> hängt. */
+@media (prefers-color-scheme:dark){
+  .kf-st-card, .kf-st-sheet, .kf-st-prep, .kf-st-teacher{background:rgba(30,41,59,.92) !important;border-color:rgba(148,163,184,.35) !important;color:#e2e8f0 !important}
+  .kf-st-card .kf-st-wegh, .kf-st-cardtxt h2, .kf-st-head h2{color:#f1f5f9 !important}
+  .kf-st-meta, .kf-st-zline, .kf-st-card-weg .kf-st-zeit, .kf-st-fachcard .kf-st-meta{color:#cbd5e1 !important}
+  .kf-st-kw, .kf-st-rn small{color:#94a3b8 !important}
+  .kf-st-weg, .kf-st-weg .thway{background:#0f172a !important;color:#e2e8f0 !important}
+  .kf-st-weg .thway-track, .kf-st-bar{background:#334155 !important}
+  .kf-st-wegf{background:#0f172a !important;color:#e2e8f0 !important;border-color:#64748b !important}
+  .kf-st-wegf:hover{background:#1e293b !important}
+  .kf-st-wegf.on{background:#15803d !important;border-color:#15803d !important;color:#fff !important}
+  .kf-st-chg, .kf-st-goal, .kf-st-x{background:#334155 !important;color:#f1f5f9 !important}
+  .kf-st-row, .kf-st-teacher .kf-st-trow{border-top-color:#334155 !important}
+  .kf-st-am{background:#0f172a !important;color:#e2e8f0 !important;border-color:#64748b !important}
+  .kf-st-am.kann.on{background:#14532d !important;border-color:#4ade80 !important;color:#dcfce7 !important}
+  .kf-st-am.unsicher.on{background:#713f12 !important;border-color:#fbbf24 !important;color:#fef3c7 !important}
+  .kf-st-am.nicht.on{background:#7f1d1d !important;border-color:#f87171 !important;color:#fee2e2 !important}
+  .kf-st-prep{background:#0f172a !important}
+}
+@media (prefers-color-scheme:dark){
+  .kf-st-gauge text[fill="#212529"]{fill:#f1f5f9 !important}
+  .kf-st-gauge text[fill="#6c757d"]{fill:#cbd5e1 !important}
+  .kf-st-gauge path[stroke="#e9ecef"]{stroke:#334155 !important}
+  .kf-st-weg .thway-pct:not(.r):not(.y):not(.g){background:#475569 !important;color:#fff !important}
+}
+@media (prefers-color-scheme:dark){ .kf-st-weg .thway-mk span{color:#cbd5e1 !important} }
+
+/* ---- Runde 3 (Gemini, KANN): reine Layout-Nachbesserung ---- */
+/* Lehrer-Tabs auf allen Breiten: umbrechen statt horizontal scrollen, alle Tabs sichtbar */
+.tabs{flex-wrap:wrap;overflow-x:visible}
+.tabs-wrap::after{display:none}
+.tabs.mehr{-webkit-mask-image:none;mask-image:none}
+@media (min-width:561px){
+  .tabs{gap:5px}
+  .tabs button{border:1px solid #94a3b8;background:rgba(255,255,255,.55);border-radius:12px}
+  .tabs button[aria-selected=true]{border-color:var(--acc)}
+}
+@media (min-width:561px) and (prefers-color-scheme:dark){
+  .tabs button{border-color:#64748b;background:rgba(30,41,59,.7)}
+  .tabs button[aria-selected=true]{border-color:var(--acc)}
+}
+@media (prefers-color-scheme:dark){
+  /* Legende/Ablauf-Zeile: „Theorie“ im Dunkelmodus noch heller */
+  .kfm-legende .kfm-chip.kfm-theorie{color:#eff6ff}
+  /* Dialog „Mein Stand“: voll deckend, nichts scheint durch */
+  .kf-st-sheet{background:#1e293b !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+}

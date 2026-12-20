@@ -1,0 +1,32 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (8s_formeln_2b_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:16.111
+Aufgabe 2b: Taxi-Formel P = 4,5 + 1,8 · x nach x umstellen. Ziel: x soll allein stehen.
+
+2
+00:00:17.961 --> 00:00:33.060
+Idee: Wie bei einer Waage bleiben beide Seiten gleich, wenn wir auf beiden Seiten das Gegenteil rechnen.
+
+3
+00:00:34.910 --> 00:00:55.677
+Schritt 1: | − 4,5 auf beiden Seiten → P − 4,5 = 1,8 · x.
+
+4
+00:00:57.527 --> 00:01:09.517
+Denkpause: x wird noch mit 1,8 malgenommen — was ist der nächste Rechenschritt auf beiden Seiten?
+
+5
+00:01:14.017 --> 00:01:30.318
+Schritt 2: | : 1,8 → (P − 4,5) : 1,8 = x. Wichtig: Klammer um P − 4,5 setzen!
+
+6
+00:01:32.168 --> 00:01:45.725
+Ergebnis: x = (P − 4,5) : 1,8.
+
+7
+00:01:47.575 --> 00:02:12.209
+Probe (P = 22,5 €): x = (22,5 − 4,5) : 1,8 = 10 km. Rückprobe: 4,5 + 1,8 · 10 = 22,5 € ✓.
+

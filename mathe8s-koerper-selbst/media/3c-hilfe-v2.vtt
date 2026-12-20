@@ -1,0 +1,32 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (8s_koerper_3c_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:17.704
+Aufgabe 3c: Dose mit d = 8 cm und h = 12 cm. Gesucht ist die Etikett-Fläche (Mantel M).
+
+2
+00:00:19.554 --> 00:00:42.490
+Idee: Das abgewickelte Etikett ist ein Rechteck — Höhe h = 12 cm, Breite = Kreisumfang u.
+
+3
+00:00:44.340 --> 00:00:59.987
+Denkpause: Gegeben ist d = 8 cm (nicht r). Wie lautet die Formel für den Umfang u?
+
+4
+00:01:04.487 --> 00:01:20.788
+Schritt 1: u = π · d = π · 8 ≈ 25,13 cm (erst ganz am Ende runden!).
+
+5
+00:01:22.638 --> 00:01:36.848
+Prüfpause: Rechne M = π · 8 · 12 selbst aus und runde auf eine Nachkommastelle!
+
+6
+00:01:41.348 --> 00:01:56.996
+Ergebnis: M = π · 8 · 12 ≈ 301,59 → gerundet M ≈ 301,6 cm².
+
+7
+00:01:58.846 --> 00:02:18.568
+Überschlag: 3 · 8 · 12 = 288 cm²; da π ≈ 3,14 etwas größer ist, passt 301,6 cm² ✓.
+

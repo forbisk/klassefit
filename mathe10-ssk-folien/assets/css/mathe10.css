@@ -48,7 +48,7 @@
 .kernmark,.auswahl{display:none}html.lehrer .kernmark{display:inline}html.lehrer .auswahl{display:inline-block}
 .auswahl{font:700 .42em/1 var(--font);background:#e9ecef;color:#6c757d;border-radius:99px;padding:.25em .7em;vertical-align:middle;margin-left:.4em}
 .kernbadge{font:700 .5em/1 var(--font);background:#fff3bf;color:#7a5b00;border-radius:99px;padding:.25em .7em;vertical-align:middle}
-.zeit .kern td{background:#fff9db}
+.zeit .kern td{background:#eef2ff}
 
 html.lehrer::after{content:'Lehrermodus (L)';position:fixed;left:10px;top:8px;z-index:9999;font:700 13px system-ui;background:#fff3bf;color:#7a5b00;border-radius:99px;padding:2px 10px;opacity:.85;pointer-events:none}
 .teachernote h3{color:#7a5b00}

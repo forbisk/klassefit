@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.563
+Gegeben: K = 3600 €, p = 5 %, Laufzeit t = 60 Tage.
+
+00:00:05.563 --> 00:00:12.434
+Der Zinssatz gilt für 1 Jahr; das Bank-Jahr hat genau 360 Tage.
+
+00:00:13.634 --> 00:00:20.023
+Schritt 1: Jahreszinsen berechnen.
+
+00:00:20.023 --> 00:00:26.035
+Jahreszinsen = (3600 · 5) : 100.
+
+00:00:26.035 --> 00:00:30.169
+Jahreszinsen = 36 · 5.
+
+00:00:30.169 --> 00:00:34.114
+Jahreszinsen = 180 €.
+
+00:00:35.314 --> 00:00:42.799
+Schritt 2: Anteil am Bank-Jahr bestimmen.
+
+00:00:42.799 --> 00:00:51.014
+60 von 360 Tagen sind genau 1/6 eines Jahres.
+
+00:00:52.214 --> 00:00:55.223
+Schritt 3: Tageszinsen ausrechnen.
+
+00:00:55.223 --> 00:00:58.585
+Zinsen für 60 Tage = 180 € · 60 : 360.
+
+00:00:58.585 --> 00:01:01.329
+Zinsen für 60 Tage = 180 € : 6.
+
+00:01:01.329 --> 00:01:03.629
+Zinsen für 60 Tage = 30 €.
+
+00:01:04.829 --> 00:01:10.430
+Ergebnis: Nach 60 Tagen gibt es 30 € Zinsen.
+
+00:01:10.430 --> 00:01:17.812
+Merke: Erst Jahreszinsen, dann mal Tage geteilt durch 360.

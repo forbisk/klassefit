@@ -101,3 +101,5 @@ input.err{border-color:var(--bad);background:var(--bad-l)}
 .formel .fr{font-size:.95em}
 .task::after{content:"";display:block;clear:both}
 @media (max-width:600px){.formel{float:none;max-width:none;margin:.2rem 0 .6rem;display:block}}
+
+@media(max-width:640px){.statusbar{position:static;margin:0 0 .8rem;}}

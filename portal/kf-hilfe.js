@@ -12,7 +12,7 @@
     "mathe8g-funktionen-selbst", "mathe9g-qfunktionen-selbst", "mathe8-gleichungen-ha", "informatik67-daten-missionen", "mathe8-kreise-selbst", "mathe9g-potenzen-selbst",
     "mathe9s-potenzen-selbst", "mathe9s-gleichungssysteme-selbst", "mathe9s-wachstum-selbst", "mathe9s-koerper-selbst", "mathe9s-daten-selbst",
 
-    "mathe8s-formeln-selbst", "mathe8s-funktionen-selbst", "mathe8s-koerper-selbst", "mathe8s-zufall-selbst", "mathe8s-pythagoras-selbst"];
+    "mathe8s-formeln-selbst", "mathe8s-funktionen-selbst", "mathe8s-koerper-selbst", "mathe8s-zufall-selbst", "mathe10g-erwartungswert-selbst", "mathe10g-zufallsgroessen-selbst", "mathe10g-skalarprodukt-selbst", "mathe10g-vektoren-selbst", "mathe10g-exponential-selbst", "mathe10g-funktionen-selbst", "mathe6-vierecke-selbst", "mathe6-konstruktion-selbst", "mathe6-dreiecke-selbst", "mathe6-winkel-selbst", "mathe6-mittelwert-selbst", "mathe6-dreisatz-selbst", "mathe6-rechnen-selbst", "mathe6-brueche-selbst", "mathe5-daten-selbst", "mathe5-gleichungen-selbst", "mathe5-flaechen-selbst", "mathe5-geometrie-selbst", "mathe5-groessen-selbst", "mathe5-teilbarkeit-selbst", "mathe5-rechnen-selbst", "mathe5-zahlen-selbst", "mathe7-zinsen-selbst", "mathe7-prozent-selbst", "mathe8s-pythagoras-selbst", "mathe7-terme-selbst", "mathe7-daten-selbst", "mathe8s-geraden-selbst", "mathe8s-graphen-selbst"];
   /* Seiten, auf denen ein Tipp auch NACH dem Richtig noch die Stufe h erhöht (Altdaten: Zeitpunkt unbekannt) */
   var HNACH = /-berichtigung$|^mathe7-selbstarbeit$|^mathe7-begabte$/;
   var ST = {
