@@ -534,25 +534,33 @@
   animation: kfabPulse 2.2s ease-out infinite;
 }
 
-/* Begleiter aus Stufe 1 auf der aktuellen Station */
+/* Begleiter aus Stufe 1 auf der aktuellen Station (Stufe 4: kollisionsfreie Ausweich-Positionen) */
 .kfab-begleiter {
   position: absolute;
-  left: 50%;
-  bottom: calc(100% + 4px);
-  transform: translate3d(-50%, 0, 0);
-  width: 44px;
-  height: 44px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background: #0f172a;
-  border: 2.5px solid #fef08a;
-  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.72);
+  border: 2px solid #fef08a;
+  box-shadow: 0 6px 16px rgba(2, 6, 23, 0.78);
   pointer-events: none;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
   will-change: transform;
-  animation: kfabBob 3.2s ease-in-out infinite;
+  animation: kfabBobLocal 3.2s ease-in-out infinite;
+  z-index: 3;
+}
+.kfab-begleiter[data-pos="br"] { left: calc(100% + 3px); top: calc(100% - 6px); }
+.kfab-begleiter[data-pos="bl"] { right: calc(100% + 3px); top: calc(100% - 6px); }
+.kfab-begleiter[data-pos="tr"] { left: calc(100% + 3px); bottom: calc(100% - 6px); }
+.kfab-begleiter[data-pos="tl"] { right: calc(100% + 3px); bottom: calc(100% - 6px); }
+.kfab-begleiter[data-pos="r"]  { left: calc(100% + 5px); top: 2px; }
+.kfab-begleiter[data-pos="l"]  { right: calc(100% + 5px); top: 2px; }
+@keyframes kfabBobLocal {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50% { transform: translate3d(0, -4px, 0); }
 }
 .kfab-begleiter img {
   width: 100%;
@@ -848,3 +856,469 @@
   .kfab-tab { flex: 0 0 auto; white-space: nowrap; }
   .kfab-tab-bald .kfab-tab-badge { display: none; }
 }
+
+
+/* ========== Stufe 4 (21.12.2026): Echter Modus-Umschalter, Eingebettete Portal-Ansicht, Stations-Zoom & Aufgaben ========== */
+
+/* Modus-Umschalter oben im Portal (Abenteuer <-> Akademiker) */
+.kfab-modebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  flex-wrap: wrap;
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16);
+  color: #f8fafc;
+}
+.kfab-modebar-grp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 12px;
+  background: rgba(30, 41, 59, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+}
+.kfab-modebtn {
+  appearance: none;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 14px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  color: #cbd5e1;
+  background: transparent;
+  cursor: pointer;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.16s ease, color 0.16s ease;
+}
+.kfab-modebtn:hover { color: #ffffff; background: rgba(255, 255, 255, 0.08); }
+.kfab-modebtn[aria-selected="true"] {
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.35);
+}
+.kfab-modebtn[data-kfab-mode="akademiker"][aria-selected="true"] {
+  background: #f8fafc;
+  color: #0f172a;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.25);
+}
+.kfab-modebtn:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+.kfab-modebar-hint {
+  font-size: 13px;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+/* Eingebettete Hauptansicht direkt im Portal (kein Modal-Zwang) */
+.kfab-portal-view {
+  margin: 0 0 14px;
+}
+.kfab-dialog.kfab-embedded {
+  max-width: 100%;
+  box-shadow: 0 14px 36px rgba(15, 23, 42, 0.28);
+}
+
+/* Sanfter Zoom-In & Detail-Ebene */
+.kfab-island-layer {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+  will-change: transform, opacity;
+}
+.kfab-stage-wrap.kfab-zooming .kfab-island-layer {
+  transform: scale(2.35);
+  opacity: 0.2;
+}
+.kfab-stage-wrap.kfab-is-zoomed .kfab-island-layer {
+  transform: scale(2.35);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.kfab-detail-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+  background: #020617;
+}
+.kfab-stage-wrap.kfab-is-zoomed .kfab-detail-layer {
+  opacity: 1;
+  pointer-events: auto;
+}
+.kfab-detail-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+  pointer-events: none;
+  z-index: 1;
+}
+.kfab-detail-fallback {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: none;
+  z-index: 0;
+}
+.kfab-detail-layer.kfab-use-fallback .kfab-detail-fallback {
+  display: block;
+}
+.kfab-detail-fallback-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.25);
+  filter: brightness(0.88) saturate(1.12);
+  user-select: none;
+  pointer-events: none;
+}
+.kfab-detail-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 0.08) 25%, rgba(2, 6, 23, 0.68) 100%);
+  pointer-events: none;
+}
+
+/* Zurueck-zur-Insel-Button & Stations-Schild auf der gezoomten Karte */
+.kfab-back-island {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 6;
+  appearance: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.72);
+  border-radius: 999px;
+  padding: 8px 14px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: rgba(15, 23, 42, 0.88);
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.55);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.kfab-back-island:hover { background: #0f766e; border-color: #99f6e4; }
+.kfab-back-island:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+
+.kfab-detail-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 5;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.86);
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  color: #f8fafc;
+  font-size: 12.5px;
+  font-weight: 600;
+  max-width: 48%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Anklickbare Missions-Pins auf der gezoomten Stations-Detailkarte */
+.kfab-mpins {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+}
+.kfab-mpin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  appearance: none;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  padding: 4px 10px 4px 4px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 6px 18px rgba(2, 6, 23, 0.7);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+  max-width: 210px;
+}
+.kfab-mpin:hover { transform: translate(-50%, -50%) scale(1.07); z-index: 7; }
+.kfab-mpin:focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; z-index: 8; }
+.kfab-mpin[data-active="true"] {
+  border-color: #fde047;
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.65), 0 8px 20px rgba(2, 6, 23, 0.8);
+  z-index: 7;
+}
+.kfab-mpin-dot {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0284c7;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.kfab-mpin[data-mstat="done"] .kfab-mpin-dot { background: #047857; }
+.kfab-mpin[data-mstat="work"] .kfab-mpin-dot { background: #b45309; }
+.kfab-mpin-lbl {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Seitenkarte rechts: Aufgaben-Liste & Starten-Button */
+.kfab-xp-line {
+  font-size: 12.5px;
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.55);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+.kfab-zoom-cta {
+  appearance: none;
+  border: 1.5px solid #67e8f9;
+  border-radius: 11px;
+  padding: 9px 12px;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0e7490, #0284c7);
+  cursor: pointer;
+  width: 100%;
+  min-height: 40px;
+}
+.kfab-zoom-cta:hover { filter: brightness(1.08); }
+.kfab-zoom-cta:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+
+.kfab-tasks-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+}
+.kfab-tasks-head h4 {
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #f8fafc;
+}
+.kfab-tasks-xp {
+  font-size: 12px;
+  font-weight: 700;
+  color: #67e8f9;
+}
+.kfab-task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.kfab-task {
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1.5px solid #334155;
+  padding: 9px 10px;
+  display: grid;
+  gap: 8px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.kfab-task.kfab-task-active {
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.35);
+}
+.kfab-task-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.kfab-task-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #334155;
+  color: #f8fafc;
+  font-size: 12px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.kfab-task-info { min-width: 0; flex: 1; }
+.kfab-task-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #f8fafc;
+  line-height: 1.3;
+  word-break: break-word;
+}
+.kfab-task-meta {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.kfab-chip-fach, .kfab-chip-stat, .kfab-chip-xp {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  line-height: 1.35;
+}
+.kfab-chip-fach { background: rgba(51, 65, 85, 0.9); color: #e2e8f0; }
+.kfab-chip-xp { background: rgba(14, 116, 144, 0.38); color: #a5f3fc; }
+.kfab-chip-stat.kfab-mstat-open { background: rgba(51, 65, 85, 0.85); color: #cbd5e1; }
+.kfab-chip-stat.kfab-mstat-work { background: #92400e; color: #fef3c7; }
+.kfab-chip-stat.kfab-mstat-done { background: #065f46; color: #d1fae5; }
+
+.kfab-start-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-decoration: none;
+  border-radius: 9px;
+  padding: 8px 12px;
+  min-height: 36px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  box-shadow: 0 3px 10px rgba(2, 132, 199, 0.3);
+}
+.kfab-start-btn:hover { filter: brightness(1.08); }
+.kfab-start-btn:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+.kfab-task-demo {
+  font-size: 11.5px;
+  color: #94a3b8;
+  font-style: italic;
+}
+
+.kfab-badge-st.kfab-st-open {
+  background: #1e3a8a;
+  color: #dbeafe;
+  border: 1px solid #60a5fa;
+}
+
+/* Einklappbare Themenliste unter dem Abenteuer-Modus */
+.kfab-alle-themen {
+  margin-top: 12px;
+  border-radius: 16px;
+  padding: 10px 14px;
+}
+.kfab-alle-themen > summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  padding: 4px 0;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kfab-alle-themen > summary::-webkit-details-marker { display: none; }
+.kfab-alle-themen[open] > summary { margin-bottom: 10px; }
+
+/* Desktop 2-Spalten-Layout fuer eingebettete Portal-Ansicht */
+@media (min-width: 1024px) {
+  .kfab-dialog.kfab-embedded .kfab-body {
+    grid-template-columns: minmax(0, 1.45fr) minmax(320px, 390px);
+    align-items: start;
+  }
+  .kfab-dialog.kfab-embedded .kfab-stage-wrap {
+    max-width: 100%;
+    justify-self: stretch;
+  }
+}
+
+/* Mobil 390px: kein horizontaler Ueberlauf, kompakte Pins & Begleiter */
+@media (max-width: 640px) {
+  .kfab-modebar { padding: 8px 10px; }
+  .kfab-modebar-grp { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+  .kfab-modebtn { justify-content: center; padding: 8px 8px; font-size: 13px; }
+  .kfab-modebar-hint { font-size: 12px; }
+  .kfab-begleiter { width: 28px; height: 28px; border-width: 1.5px; }
+  .kfab-back-island { top: 6px; left: 6px; padding: 5px 10px; min-height: 32px; font-size: 11.5px; }
+  .kfab-detail-badge { display: none; }
+  .kfab-mpin { padding: 3px 7px 3px 3px; font-size: 11px; max-width: 130px; }
+  .kfab-mpin-dot { width: 22px; height: 22px; font-size: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kfab-island-layer, .kfab-detail-layer, .kfab-begleiter {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* Stufe 4b (21.12.2026): Kernel-Kiez (Informatik-Welt) Akzent & Fachtrennung */
+.kfab-dialog[data-kfab-insel="kernel"] .kfab-tab[aria-selected="true"] {
+  background: #0369a1;
+  border-color: #7dd3fc;
+  color: #ffffff;
+}
+.kfab-kspark {
+  background: #7dd3fc;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.95);
+}
+.kfab-empty-fach {
+  border-radius: 12px;
+  background: rgba(15, 23, 42, 0.78);
+  border: 1.5px dashed #64748b;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+.kfab-empty-fach p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #e2e8f0;
+}
+.kfab-switch-fach {
+  appearance: none;
+  border: 1.5px solid #67e8f9;
+  border-radius: 10px;
+  padding: 9px 12px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0d9488, #0284c7);
+  cursor: pointer;
+}
+.kfab-switch-fach:hover { filter: brightness(1.08); }
+.kfab-switch-fach:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }

@@ -913,11 +913,46 @@
     var bid = briefingId();
     if (bid) return S.sess.rolle === "lehrer" ? showBriefing(bid) : briefingDenied();
     deckStop();
-    app.className = (S.sess.rolle === "lehrer" && S.tab === "dash") ? "wide" : "";
+    var abAktiv = !!(window.KFAbenteuer && KFAbenteuer.istAbenteuerModus && ((S.sess.rolle !== "lehrer" && KFAbenteuer.istAbenteuerModus()) || (S.sess.rolle === "lehrer" && S.sv && KFAbenteuer.istAbenteuerModus({ vorschau: true }))));
+    app.className = ((S.sess.rolle === "lehrer" && S.tab === "dash") || abAktiv) ? "wide" : "";
     var kids = [header()];
     if (S.offline) kids.push(h("div", { class: "banner", text: "Offline – Anzeige vom letzten Mal. Zum Öffnen der Seiten brauchst du Internet." }));
     if (S.sess.rolle === "lehrer" && S.sv) { kids.push.apply(kids, schuelersichtView()); app.replaceChildren.apply(app, kids); return; }
-    if (S.sess.rolle === "lehrer" && !S.schulform) kids.push(schulformWahl()); else if (S.sess.rolle === "lehrer") kids.push(teacherTabs()); else { var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null; if (antw) kids.push(antw); if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */ if (window.KFGami && KFGami.portalKarte) { try { kids.push(KFGami.portalKarte()); } catch (e) {} } /* KM-129: Wappen/XP (privat, nur eigene Daten) */ if (window.KFAbenteuer && KFAbenteuer.portalLeiste) { try { kids.push(KFAbenteuer.portalLeiste()); } catch (e) {} } /* KM-129 Stufe 3: Abenteuer-Modus (privat, kein Polling) */ kids.push(stufenMenu(S.seiten.filter(kopSichtbar).filter(eigeneKlasse), S.sess.klasse, eigeneStufeGet, eigeneStufeSet)); }
+    if (S.sess.rolle === "lehrer" && !S.schulform) kids.push(schulformWahl()); else if (S.sess.rolle === "lehrer") kids.push(teacherTabs()); else {
+      var eigeneSeiten = S.seiten.filter(kopSichtbar).filter(eigeneKlasse);
+      var openFromAb = function (s) {
+        if (!s || !okFolder(s.ordner)) return;
+        if (S.gates && S.gates[s.ordner]) {
+          try {
+            localStorage.setItem(gateKeyName(s.ordner), S.gates[s.ordner]);
+            var bis = (S.sess && S.sess.gateBis) || 0;
+            if (bis) localStorage.setItem("tfgs_sc_exp_" + s.ordner, String(bis));
+            else localStorage.removeItem("tfgs_sc_exp_" + s.ordner);
+          } catch (e) {}
+        }
+        location.href = "../" + s.ordner + "/";
+      };
+      var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null;
+      if (antw) kids.push(antw);
+      if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */
+      if (window.KFGami && KFGami.portalKarte) { try { kids.push(KFGami.portalKarte()); } catch (e) {} } /* KM-129: Wappen/XP (privat, nur eigene Daten) */
+      if (window.KFAbenteuer && KFAbenteuer.modusLeiste) {
+        try { kids.push(KFAbenteuer.modusLeiste({ onModeChange: render })); } catch (e) {}
+      }
+      if (abAktiv && window.KFAbenteuer && KFAbenteuer.portalAnsicht) {
+        try { kids.push(KFAbenteuer.portalAnsicht({ seiten: eigeneSeiten, klasse: S.sess.klasse, openSite: openFromAb })); } catch (e) {}
+        var freiTests = eigeneSeiten.filter(function (s) { return s.art === "test" && !s.unsichtbarFuerSchueler; });
+        if (freiTests.length) {
+          kids.push(h("h2", { text: "Tests – vom Lehrer freigegeben" }));
+          kids.push(h("div", { class: "list" }, freiTests.map(card)));
+        }
+        kids.push(h("details", { class: "glass kfab-alle-themen" },
+          h("summary", { text: "📘 Alle Themen & Lernseiten anzeigen (klassische Liste) ▾" }),
+          stufenMenu(eigeneSeiten, S.sess.klasse, eigeneStufeGet, eigeneStufeSet)));
+      } else {
+        kids.push(stufenMenu(eigeneSeiten, S.sess.klasse, eigeneStufeGet, eigeneStufeSet));
+      }
+    }
     app.replaceChildren.apply(app, kids);
     maybe6bGrundlagenPopup();
   }
@@ -1047,8 +1082,23 @@
         info.push(h("button", { class: "btn ghost small", type: "button", text: "🕸️ Spinnennetz", onclick: function () { window.PortalLuecken._detail(h, k.benutzer); } })); }
     }
     out.push(h("details", { class: "glass sv-info", open: true }, h("summary", { text: "📊 Meine Vorbereitung (Lehrer-Info)" }), h("div", { class: "sv-kpis" }, info)));
-    if (window.KFAbenteuer && KFAbenteuer.portalLeiste) { try { out.push(KFAbenteuer.portalLeiste({ vorschau: true })); } catch (e) {} }
-    out.push(stufenMenu(all, k.klasse, function () { return S.svStufe; }, function (n) { S.svStufe = n; }));
+    if (window.KFAbenteuer && KFAbenteuer.modusLeiste) {
+      try { out.push(KFAbenteuer.modusLeiste({ vorschau: true, onModeChange: render })); } catch (e) {}
+    }
+    if (window.KFAbenteuer && KFAbenteuer.istAbenteuerModus && KFAbenteuer.istAbenteuerModus({ vorschau: true }) && KFAbenteuer.portalAnsicht) {
+      var openSvAb = function (s) {
+        if (!s || !okFolder(s.ordner)) return;
+        if (S.gates && S.gates[s.ordner]) { try { localStorage.setItem(gateKeyName(s.ordner), S.gates[s.ordner]); } catch (e) {} }
+        var vor = !!VORSCHAU_ART[s.art];
+        location.href = "../" + s.ordner + "/" + (vor ? "?vorschau" : "");
+      };
+      try { out.push(KFAbenteuer.portalAnsicht({ vorschau: true, seiten: all, klasse: k.klasse, openSite: openSvAb })); } catch (e) {}
+      out.push(h("details", { class: "glass kfab-alle-themen" },
+        h("summary", { text: "📘 Alle Themen & Lernseiten anzeigen (klassische Liste) ▾" }),
+        stufenMenu(all, k.klasse, function () { return S.svStufe; }, function (n) { S.svStufe = n; })));
+    } else {
+      out.push(stufenMenu(all, k.klasse, function () { return S.svStufe; }, function (n) { S.svStufe = n; }));
+    }
     return out;
   }
   function teacherSchuelersicht() {
@@ -1923,7 +1973,7 @@
       window.KFMotivLehrer && lzOk(d) && vU.sch.length ? KFMotivLehrer.box(h, d, vU, { titel: S.dashKlasse ? "Klasse " + S.dashKlasse : "", open: function (id) { openDetail(id); } }) : null,   // KM-50: Lernserien (nur Lehrkraft)
       window.KFGami && KFGami.lehrerLink && S.dashKlasse ? KFGami.lehrerLink(S.dashKlasse) : null,   // KM-129: Klassen-Wappen am Beamer (anonyme Summe)
       S.sess && S.sess.rolle === "lehrer" ? h("a", { class: "btn small", id: "kbLink", target: "_blank", rel: "noopener", href: "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : ""), text: "📽️ Klassen-Beamer" + (S.dashKlasse ? " (" + S.dashKlasse + ")" : "") + " – live, ohne Namen", style: "display:inline-block;margin:0 0 8px 8px" }) : null,   // KM-135: zentrale Klassen-Beamer-Ansicht (nur Lehrkraft)
-      window.KFAbenteuer && KFAbenteuer.lehrerKnopf ? KFAbenteuer.lehrerKnopf() : null,   // KM-129 Stufe 3: Abenteuer-Vorschau (ohne Schuelerlogin)
+      window.KFAbenteuer && KFAbenteuer.lehrerKnopf ? KFAbenteuer.lehrerKnopf(function () { return S.seiten.filter(kopSichtbar); }) : null,   // KM-139 Stufe 4: Abenteuer-Vorschau (ohne Schuelerlogin)
       lzOk(d) && v.sch.length ? null : h("div", { class: "tiles" }, [[v.sch.length, "Schüler"], [week, "aktiv (7 Tage)"], [started, "mit Fortschritt"], [v.sch.length - started, "ohne Fortschritt"]].map(function (t) { return h("div", { class: "tile glass" }, h("b", { text: String(t[0]) }), h("span", { text: t[1] })); })),
       lzOk(d) && v.sch.length ? null : h("div", { class: "aklg", title: "Gezählt werden nur Minuten mit geöffneter Lernseite und Bedienung (Tippen/Scrollen) in der letzten Minute, nur bei Anmeldung im Portal." },
         h("span", { class: "akbar" }), h("span", { text: "Aktivität: Ø Minuten pro Tag, letzte 7 Tage, Ziel " + AK_ZIEL + " · ↑↓ Trend zu den 7 Tagen davor · x/7 aktive Tage" + (d.aktivMin && d.aktivMin.seit ? " · Messung seit " + akFmtDay(d.aktivMin.seit) : " · noch keine Daten") })),

@@ -1,0 +1,20 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (10a_sinus_f2f_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:16.424
+Aufgabe F2f: Aus dem Graphen von y = a · sin x den Wert a ablesen.
+
+2
+00:00:18.274 --> 00:00:40.504
+Denkpause: Lies den größten y-Wert bei x = 90° ab — das ist die Amplitude a!
+
+3
+00:00:45.004 --> 00:01:07.287
+Ergebnis: a = 8 → Funktionsgleichung y = 8 · sin x.
+
+4
+00:01:09.137 --> 00:01:35.103
+Check: Tiefpunkt bei −8 (= −a) ✓; nicht sin(8x) und nicht 8 + sin x.
+

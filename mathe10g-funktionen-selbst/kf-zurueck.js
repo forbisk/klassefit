@@ -310,3 +310,81 @@
   attach();
   W.KFAktiv = { flush: flush, _tick: tick, _state: st };
 })();
+
+/* KlasseFit – Klassen-Live (KM-135, 18.12.2026, lokal): winziger Live-Status für die zentrale Klassen-Beamer-Ansicht im Lehrerportal
+   + Klassen-Ruhe-Modus (gilt für die ganze Klasse, egal auf welcher KlasseFit-Seite).
+   Nur angemeldete Schüler (Portal-Sitzung tfgs_portal_v1), nie Lehrkraft/Testkonten/Vorschau. Gesendet wird nur der aktuelle Ordner
+   (action klive_ping), ca. 1× pro Minute und nur bei sichtbarem Tab; mehrere Tabs eines Geräts senden zusammen höchstens 1× pro Minute.
+   Nichts wird dauerhaft gespeichert (nur ein Zeitstempel kf_klive_t im localStorage gegen Doppel-Senden ueber Tabs). Antwort enthält den Ruhe-Zustand.
+   Nie zwei Anfragen gleichzeitig; nach Fehlern Pause 1, 2, 4 Minuten (Backoff). Kennt der Server die Aktion noch nicht: 30 Minuten Pause. */
+(function () {
+  var W = window, D = document, SESS = "tfgs_portal_v1", SK = "kf_klive_t", TAKT = 60000;
+  if (W.KF_KLIVE_TEST) TAKT = W.KF_KLIVE_TEST.takt || TAKT;
+  if (W.__kfKlive) return; W.__kfKlive = 1;
+  var API = "https://script.google.com/macros/s/AKfycbxqHjPyJR4CM8LIGLWnROgLTlNUCUy0-FTChC4f062rOlhnhSCx_S8UXwBwfBO7Iwnl/exec";
+  if (W.KF_KLIVE_TEST && W.KF_KLIVE_TEST.api) API = W.KF_KLIVE_TEST.api;
+  function jget(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function sess() { var s = jget(SESS); if (!s || !s.token || !s.benutzer) return null; var r = String(s.rolle || "schueler");
+    if (r !== "schueler" || /^test[._]|^vertretung/i.test(String(s.benutzer))) return null; return s; }
+  function vorschau() { return !!(W.KF_VORSCHAU || (W.TFGS_VORSCHAU && W.TFGS_VORSCHAU.an) || /[?&]vorschau/.test(location.search || "") || D.documentElement.hasAttribute("data-vorschau")); }
+  function ordner() {
+    var p = String(location.pathname || "").split("/").filter(Boolean);
+    if (p.length && /\.[a-z0-9]+$/i.test(p[p.length - 1])) p.pop();
+    var f = (p[0] || "portal").toLowerCase();
+    return /^[a-z0-9][a-z0-9._-]{0,59}$/.test(f) ? f : "portal";
+  }
+  function letzterTakt() { try { return +localStorage.getItem(SK) || 0; } catch (e) { return 0; } }   // localStorage: von allen Tabs des Geraets geteilt (nur Zeitstempel)
+  function merkeTakt(t) { try { localStorage.setItem(SK, String(t)); } catch (e) {} }
+  var st = { laeuft: false, pauseBis: 0, fehler: 0, ruhe: false, el: null, timer: 0 };
+  var CSS = ".kfkl-ruhe{position:fixed;inset:0;z-index:2147483001;display:none;align-items:center;justify-content:center;text-align:center;color:#fff;padding:1.5rem;cursor:not-allowed;" +
+    "background:radial-gradient(900px 600px at 20% 0%,#8f6bff,#3b2a99 70%);font-family:'Nunito',system-ui,sans-serif;font-weight:700}" +
+    ".kfkl-ruhe.an{display:flex}.kfkl-ruhe h2{font:600 clamp(2rem,7vw,4.6rem)/1.1 'Fredoka','Nunito',sans-serif;margin:.2em 0;color:#fff}" +
+    ".kfkl-ruhe .hand{font-size:clamp(4.5rem,18vw,9rem);line-height:1}.kfkl-ruhe p{font-size:clamp(1rem,3.4vw,1.4rem);opacity:.92;margin:.4em 0 0}" +
+    "html.kfkl-ruhe-an,html.kfkl-ruhe-an body{overflow:hidden!important}";
+  function overlay(an) {
+    an = !!an;
+    if (!st.el) {
+      if (!an) return;
+      if (!D.body) return;
+      var s = D.createElement("style"); s.textContent = CSS; (D.head || D.documentElement).appendChild(s);
+      st.el = D.createElement("div"); st.el.className = "kfkl-ruhe"; st.el.id = "kfklRuhe"; st.el.setAttribute("role", "alertdialog"); st.el.setAttribute("aria-live", "assertive"); st.el.setAttribute("aria-label", "Ruhe-Modus");
+      st.el.innerHTML = '<div><div class="hand">✋</div><h2>Stopp – Hände weg,<br>Blick nach vorn!</h2><p>Deine Lehrkraft gibt die Seite gleich wieder frei. Deine Eingaben bleiben erhalten.</p></div>';
+      D.body.appendChild(st.el);
+      ["keydown", "keyup", "keypress", "input", "beforeinput", "pointerdown", "pointerup", "mousedown", "mouseup", "click", "dblclick", "touchstart", "touchend", "wheel", "contextmenu", "focusin"].forEach(function (ev) {
+        D.addEventListener(ev, function (e) { if (st.ruhe) { e.stopPropagation(); e.preventDefault(); if (ev === "focusin" && e.target && e.target.blur) e.target.blur(); } }, { capture: true, passive: false });
+      });
+    }
+    if (st.ruhe === an) return;
+    st.ruhe = an; W.KF_KLASSENRUHE_AN = an;
+    st.el.classList.toggle("an", an); D.documentElement.classList.toggle("kfkl-ruhe-an", an);
+    if (an && D.activeElement && D.activeElement.blur) D.activeElement.blur();
+  }
+  function ping(force) {
+    var s = sess(); if (!s || vorschau()) { if (st.ruhe) overlay(false); return; }
+    if (st.laeuft || navigator.onLine === false) return;
+    var jetzt = Date.now();
+    if (jetzt < st.pauseBis) return;
+    if (!force && jetzt - letzterTakt() < TAKT * 0.9) return;   // anderer Tab dieses Geräts hat gerade gesendet
+    if (D.visibilityState === "hidden" && !st.ruhe) return;   // im Hintergrund nur weiterfragen, wenn gerade Ruhe-Modus an ist
+    st.laeuft = true; merkeTakt(jetzt);
+    var fertig = function (r) {
+      st.laeuft = false;
+      if (r && r.ok) { st.fehler = 0; overlay(!!r.ruhe); return; }
+      if (r && r.relogin) { overlay(false); st.pauseBis = Date.now() + 10 * 60000; return; }
+      if (r && /unbekannte Aktion/i.test(String(r.error || ""))) { st.pauseBis = Date.now() + 30 * 60000; return; }
+      st.fehler = Math.min(st.fehler + 1, 3); st.pauseBis = Date.now() + TAKT * Math.pow(2, st.fehler - 1);
+    };
+    try {
+      fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "klive_ping", token: s.token, seite: ordner() }) })
+        .then(function (r) { return r.json(); }).then(fertig, function () { fertig(null); });
+    } catch (e) { fertig(null); }
+  }
+  function start() {
+    if (!sess() || vorschau()) return;
+    setTimeout(function () { ping(true); }, 1500 + Math.floor(Math.random() * 2500));   // Start leicht verteilt
+    st.timer = setInterval(function () { ping(false); }, Math.max(10000, Math.floor(TAKT / 4)));   // prüft nur; gesendet wird höchstens 1× pro Minute
+    D.addEventListener("visibilitychange", function () { if (D.visibilityState === "visible") ping(false); });
+  }
+  W.KFKlassenLive = { _ping: ping, _ordner: ordner, _st: st };
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
+})();

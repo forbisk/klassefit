@@ -1,0 +1,24 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (10a_sinus_f2d_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:12.349
+Aufgabe F2d: Zu f(x) = sin x die Funktion g(x) = 4 · sin x skizzieren.
+
+2
+00:00:14.199 --> 00:00:42.542
+Idee: Jeder y-Wert · 4! Die Nullstellen (0°, 180°, 360°) bleiben, denn 0 · 4 = 0.
+
+3
+00:00:44.392 --> 00:01:03.174
+Denkpause: Berechne den neuen Hochpunkt bei 90° und Tiefpunkt bei 270°!
+
+4
+00:01:07.674 --> 00:01:27.919
+Ergebnis: Hochpunkt (90° | 4), Tiefpunkt (270° | −4), Periode bleibt 360°.
+
+5
+00:01:29.769 --> 00:01:52.783
+Check: 4 · sin x macht die Welle 4× so hoch (Amplitude 4), nicht schneller ✓.
+

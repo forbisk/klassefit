@@ -1,0 +1,28 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (10a_trig_t8c_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:29.303
+Aufgabe T8c: Allgemeines Dreieck mit a = 7 cm, α = 40°, β = 65°. Gesucht ist Seite b.
+
+2
+00:00:31.153 --> 00:00:54.088
+Idee: Bekanntes Paar ist a (7 cm) ↔ α (40°). Gesuchtes Paar ist b ↔ β (65°).
+
+3
+00:00:55.938 --> 00:01:24.333
+Schritt 1: b / sin β = a / sin α | · sin β → b = (a · sin β) / sin α.
+
+4
+00:01:26.183 --> 00:01:49.563
+Denkpause: Prüfe DEG am Taschenrechner und rechne b = (7 · sin 65°) : sin 40° aus!
+
+5
+00:01:54.063 --> 00:02:17.730
+Ergebnis: b ≈ 9,87 cm → gerundet b ≈ 9,9 cm.
+
+6
+00:02:19.580 --> 00:02:45.519
+Probe: β (65°) > α (40°) → also muss b (9,9 cm) > a (7 cm) sein ✓.
+

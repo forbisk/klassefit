@@ -1,0 +1,24 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (10a_sinus_f1d_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:13.316
+Aufgabe F1d: y = sin x von 0° bis 720° zeichnen (= 2 ganze Wellen).
+
+2
+00:00:15.166 --> 00:00:40.792
+Idee: 2 cm = 90° (16 cm bis 720°). Alle 90° wechseln die Werte: 0 → 1 → 0 → −1 → 0.
+
+3
+00:00:42.642 --> 00:01:00.092
+Denkpause: Wo liegen Hochpunkt und Tiefpunkt in der 2. Welle (360°–720°)?
+
+4
+00:01:04.592 --> 00:01:23.426
+Ergebnis: Hochpunkte bei 90° & 450° (y = 1), Tiefpunkte bei 270° & 630° (y = −1) — rund verbinden!
+
+5
+00:01:25.276 --> 00:01:44.267
+Check: 5 Nullstellen (0°, 180°, 360°, 540°, 720°), beide Wellen identisch ✓.
+

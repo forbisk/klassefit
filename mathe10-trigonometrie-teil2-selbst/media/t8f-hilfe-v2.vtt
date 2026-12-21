@@ -1,0 +1,32 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (10a_trig_t8f_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:23.425
+Aufgabe T8f: AB = 80 m, α = 62°, β = 48°. Gesucht: a) AC und b) Flussbreite h.
+
+2
+00:00:25.275 --> 00:00:43.300
+Teil a — Idee: γ = 180° − 62° − 48° = 70° → bekanntes Paar: 80 m ↔ 70°.
+
+3
+00:00:45.150 --> 00:00:55.755
+Denkpause 1: Rechne AC = (80 · sin 48°) : sin 70° selbst aus!
+
+4
+00:01:00.255 --> 00:01:25.751
+Teil b: AC ≈ 63,3 m. Im rechtwinkligen Dreieck links gilt sin 62° = h / AC.
+
+5
+00:01:27.601 --> 00:01:36.169
+Prüfpause 2: Rechne h = 63,3 · sin 62° selbst aus!
+
+6
+00:01:40.669 --> 00:01:56.734
+Ergebnis: AC ≈ 63,3 m (63 m) und Flussbreite h ≈ 55,9 m (56 m).
+
+7
+00:01:58.584 --> 00:02:09.895
+Check: Senkrechte Flussbreite h (56 m) < schräge Strecke AC (63 m) ✓.
+

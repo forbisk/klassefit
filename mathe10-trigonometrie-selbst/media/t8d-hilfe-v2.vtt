@@ -1,0 +1,28 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (10a_trig_t8d_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:27.840
+Aufgabe T8d: b = 12 cm, β = 110°, γ = 30°. Gesucht sind α und c.
+
+2
+00:00:29.690 --> 00:00:50.927
+Denkpause 1: Winkelsumme = 180° → rechne α = 180° − 110° − 30° selbst aus!
+
+3
+00:00:55.427 --> 00:01:22.908
+Schritt 2: α = 40°. Sinussatz: c = (b · sin γ) / sin β.
+
+4
+00:01:24.758 --> 00:01:40.902
+Prüfpause 2: Rechne c = (12 · sin 30°) : sin 110° (auch bei 110° ist sin positiv!).
+
+5
+00:01:45.402 --> 00:02:02.303
+Ergebnis: α = 40° und c ≈ 6,39 cm → gerundet c ≈ 6,4 cm.
+
+6
+00:02:04.153 --> 00:02:20.793
+Check: γ (30°) ≪ β (110°) → also c (6,4 cm) ≪ b (12 cm) ✓.
+

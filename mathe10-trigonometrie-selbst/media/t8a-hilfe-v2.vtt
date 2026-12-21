@@ -1,0 +1,36 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.0 (10a_trig_t8a_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:00.150 --> 00:00:22.354
+Hallo! In Aufgabe T8a schauen wir uns in Ruhe an, welcher Winkel im Dreieck jeweils einer Seite gegenüberliegt. Wir gehen das Schritt für Schritt durch.
+
+2
+00:00:24.204 --> 00:00:51.371
+Zuerst die Grundidee: An Ecke A liegt α, an B liegt β und an C liegt γ. Gegenüber einer Seite liegt immer genau die Ecke, die von dieser Seite nicht berührt wird.
+
+3
+00:00:53.321 --> 00:01:20.280
+Schauen wir uns Seite a an: Sie verbindet B und C. Welche Ecke bleibt frei? Genau, Ecke A. Deshalb liegt Seite a gegenüber vom Winkel α.
+
+4
+00:01:22.130 --> 00:01:42.349
+Jetzt bist du dran! Schau auf die orange Seite b zwischen A und C. Drück kurz auf Pause und überlege: Welcher Winkel liegt ihr gegenüber?
+
+5
+00:01:46.849 --> 00:02:03.306
+Richtig! Weil Seite b die Ecken A und C verbindet, bleibt Ecke B frei. Dort sitzt β. Also gehört Seite b zum Winkel β.
+
+6
+00:02:05.156 --> 00:02:26.237
+Ein letztes Mal selbst prüfen: Unten siehst du Seite c zwischen A und B. Welcher Winkel liegt der Seite c gegenüber?
+
+7
+00:02:30.737 --> 00:02:57.434
+Genau! Gegenüber von Seite c liegt oben an Ecke C der Winkel γ. Alle drei Paare: a ↔ α, b ↔ β und c ↔ γ.
+
+8
+00:02:59.284 --> 00:03:25.981
+Kontrolle zum Schluss: Kleiner Buchstabe und griechischer Buchstabe gehören zusammen: a ↔ α, b ↔ β, c ↔ γ — genau diese Paare stehen im Sinussatz übereinander.
+
