@@ -218,7 +218,7 @@ function demoMotiv() {
 }
 
 /* ---------- CSS ---------- */
-function css() { if (document.getElementById("kfgmCss")) return; var l = document.createElement("link"); l.id = "kfgmCss"; l.rel = "stylesheet"; l.href = BASIS + "kf-gamification.css?v=20261217s1"; document.head.appendChild(l); }
+function css() { if (document.getElementById("kfgmCss") || document.querySelector('link[href*="portal-bundle.css"]')) return; var l = document.createElement("link"); l.id = "kfgmCss"; l.rel = "stylesheet"; l.href = BASIS + "kf-gamification.css?v=20261217s1"; document.head.appendChild(l); }
 
 /* Start-Abgleich nur bei eingeschaltetem Schalter (einmal je Seitenaufruf, durch 10-min-Sperre in sync() begrenzt). */
 if (window.KF_GAMI_SYNC && window.KF_GAMI_SYNC.api) setTimeout(function () { sync(false); }, 2500);

@@ -145,36 +145,43 @@ var INSELN = [
     stationen: [
       {
         nr: 1, name: "Wolken-Anleger", x: 28.5, y: 73.0, begleiterPos: "br", ab: 60, waechter: "Komet",
+        detailBild: "gami/abenteuer/aether-s1.webp",
         story: "Das Luftschiff legt am Wolken-Steg an. Die schwebende Sternwarte ist aus dem Takt geraten – hier startet deine Expedition.",
         belohnung: "⚓ Wolken-Anker"
       },
       {
         nr: 2, name: "Sonnenuhren-Terrasse", x: 27.5, y: 48.0, begleiterPos: "tl", ab: 180, waechter: "Sextant",
+        detailBild: "gami/abenteuer/aether-s2.webp",
         story: "Auf der runden Terrasse misst du Schatten und Winkel neu ein, damit die große Sonnenuhr wieder exakt die Zeit anzeigt.",
         belohnung: "☀️ Sonnen-Winkel"
       },
       {
         nr: 3, name: "Linsenschleiferei", x: 51.5, y: 67.5, begleiterPos: "br", ab: 320, waechter: "Komet",
+        detailBild: "gami/abenteuer/aether-s3.webp",
         story: "Im Glashaus funkeln geschliffene Prismen und Linsen. Mit sauberen Rechenschritten polierst du die Optik wieder glasklar.",
         belohnung: "🔍 Prismen-Linse"
       },
       {
         nr: 4, name: "Getriebe-Turm", x: 42.5, y: 34.5, begleiterPos: "tl", ab: 480, waechter: "Sextant",
+        detailBild: "gami/abenteuer/aether-s4.webp",
         story: "Die goldenen Zahnräder greifen wieder ineinander. Deine Einsatz-XP bringen das Uhrwerk der Sternwarte in den richtigen Rhythmus.",
         belohnung: "⚙️ Aether-Zahnrad"
       },
       {
         nr: 5, name: "Archiv der Himmelskarten", x: 69.5, y: 54.0, begleiterPos: "br", ab: 660, waechter: "Nova",
+        detailBild: "gami/abenteuer/aether-s5.webp",
         story: "Unter der Sternenkuppel ordnest du Koordinaten und Sternbilder neu – jede gelöste Aufgabe vervollständigt die Himmelskarte.",
         belohnung: "📜 Sternen-Atlas"
       },
       {
         nr: 6, name: "Spektrometer-Brücke", x: 57.5, y: 38.0, begleiterPos: "bl", ab: 850, waechter: "Nova",
+        detailBild: "gami/abenteuer/aether-s6.webp",
         story: "Kristallpfeiler zerlegen das Sternenlicht in alle Farben. Du verbindest das Archiv mit dem oberen Gipfel der Insel.",
         belohnung: "🌈 Spektrum-Kristall"
       },
       {
         nr: 7, name: "Hauptteleskop", x: 67.5, y: 23.0, begleiterPos: "tr", ab: 1050, waechter: "Nova", finale: true,
+        detailBild: "gami/abenteuer/aether-s7.webp",
         story: "Finale! Das große Hauptteleskop ist perfekt kalibriert – die Sternbilder stehen wieder klar am Nachthimmel.",
         belohnung: "🔭 Sternwarten-Medaille (Insel-Finale)"
       }
@@ -298,7 +305,7 @@ function avatarUrl(id) {
 }
 
 function ensureCss() {
-  if (document.getElementById("kfabCss")) return;
+  if (document.getElementById("kfabCss") || document.querySelector('link[href*="portal-bundle.css"]')) return;
   var l = document.createElement("link");
   l.id = "kfabCss";
   l.rel = "stylesheet";
