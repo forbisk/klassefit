@@ -756,7 +756,7 @@ function mountAbenteuerView(rootEl, opts) {
     var bodyHtml = "";
     if (insel.bald) {
       bodyHtml = '<div class="kfab-bald-box">'
-        + '<img src="' + BASIS + insel.bild + '" alt="' + esc(insel.name) + ' Vorschau" width="1280" height="720" decoding="async">'
+        + '<img src="' + BASIS + insel.bild + '" alt="' + esc(insel.name) + ' Vorschau" width="1280" height="720" loading="lazy" decoding="async">'
         + '<div class="kfab-bald-scrim">'
         + '<span class="kfab-pill">' + insel.icon + ' ' + esc(insel.badge) + '</span>'
         + '<h3>' + esc(insel.name) + '</h3>'
@@ -810,7 +810,7 @@ function mountAbenteuerView(rootEl, opts) {
       var stageHtml = '<div class="kfab-stage-wrap' + (state.zoomed ? " kfab-is-zoomed" : "") + '" data-kfab-zoom="' + (state.zoomed ? "1" : "0") + '">'
         /* Gesamt-Insel-Ebene (zoomt weich auf Station x/y hinein) */
         + '<div class="kfab-island-layer" style="transform-origin:' + selSt.x + '% ' + selSt.y + '%">'
-        + '<img class="kfab-map-img" src="' + BASIS + insel.bild + '" alt="Abenteuer-Karte ' + esc(insel.name) + '" width="1600" height="900" decoding="async">'
+        + '<img class="kfab-map-img" src="' + BASIS + insel.bild + '" alt="Abenteuer-Karte ' + esc(insel.name) + '" width="1600" height="900" fetchpriority="high" decoding="async">'
         + buildFxHtml(insel)
         + buildPathSvg(insel, prog)
         + '<div class="kfab-nodes">' + nodesHtml + '</div>'
@@ -923,6 +923,17 @@ function mountAbenteuerView(rootEl, opts) {
       + '<div class="kfab-head-right">' + headRight + '</div>'
       + '</div>'
       + vorschauBar
+      + (function () {
+          if (state.vorschau) return "";
+          var seen = false;
+          try { seen = localStorage.getItem("kf_ab_onb_v1") === "1"; } catch (e) {}
+          if (seen) return "";
+          return '<div class="kfab-onb" role="note" aria-label="Kurze Einführung Abenteuer-Modus">'
+            + '<div class="kfab-onb-txt"><strong>🗺️ Neu im Abenteuer-Modus?</strong> '
+            + '1. Tippe auf eine Station zum Hineinzoomen · 2. Starte Aufgaben direkt von den Pins · 3. Oben wechselst du jederzeit zum Akademiker-Modus.</div>'
+            + '<button type="button" class="kfab-onb-btn" data-kfab-onb-ok="1">Verstanden</button>'
+            + '</div>';
+        })()
       + '<div class="kfab-tabs" role="tablist" aria-label="Inseln wählen">' + tabsHtml + '</div>'
       + '<div class="kfab-body">' + bodyHtml + '</div>'
       + '</div>';
@@ -939,6 +950,14 @@ function mountAbenteuerView(rootEl, opts) {
       if (dImg.complete && dImg.naturalWidth === 0) activateFallback();
     }
 
+    var onbBtn = rootEl.querySelector("[data-kfab-onb-ok]");
+    if (onbBtn) {
+      onbBtn.addEventListener("click", function () {
+        try { localStorage.setItem("kf_ab_onb_v1", "1"); } catch (e) {}
+        var onbEl = rootEl.querySelector(".kfab-onb");
+        if (onbEl) onbEl.remove();
+      });
+    }
     var closeBtn = rootEl.querySelector(".kfab-close");
     if (closeBtn && state.onClose) closeBtn.addEventListener("click", state.onClose);
 
@@ -1047,13 +1066,31 @@ function mountAbenteuerView(rootEl, opts) {
   }
 
   function onKey(e) {
-    if (e.key !== "Escape") return;
-    if (state.zoomed) {
+    var tgt = e.target;
+    if (tgt && (tgt.tagName === "INPUT" || tgt.tagName === "TEXTAREA" || tgt.tagName === "SELECT" || tgt.isContentEditable)) return;
+    if (e.key === "Escape") {
+      if (state.zoomed) {
+        e.preventDefault();
+        state.zoomed = false;
+        renderView();
+      } else if (state.isModal && state.onClose) {
+        state.onClose();
+      }
+      return;
+    }
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+      var curInsel = getInsel(state.inselId);
+      if (!curInsel || curInsel.bald || !curInsel.stationen || !curInsel.stationen.length) return;
+      if (!document.body.contains(rootEl)) return;
+      var delta = e.key === "ArrowRight" ? 1 : -1;
+      var len = curInsel.stationen.length;
+      state.selectedIdx = ((state.selectedIdx || 0) + delta + len) % len;
+      state.activeMissionIdx = 0;
       e.preventDefault();
-      state.zoomed = false;
       renderView();
-    } else if (state.isModal && state.onClose) {
-      state.onClose();
+      var focusSel = state.zoomed ? "[data-kfab-strip='" + state.selectedIdx + "']" : "[data-kfab-st='" + state.selectedIdx + "']";
+      var focusEl = rootEl.querySelector(focusSel);
+      if (focusEl) focusEl.focus();
     }
   }
   document.addEventListener("keydown", onKey);

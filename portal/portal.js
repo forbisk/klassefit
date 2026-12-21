@@ -782,6 +782,7 @@
     if (!all.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Für dich sind gerade keine Seiten freigeschaltet." })));
     if (window.KFMenue) KFMenue.themenIcons(box);   // KM-112 Runde 1
     if (window.KFMenue) KFMenue.legendeNachThemen(box, rest.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); }));
+    if (window.KFMenue && KFMenue.suche) KFMenue.suche(box);
     return box;
   }
   /* Portal-Kopf: Start immer, Zurück eine Ebene (PWA ohne Browser-Chrom). history.back() hier nie – sonst about:blank. */
@@ -1239,6 +1240,7 @@
     if (!themen.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Keine Seiten für diese Auswahl." })));
     else box.appendChild(h("div", { class: "list" }, themen.map(themaKarteT)));
     if (window.KFMenue) KFMenue.themenIcons(box);   // KM-112 Runde 1
+    if (window.KFMenue && KFMenue.suche) KFMenue.suche(box);
     box.appendChild(h("p", { class: "note", text: "Tests und Hausaufgaben stehen im jeweiligen Thema. Alle Hausaufgaben auf einen Blick: Tab „Hausaufgaben“; Tests freischalten: Tab „Freigaben“." }));
     return box;
   }

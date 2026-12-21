@@ -188,5 +188,98 @@
     if (k === "selbst" && fach === "informatik") return t.icon + " Selbstlernen (Üben)";
     return t.icon + " " + t.label;
   }
-  window.KFMenue = { TY: TY, FOLGE: FOLGE, typ: typ, rank: rank, decorate: decorate, legende: legende, thema: thema, koepfe: koepfe, legendeNachThemen: legendeNachThemen, standNachUnten: standNachUnten, kopfText: kopfText, vorhanden: vorhanden, themenIcons: themenIcons, teilHinweise: teilHinweise, kurzTitel: kurzTitel };
+  
+  /* KM-140 Welle 1: Instant-Schnellsuche & Live-Filter im Portal (Akademiker-Modus & Lehrermenue).
+     Rein darstellungsbasiert (hidden-Toggle), 0 Backend-Aufrufe, 0 localStorage-Aenderungen, 0 Fortschritts-Risiko. */
+  var _sucheKeyBound = false;
+  function suche(box, opts) {
+    if (!box || !box.querySelectorAll) return;
+    opts = opts || {};
+    var karten = [].slice.call(box.querySelectorAll(".list > .card"));
+    var minKarten = opts.min || 6;
+    if (karten.length < minKarten) return;
+    if (box.querySelector(".kfm-suche")) return;
+
+    var wrap = mk("div", "kfm-suche");
+    wrap.setAttribute("role", "search");
+    wrap.setAttribute("aria-label", "Themen und Seiten filtern");
+    var ic = mk("span", "kfm-suche-ic", "🔍"); ic.setAttribute("aria-hidden", "true");
+    var inp = document.createElement("input");
+    inp.type = "search";
+    inp.className = "kfm-suche-inp";
+    inp.placeholder = opts.placeholder || "Thema oder Aufgabe suchen … (Taste /)";
+    inp.setAttribute("aria-label", "Themen und Seiten durchsuchen");
+    inp.autocomplete = "off";
+    inp.spellcheck = false;
+    var cnt = mk("span", "kfm-suche-cnt", "");
+    cnt.setAttribute("aria-live", "polite");
+    var clr = mk("button", "kfm-suche-clr", "✕");
+    clr.type = "button";
+    clr.setAttribute("aria-label", "Suche leeren");
+    clr.hidden = true;
+    wrap.appendChild(ic); wrap.appendChild(inp); wrap.appendChild(cnt); wrap.appendChild(clr);
+
+    var leer = mk("div", "glass kfm-suche-leer");
+    var leerP = mk("p", "", "");
+    var leerBtn = mk("button", "btn ghost small", "Filter zurücksetzen");
+    leerBtn.type = "button";
+    leer.appendChild(leerP); leer.appendChild(leerBtn);
+    leer.hidden = true;
+
+    /* Einfuegen direkt nach wahlLeiste / kfStandPortal oder ganz oben in box */
+    var anker = box.querySelector(".wahl") || box.querySelector("#kfStandPortal");
+    if (anker && anker.parentNode === box) box.insertBefore(wrap, anker.nextSibling);
+    else box.insertBefore(wrap, box.firstChild);
+    box.appendChild(leer);
+
+    var listen = [].slice.call(box.querySelectorAll(".list"));
+    function applyFilter() {
+      var raw = (inp.value || "").trim();
+      var q = raw.toLowerCase().split(/\s+/).filter(Boolean);
+      var treffer = 0;
+      karten.forEach(function (c) {
+        if (!q.length) { c.hidden = false; c.classList.remove("kfm-hidden"); treffer++; return; }
+        var txt = (c.textContent || "").toLowerCase();
+        var ok = q.every(function (w) { return txt.indexOf(w) >= 0; });
+        c.hidden = !ok;
+        c.classList.toggle("kfm-hidden", !ok);
+        if (ok) treffer++;
+      });
+      listen.forEach(function (l) {
+        var visible = [].some.call(l.querySelectorAll(":scope > .card"), function (c) { return !c.hidden; });
+        l.hidden = !visible;
+        l.classList.toggle("kfm-hidden", !visible);
+        var prev = l.previousElementSibling;
+        if (prev && prev.tagName === "H2") { prev.hidden = !visible; prev.classList.toggle("kfm-hidden", !visible); }
+      });
+      clr.hidden = !raw;
+      cnt.textContent = raw ? (treffer + " / " + karten.length) : "";
+      if (raw && treffer === 0) {
+        leerP.textContent = "Keine Themen oder Seiten für „" + raw + "“ gefunden.";
+        leer.hidden = false;
+      } else {
+        leer.hidden = true;
+      }
+    }
+    inp.addEventListener("input", applyFilter);
+    inp.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && inp.value) { e.preventDefault(); inp.value = ""; applyFilter(); }
+    });
+    function resetFilter() { inp.value = ""; applyFilter(); inp.focus(); }
+    clr.addEventListener("click", resetFilter);
+    leerBtn.addEventListener("click", resetFilter);
+
+    if (!_sucheKeyBound) {
+      _sucheKeyBound = true;
+      document.addEventListener("keydown", function (e) {
+        if (e.key !== "/" || e.ctrlKey || e.metaKey || e.altKey) return;
+        var t = e.target;
+        if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+        var activeInp = document.querySelector(".kfm-suche-inp");
+        if (activeInp && activeInp.offsetParent !== null) { e.preventDefault(); activeInp.focus(); }
+      });
+    }
+  }
+
+  window.KFMenue = { TY: TY, FOLGE: FOLGE, typ: typ, rank: rank, decorate: decorate, legende: legende, thema: thema, koepfe: koepfe, legendeNachThemen: legendeNachThemen, standNachUnten: standNachUnten, kopfText: kopfText, vorhanden: vorhanden, themenIcons: themenIcons, teilHinweise: teilHinweise, kurzTitel: kurzTitel, suche: suche };
 })();

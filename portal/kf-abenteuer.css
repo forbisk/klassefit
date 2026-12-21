@@ -1322,3 +1322,13 @@
 }
 .kfab-switch-fach:hover { filter: brightness(1.08); }
 .kfab-switch-fach:focus-visible { outline: 3px solid #fde047; outline-offset: 2px; }
+
+/* KM-140 Welle 1: Onboarding-Hinweis, Fokus-Konturen & Reduced-Motion */
+.kfab-onb{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;border-radius:12px;background:rgba(15,118,110,.22);border:1.5px solid rgba(45,212,191,.45);color:#f1f5f9;font-size:13px;line-height:1.45}
+.kfab-onb-txt{flex:1 1 240px;min-width:0}
+.kfab-onb-btn{flex:0 0 auto;border:0;border-radius:999px;padding:6px 14px;background:#14b8a6;color:#042f2e;font-weight:800;font-size:12.5px;cursor:pointer}
+.kfab-onb-btn:hover,.kfab-onb-btn:focus-visible{background:#2dd4bf;outline:2px solid #f8fafc;outline-offset:2px}
+.kfab-node:focus-visible,.kfab-mpin:focus-visible,.kfab-sbtn:focus-visible,.kfab-tab:focus-visible,.kfab-modebtn:focus-visible,.kfab-start-btn:focus-visible,.kfab-zoom-cta:focus-visible,.kfab-back-btn:focus-visible{outline:3px solid #fbbf24!important;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){
+  .kfab-pulse-ring,.kfab-begleiter,.kfab-island-layer,.kfab-detail-layer,.kfab-node,.kfab-mpin{animation:none!important;transition:none!important}
+}

@@ -126,3 +126,23 @@
   /* Dialog „Mein Stand“: voll deckend, nichts scheint durch */
   .kf-st-sheet{background:#1e293b !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
 }
+
+/* KM-140 Welle 1: Instant-Schnellsuche im Portal (Akademiker-Modus & Lehrermenue) */
+.kfm-suche{display:flex;align-items:center;gap:8px;margin:10px 0 12px;padding:8px 12px;border-radius:14px;background:var(--glass,rgba(255,255,255,.78));border:1.5px solid var(--line,rgba(15,23,42,.12));box-shadow:0 4px 14px rgba(15,23,42,.05);max-width:100%;box-sizing:border-box}
+.kfm-suche-ic{font-size:16px;flex:0 0 auto;opacity:.8}
+.kfm-suche-inp{flex:1 1 auto;min-width:0;border:0;background:transparent;color:var(--ink,#0f172a);font:inherit;font-size:15px;padding:4px 2px;outline:none}
+.kfm-suche-inp::placeholder{color:var(--ink2,#64748b)}
+.kfm-suche-inp::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none}
+.kfm-hidden,.kfm-suche-leer[hidden],.kfm-suche-clr[hidden]{display:none!important}
+.kfm-suche:focus-within{border-color:#0f766e;box-shadow:0 0 0 3px rgba(15,118,110,.18)}
+.kfm-suche-cnt{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--ink2,#475569);white-space:nowrap}
+.kfm-suche-clr{flex:0 0 auto;border:0;background:rgba(100,116,139,.16);color:var(--ink,#0f172a);width:26px;height:26px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.kfm-suche-clr:hover,.kfm-suche-clr:focus-visible{background:#0f766e;color:#fff;outline:2px solid #0f766e;outline-offset:1px}
+.kfm-suche-leer{margin:12px 0;padding:16px;border-radius:14px;text-align:center;color:var(--ink2,#475569);display:flex;flex-direction:column;align-items:center;gap:10px}
+.kfm-suche-leer p{margin:0;font-size:14px}
+@media (prefers-color-scheme:dark){
+  .kfm-suche{background:rgba(30,41,59,.78);border-color:rgba(148,163,184,.28)}
+  .kfm-suche-inp{color:#f8fafc}
+  .kfm-suche-cnt{color:#cbd5e1}
+  .kfm-suche-clr{background:rgba(148,163,184,.22);color:#f8fafc}
+}
