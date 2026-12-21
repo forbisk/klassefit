@@ -136,8 +136,8 @@ html.kf-mobil .k10 .st .f{white-space:normal}
 .k10 .slide.chapter .goals span span::before{content:none}
 .k10 .slide.chapter .goals{font-size:38px}
 .k10 .roadmap{grid-template-columns:repeat(3,1fr);gap:26px}
-.k10 .roadmap .stop{height:210px}.k10 .roadmap .stop b{font-size:42px}.k10 .roadmap .stop small{font-size:26px}
-.k10 .roadmap .stop .emoji{font-size:72px}
+.k10 .roadmap .stop{min-height:230px;height:auto;padding-top:86px}.k10 .roadmap .stop b{font-size:36px;line-height:1.15}.k10 .roadmap .stop small{font-size:24px}
+.k10 .roadmap .stop .emoji{font-size:54px;line-height:1}
 .k10 .kons{display:grid;grid-template-columns:1fr 1fr;gap:34px;flex:1;min-height:0}
 .k10 .kons .kc{background:#fff;border-radius:26px;box-shadow:var(--shadow);padding:18px 26px;display:flex;flex-direction:column;min-height:0}
 .k10 .kons h3{font:600 40px var(--font-head);margin:0 0 8px;color:var(--accent)}

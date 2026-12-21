@@ -91,3 +91,9 @@ html.kf-mobil .tasks.g8>.tcol>div{grid-column:auto!important;min-width:0}
 html.kf-mobil .lsg .lfig svg{width:100%!important;height:auto!important;min-width:0!important}
 html:not(.kf-mobil) .lsg .lfig{flex:0 1 400px}
 html:not(.kf-mobil) .lsg .lfig svg{width:100%!important;height:auto;min-height:0;max-height:calc(170px * var(--gfs,1.3))}
+
+/* Welle 2: große Beamer-lesbare Aufgabenbilder */
+#stage .slide .ffig.fgross svg{height:310px!important;max-height:310px;width:auto;max-width:100%}
+html.kf-mobil #stage .slide .ffig.fgross svg{height:auto!important;max-height:none;width:100%}
+
+#stage .slide .tasks.kf-niv-auf .task-i .ffig.fgross svg{height:285px!important;max-height:285px!important;width:auto!important;max-width:100%}

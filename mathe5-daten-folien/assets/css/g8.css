@@ -198,3 +198,8 @@ html.kf-mobil #stage .slide .ffig.fks svg{height:auto!important;max-height:none;
 html.kf-mobil .tm{white-space:normal}
 /* Wertetabellen auf Folien Beamer-groß */
 .slide table.wt{font-size:40px}
+
+/* Welle-3-SVGs: größere Strichlisten & Säulendiagramme für Beamer */
+#stage .tasks.kf-niv-auf .task-i svg[aria-label^="Strichliste"]{height:54px!important;max-height:58px!important;width:auto!important;margin:0 4px}
+#stage .tasks.kf-niv-auf .task-i .ffig svg{max-height:390px!important;max-width:760px!important;width:100%!important;height:auto!important}
+html.kf-mobil #stage .tasks.kf-niv-auf .task-i svg[aria-label^='Strichliste']{height:38px!important}

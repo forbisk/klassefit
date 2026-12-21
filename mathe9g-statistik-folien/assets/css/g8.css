@@ -91,3 +91,8 @@ html.kf-mobil .tasks.g8>.tcol>div{grid-column:auto!important;min-width:0}
 html.kf-mobil .lsg .lfig svg{width:100%!important;height:auto!important;min-width:0!important}
 html:not(.kf-mobil) .lsg .lfig{flex:0 1 400px}
 html:not(.kf-mobil) .lsg .lfig svg{width:100%!important;height:auto;min-height:0;max-height:calc(170px * var(--gfs,1.3))}
+
+/* Welle-3-SVGs: große Beamer-lesbare Histogramme & Boxplots */
+#stage .tasks.kf-niv-auf .task-i:has(.ffig svg[aria-label='Boxplot']),#stage .tasks.kf-niv-auf .task-i:has(.ffig svg[aria-label='Histogramm']){grid-column:1 / -1}
+#stage .slide .tasks.kf-niv-auf .task-i .ffig svg.fig{width:100%!important;max-width:660px!important;height:auto!important;max-height:280px!important;display:block;margin:8px auto 0}
+html.kf-mobil #stage .slide .tasks.kf-niv-auf .task-i .ffig svg.fig{max-height:none!important;max-width:100%!important}

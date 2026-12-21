@@ -75,3 +75,19 @@ html.kf-mobil #stage .kon-m{display:flex;flex-direction:column;gap:18px}
 .kon:has(.kl12.visible) .ks12{opacity:1;visibility:visible}
 .kon:has(.kl12.visible):not(:has(.kl13.visible)) .kt12{opacity:1;visibility:visible}
 .kon:has(.kl12.visible):not(:has(.kl13.visible)) li.kl12{background:#fff3c4;box-shadow:0 0 0 4px #f2b01e}
+
+/* Welle-3-SVGs: große Beamer-lesbare Aufgabenfiguren in Klasse 8 Kreise */
+#stage .tasks.kf-niv-auf .task-i .tfig{margin:10px 0 0}
+#stage .tasks.kf-niv-auf .task-i .tfig .kfig{height:220px!important;max-height:230px!important;width:auto!important;max-width:100%!important}
+#stage .tasks.kf-niv-auf.dn .task-i .tfig .kfig{height:195px!important;max-height:205px!important;width:auto!important;max-width:100%!important}
+html.kf-mobil #stage .tasks.kf-niv-auf .task-i .tfig .kfig{height:auto!important;max-height:none!important;width:100%!important}
+
+/* Welle-4-Fix: 2-Spalten-Breitlayout für Aufgaben mit großer Figur rechts (wie 9g-QF #16) */
+#stage .tasks.kf-niv-2sp>.tcol .task-i.kf-wide-fig{grid-column:1 / -1;align-items:center}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig{align-items:center}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig>.kf-fig-split{display:flex;align-items:center;justify-content:space-between;gap:28px;flex:1}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig .kf-fig-txt{flex:1;min-width:260px}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig .tfig{margin:0;flex:0 0 auto;display:flex;justify-content:center;align-items:center}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig .tfig .kfig{height:310px!important;max-height:330px!important;width:auto!important;max-width:520px!important}
+html.kf-mobil #stage .tasks.kf-niv-auf .task-i.kf-wide-fig>.kf-fig-split{flex-direction:column;align-items:flex-start}
+html.kf-mobil #stage .tasks.kf-niv-auf .task-i.kf-wide-fig .tfig .kfig{height:auto!important;max-height:none!important;width:100%!important}

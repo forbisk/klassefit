@@ -198,3 +198,11 @@ html.kf-mobil #stage .slide .ffig.fks svg{height:auto!important;max-height:none;
 html.kf-mobil .tm{white-space:normal}
 /* Wertetabellen auf Folien Beamer-groß */
 .slide table.wt{font-size:40px}
+
+/* Welle 6: Große, Beamer-lesbare Zahlenstrahlen in Aufgaben & Lösungen */
+#stage .tasks .task-i{align-items:flex-start}
+#stage .tasks .task-i > .k, #stage .tasks .task-a .q > .k{flex:0 0 auto!important;width:auto!important}
+#stage .tasks .task-i > span:not(.k), #stage .tasks .task-a .q > span:not(.k){flex:1 1 auto;min-width:0;text-align:left}
+#stage .tasks .ffig{width:100%;margin:16px 0 4px}
+#stage .tasks .ffig svg.kf-numline{width:100%!important;max-width:100%!important;height:auto!important;min-height:175px!important;display:block}
+html.kf-mobil #stage .tasks .ffig svg.kf-numline{min-height:0!important}

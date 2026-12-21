@@ -80,3 +80,28 @@ html.pp-vs .ppbar{top:104px}
 html.pp-vs .ppt,html.pp-vs .ppr,html.pp-vs .pphead,html.pp-vs .ppheft,html.pp-vs .rp-panel{scroll-margin-top:13rem}
 
 .ppnw{white-space:nowrap}
+
+/* Phase 3B: 2 Modi + Übungsmodus-Hilfen + Trainingslinks */
+.ppmodi{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0}
+.ppmode{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:16px;border:2px solid var(--cb);background:var(--card)}
+.ppmode.ueb{border-color:rgba(16,185,129,.45);background:linear-gradient(180deg,rgba(16,185,129,.07),var(--card))}
+.ppmode.echt{border-color:rgba(124,92,255,.45);background:linear-gradient(180deg,rgba(124,92,255,.07),var(--card))}
+.ppmode-tag{display:inline-flex;align-self:flex-start;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:rgba(124,92,255,.14);color:var(--acct)}
+.ppmode.ueb .ppmode-tag{background:rgba(16,185,129,.15);color:#047857}
+[data-th="dark"] .ppmode.ueb .ppmode-tag{color:#6ee7b7}
+.ppmode ul{margin:2px 0 6px 18px;padding:0;font-size:.92rem;line-height:1.45}
+.ppmode .btn{margin-top:auto}
+.ppu-box{margin-top:10px;padding-top:10px;border-top:1px dashed var(--cb)}
+.ppu-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.ppu-tipp{margin-top:8px;padding:8px 11px;border-radius:10px;background:rgba(245,158,11,.13);border:1px solid rgba(245,158,11,.35);font-size:.92rem}
+.ppu-fbk{margin-top:8px;padding:9px 12px;border-radius:10px;font-size:.93rem;font-weight:600}
+.ppu-fbk.ok{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.4);color:#047857}
+.ppu-fbk.teil{background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.45);color:#b45309}
+.ppu-fbk.bad{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.38);color:#b91c1c}
+[data-th="dark"] .ppu-fbk.ok{color:#6ee7b7}[data-th="dark"] .ppu-fbk.teil{color:#fcd34d}[data-th="dark"] .ppu-fbk.bad{color:#fca5a5}
+.ppu-loes{margin-top:8px;padding:8px 12px;border-radius:10px;background:rgba(124,92,255,.09);border:1px solid rgba(124,92,255,.25);font-size:.9rem}
+.ppu-loes ol{margin:4px 0 0 18px;padding:0}
+.pptrain-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.ppmode-chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:700;background:rgba(124,92,255,.14);color:var(--acct);margin-left:6px}
+.ppmode-chip.ueb{background:rgba(16,185,129,.16);color:#047857}
+[data-th="dark"] .ppmode-chip.ueb{color:#6ee7b7}

@@ -87,3 +87,9 @@ html.kf-mobil #stage .two.vier{grid-template-columns:repeat(2,1fr)!important}
 /* k9: Skizzen in Karten groß */
 .slide .figwrap svg{width:100%!important;max-height:430px}
 .slide .tasks .tfig svg,.slide .task-i svg{max-height:260px;width:auto}
+
+/* Welle 2: große Beamer-lesbare Aufgabenbilder */
+#stage .slide .ffig.fgross svg{height:330px!important;max-height:330px;width:auto;max-width:100%}
+html.kf-mobil #stage .slide .ffig.fgross svg{height:auto!important;max-height:none;width:100%}
+
+#stage .slide .tasks.kf-niv-auf .task-i .ffig.fgross svg{height:310px!important;max-height:310px!important;width:auto!important;max-width:100%}

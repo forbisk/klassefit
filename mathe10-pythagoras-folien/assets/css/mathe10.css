@@ -93,3 +93,7 @@ html.kf-mobil .loes1{flex-direction:column}html.kf-mobil .loes1 .lfig{width:100%
 .tasks.figcols .tcol>h3{grid-column:1/-1}
 .tasks.figcols .task-i .tq{flex-direction:column;align-items:stretch;gap:14px}
 .tasks.figcols .task-i .tfig svg{width:100%;max-width:none;max-height:420px}
+
+/* Welle-3-SVGs: größere Aufgaben-Dreiecke am Beamer */
+#stage .tasks.kf-niv-auf .task-i .tfig svg{max-height:310px!important;width:auto!important;max-width:100%!important}
+html.kf-mobil #stage .tasks.kf-niv-auf .task-i .tfig svg{max-height:none!important;width:100%!important}

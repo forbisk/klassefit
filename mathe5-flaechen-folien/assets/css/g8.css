@@ -198,3 +198,12 @@ html.kf-mobil #stage .slide .ffig.fks svg{height:auto!important;max-height:none;
 html.kf-mobil .tm{white-space:normal}
 /* Wertetabellen auf Folien Beamer-groß */
 .slide table.wt{font-size:40px}
+
+/* Welle-4-Fix: 2-Spalten-Breitlayout für große Figuren rechts in Klasse 5 Flächen */
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig{align-items:center}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig>.kf-fig-split{display:flex;align-items:center;justify-content:space-between;gap:28px;flex:1}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig .kf-fig-txt{flex:1;min-width:260px}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig .ffig{margin:0;flex:0 0 auto;display:flex;justify-content:center;align-items:center}
+#stage .tasks.kf-niv-auf .task-i.kf-wide-fig .ffig svg{max-height:360px!important;height:auto!important;width:460px!important;max-width:520px!important}
+html.kf-mobil #stage .tasks.kf-niv-auf .task-i.kf-wide-fig>.kf-fig-split{flex-direction:column;align-items:flex-start}
+html.kf-mobil #stage .tasks.kf-niv-auf .task-i.kf-wide-fig .ffig svg{height:auto!important;max-height:none!important;width:100%!important}
