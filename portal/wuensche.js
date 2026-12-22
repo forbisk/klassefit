@@ -47,7 +47,7 @@
     var sel = el("select", { id: "wu-seite", "aria-label": "Welche Seite?" }, [el("option", { value: "", text: "– bitte wählen –" }), el("option", { value: "portal", text: "Portal allgemein" })]
       .concat((ctx.seiten() || []).filter(function (s) { return s && s.key; }).map(function (s) { return el("option", { value: s.key, text: s.titel || s.key }); }))
       .concat([el("option", { value: "sonstiges", text: "Sonstiges" })]));
-    var ta = el("textarea", { id: "wu-text", maxlength: String(MAXT), rows: "5", placeholder: lehrer ? "Was ist aufgefallen / was soll anders werden?" : "Was ist passiert? Oder was wünschst du dir? Schreib es kurz auf." });
+    var ta = el("textarea", { id: "wu-text", maxlength: String(MAXT), rows: "5", placeholder: lehrer ? "Was ist aufgefallen / was soll anders werden?" : "Was ist passiert? Oder was wünschst du dir? (Bitte keine Namen, E-Mails oder Telefonnummern eingeben.)" });
     var cnt = el("div", { class: "wu-cnt", text: "0 / " + MAXT });
     ta.addEventListener("input", function () { cnt.textContent = ta.value.length + " / " + MAXT; });
     var prev = el("div", { class: "wu-prev" }), fin = el("input", { type: "file", accept: "image/*", id: "wu-bild" });
@@ -64,7 +64,7 @@
       el("p", { class: "muted small", text: lehrer ? "Landet im Blatt „Wünsche“." : "Hast du einen Fehler gefunden oder eine Idee, was besser werden kann? Schreib es hier – dein Lehrer liest alles." }),
       el("div", { class: "wu-lbl", text: "Was möchtest du melden?" }), el("div", { class: "wu-typs" }, [tF, tW]),
       el("label", { class: "wu-lbl", for: "wu-seite", text: "Wo?" }), sel,
-      el("label", { class: "wu-lbl", for: "wu-text", text: "Beschreibung" }), ta, cnt,
+      el("label", { class: "wu-lbl", for: "wu-text", text: "Beschreibung" }), lehrer ? null : el("p", { class: "muted small", text: "Bitte keine Namen, E-Mails oder Telefonnummern eingeben." }), ta, cnt,
       bildOk ? el("label", { class: "wu-lbl", for: "wu-bild", text: "Bildschirmfoto (freiwillig, max. 2 MB)" }) : null, bildOk ? fin : null, bildOk ? prev : null,
       msg, send]);
     box.addEventListener("submit", function (e) {
