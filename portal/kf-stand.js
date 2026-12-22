@@ -470,7 +470,7 @@ function ensureCss() {
   var href = "kf-stand.css";
   var cur = document.currentScript || document.querySelector("script[src*='kf-stand.js']");
   if (cur && cur.src) href = cur.src.replace(/kf-stand\.js.*$/, "kf-stand.css");
-  else if (/\/portal(\/|$)/.test(location.pathname)) href = "kf-stand.css";
+  else if (document.documentElement.getAttribute("data-kf") === "portal" || /\/portal(\/|$)/.test(location.pathname)) href = /\/portal(\/|$)/.test(location.pathname) ? "kf-stand.css" : "portal/kf-stand.css";
   var l = document.createElement("link"); l.id = "kfStandCss"; l.rel = "stylesheet"; l.href = href;
   document.head.appendChild(l);
 }

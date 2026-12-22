@@ -97,7 +97,7 @@ function planen() { clearTimeout(timer); var w = fehler ? Math.min(600000, INTER
 function laden(sofort) {
   if (busy) return; if (document.hidden && !sofort) return planen();
   if (DEMO) { zeigen(demo()); return planen(); }
-  if (!LEHRER || !window.PORTAL_API) { document.getElementById("kw").innerHTML = '<p class="kw-hinweis">Bitte zuerst im <a href="./" style="color:#fde68a">Portal</a> als Lehrkraft anmelden.</p>'; return; }
+  if (!LEHRER || !window.PORTAL_API) { document.getElementById("kw").innerHTML = '<p class="kw-hinweis">Bitte zuerst im <a href="../" style="color:#fde68a">Portal</a> als Lehrkraft anmelden.</p>'; return; }
   busy = true; var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 8000);
   fetch(window.PORTAL_API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ action: "gami_klasse", token: sess.token, klasse: klasse }), signal: ctl ? ctl.signal : undefined })
     .then(function (r) { return r.json(); })

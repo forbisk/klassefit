@@ -34,7 +34,7 @@
       if (/^test[._]/i.test(String(s.benutzer)) && !(W.KF_SEITZEIT_TEST && W.KF_SEITZEIT_TEST.allowTest)) return null;
       return s;
     }
-    function onPortal() { return /\/portal(\/|\/index\.html?)?$/.test(location.pathname || ""); }
+    function onPortal() { var p = (location.pathname || "").replace(/\/index\.html?$/, "/"); return (document.documentElement && document.documentElement.getAttribute("data-kf") === "portal") || p === "/" || p === "/unterricht/" || /\/portal\/?$/.test(p); }
 
     function seiteOf() {
       var path = String((location && location.pathname) || "").replace(/\/+$/, "");

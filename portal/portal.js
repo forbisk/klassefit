@@ -8,6 +8,8 @@
   try { if (/; wv\)/.test(navigator.userAgent || "")) document.documentElement.classList.add("kf-wv"); } catch (e) {}
 
   "use strict";
+  var SITE_ROOT = /\/portal(\/|$)/.test(location.pathname || "") ? "../" : "";
+  var PORTAL_BASE = SITE_ROOT ? "" : "portal/";
   var LS = "tfgs_portal_v1", LSC = "tfgs_portal_cache", LSG = "tfgs_portal_gates";
   var API = window.PORTAL_API || "";
   var FACH = { mathe: "Mathe", informatik: "Informatik", klasse: "Klasse", privat: "Sonstiges" };
@@ -202,7 +204,7 @@
     var w; try { w = decodeURIComponent(m[1]); } catch (e) { return ""; }
     /* Passwort-Fix 17.12.2026: strenge Allowlist – nur relativer Pfad <ordner>/<datei>, kein //, kein http:, kein .. */
     var p = /^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+$/.exec(w);
-    return p && w.indexOf("..") < 0 && w.indexOf("//") < 0 ? "../" + w : "";
+    return p && w.indexOf("..") < 0 && w.indexOf("//") < 0 ? SITE_ROOT + w : "";
   }
   function gehWeiter() { var z = weiterZiel(); if (z) { try { history.replaceState(null, "", location.pathname); } catch (e) {} location.replace(z + "?kf_retry=1"); return true; } return false; }   /* kf_retry: Schleifenschutz der Zielseite (Passwort-Fix 17.12.2026) */
   /* 09.11.2026: Nichts aus dem Speicher anzeigen, bevor der Server Sitzung + klassengefilterte Liste bestätigt hat (vorher blitzte die
@@ -269,7 +271,7 @@
         else { btn.disabled = false; err.textContent = r.error || "Anmeldung fehlgeschlagen."; code.value = ""; code.focus(); }
       });
     } },
-      h("div", { class: "logo kf" }, h("img", { src: "../fp/brand/klassefit-icon.svg", alt: "", width: "76", height: "76" })), h("h1", { class: "kf-wm" }, h("img", { src: "../fp/brand/klassefit-wordmark.svg", alt: "KlasseFit", width: "220", height: "41" })),
+      h("div", { class: "logo kf" }, h("img", { src: SITE_ROOT + "fp/brand/klassefit-icon.svg", alt: "", width: "76", height: "76" })), h("h1", { class: "kf-wm" }, h("img", { src: "../fp/brand/klassefit-wordmark.svg", alt: "KlasseFit", width: "220", height: "41" })),
       h("p", { class: "sub muted", text: "Melde dich einmal an. Danach bleibst du auf diesem Gerät angemeldet." }),
       h("label", { class: "field" }, h("span", { text: "Benutzername" }), user),
       h("label", { class: "field" }, h("span", { text: "Code" }), h("span", { class: "pw-wrap" }, code, h("button", { type: "button", class: "pw-eye", "aria-label": "Code anzeigen", "aria-pressed": "false", text: "👁", onclick: function (e) { e.preventDefault(); var zeig = code.type === "password"; code.type = zeig ? "text" : "password"; this.setAttribute("aria-pressed", zeig ? "true" : "false"); this.setAttribute("aria-label", zeig ? "Code verbergen" : "Code anzeigen"); code.focus(); } }))),
@@ -356,14 +358,14 @@
       } catch (e) {}
     };
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
-      onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
+      onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = SITE_ROOT + s.ordner + "/"; } });
     /* 02.12.2026: Lehrkraft-Werkzeuge direkt an der Karte (Beamer-Ansicht/Übersicht der Informatik-6-Stationen), gleiche Sitzung, kein eigener Link/Passwort */
     var werkzeuge = (istLehrkraft() && LEHRER_WERKZEUG[s.key] && okFolder(s.ordner)) ? LEHRER_WERKZEUG[s.key].map(function (w) {
       return h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: w[0],
-        onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/" + w[1]; } }); }) : [];
+        onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = SITE_ROOT + s.ordner + "/" + w[1]; } }); }) : [];
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: dupText(s) }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
       !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }), werkzeuge);
-    var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
+    var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: (S.sess && S.sess.rolle === "lehrer") ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags),
@@ -723,6 +725,58 @@
   }
   function eigeneStufeGet() { var v = lsGet(LS_STUFE); return v && S.sess && String(v.u || "").toLowerCase() === String(S.sess.benutzer || "").toLowerCase() ? v.s : 0; }
   function eigeneStufeSet(n) { if (S.sess) lsSet(LS_STUFE, { u: S.sess.benutzer, s: n }); }
+
+  /* 22.12.2026 (App-Quick-Win): „3-Minuten-Quickfix“ aus „Meine Lücken“ direkt auf der Schüler-Startseite.
+     Liest lokalen Lücken-Cache oder holt luecken_profil einmalig pro Sitzung (kein Polling). Unsichtbar ohne offene Lücken. */
+  function quickfixKarte(all) {
+    if (!S.sess) return null;
+    var isPreview = S.sess.rolle === "lehrer" && !!S.sv;
+    if (S.sess.rolle === "lehrer" && !isPreview) return null;
+    var lkSeite = (all || []).filter(function (s) { return hauptOf(s) === "luecken" && s.art !== "test"; })[0];
+    var lkOrdner = lkSeite && (lkSeite.ordner || lkSeite.key); if (!lkOrdner) return null;
+    var user = isPreview ? S.sv.benutzer : S.sess.benutzer;
+    var prof = null;
+    if (isPreview && S.svLk && S.svLk.ok) {
+      var me = (S.svLk.schueler || []).filter(function (x) { return x.benutzer === user; })[0];
+      if (me && me.zellen) {
+        var T = {}; (S.svLk.themen || []).forEach(function (t) { T[t.id] = t.titel; });
+        prof = { themen: Object.keys(me.zellen).map(function (id) { return Object.assign({ id: id, titel: T[id] || id }, me.zellen[id]); }) };
+      }
+    } else if (!isPreview) {
+      if (S.lkQuick && S.lkQuick.user === user && S.lkQuick.prof) prof = S.lkQuick.prof;
+      else {
+        try {
+          var loc = JSON.parse(localStorage.getItem("lk10a-v1|" + user) || "null");
+          if (loc && loc.prof && Array.isArray(loc.prof.themen)) prof = loc.prof;
+        } catch (e) {}
+        if (!S.lkQuick || S.lkQuick.user !== user) {
+          S.lkQuick = { user: user, busy: true, prof: prof };
+          api({ action: "luecken_profil", token: S.sess.token }).then(function (r) {
+            if (S.lkQuick && S.lkQuick.user === user) {
+              S.lkQuick.busy = false;
+              if (r && r.ok && Array.isArray(r.themen)) { S.lkQuick.prof = r; if (!S.thema) render(); }
+            }
+          });
+        }
+      }
+    }
+    if (!prof || !Array.isArray(prof.themen)) return null;
+    var offen = prof.themen.filter(function (t) { return t && t.status === "offen"; })
+      .sort(function (a, b) { return (+a.rang || 99) - (+b.rang || 99); });
+    if (!offen.length) return null;
+    var top = offen[0];
+    var titel = top.titel || top.name || top.id;
+    var href = SITE_ROOT + encodeURIComponent(lkOrdner) + "/" + (isPreview ? "?vorschau" : "") + "#/t/" + encodeURIComponent(top.id);
+    return h("a", { class: "kf-quickfix glass", href: href, "data-quickfix": top.id },
+      h("div", { class: "qf-left" },
+        h("span", { class: "qf-badge", text: "⚡ 3-Minuten-Quickfix" }),
+        h("div", { class: "qf-title", text: "Dringendste Lücke: " + titel }),
+        h("div", { class: "qf-sub", text: offen.length + (offen.length === 1 ? " offene Lücke" : " offene Lücken") + " · 1–2 kurze Aufgaben starten" })
+      ),
+      h("span", { class: "qf-cta", text: "Starten →" })
+    );
+  }
+
   function studentMenu(all) {
     if (!(S.sess && S.sess.rolle === "lehrer")) all = (all || []).filter(function (s) { return !isDuplikatVersteckt(s); });
     var box = h("div", { class: "smenu" });
@@ -931,12 +985,13 @@
             else localStorage.removeItem("tfgs_sc_exp_" + s.ordner);
           } catch (e) {}
         }
-        location.href = "../" + s.ordner + "/";
+        location.href = SITE_ROOT + s.ordner + "/";
       };
       var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null;
       if (antw) kids.push(antw);
       if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */
       if (window.KFGami && KFGami.portalKarte) { try { kids.push(KFGami.portalKarte()); } catch (e) {} } /* KM-129: Wappen/XP (privat, nur eigene Daten) */
+      var qfCard = quickfixKarte(eigeneSeiten); if (qfCard) kids.push(qfCard); /* 22.12.2026: 3-Minuten-Quickfix aus Meine Lücken */
       if (window.KFAbenteuer && KFAbenteuer.modusLeiste) {
         try { kids.push(KFAbenteuer.modusLeiste({ onModeChange: render })); } catch (e) {}
       }
@@ -1046,7 +1101,7 @@
   }
   function svCard(s, vor) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material, z = svZelle(s.key);
-    var href = okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" + (isTest && z && /^[A-E]$/.test(z.gruppe) ? "&gruppe=" + z.gruppe : "") : "") : "#";
+    var href = okFolder(s.ordner) ? SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" + (isTest && z && /^[A-E]$/.test(z.gruppe) ? "&gruppe=" + z.gruppe : "") : "") : "#";
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */       isDuplikatVersteckt(s) && h("span", { class: "tag test", text: dupText(s) }),
       z && z.pct != null ? h("span", { class: "tag sv-pc", title: "Fortschritt laut Dashboard (nur für dich sichtbar)", text: "📊 " + Math.round(z.pct) + " %" + (z.note ? " · Note " + z.note : "") }) : null);
     return h("a", { class: "card glass", href: href, target: "_blank", rel: "noopener" },
@@ -1091,7 +1146,7 @@
         if (!s || !okFolder(s.ordner)) return;
         if (S.gates && S.gates[s.ordner]) { try { localStorage.setItem(gateKeyName(s.ordner), S.gates[s.ordner]); } catch (e) {} }
         var vor = !!VORSCHAU_ART[s.art];
-        location.href = "../" + s.ordner + "/" + (vor ? "?vorschau" : "");
+        location.href = SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" : "");
       };
       try { out.push(KFAbenteuer.portalAnsicht({ vorschau: true, seiten: all, klasse: k.klasse, openSite: openSvAb })); } catch (e) {}
       out.push(h("details", { class: "glass kfab-alle-themen" },
@@ -1974,7 +2029,7 @@
       lzBox,
       window.KFMotivLehrer && lzOk(d) && vU.sch.length ? KFMotivLehrer.box(h, d, vU, { titel: S.dashKlasse ? "Klasse " + S.dashKlasse : "", open: function (id) { openDetail(id); } }) : null,   // KM-50: Lernserien (nur Lehrkraft)
       window.KFGami && KFGami.lehrerLink && S.dashKlasse ? KFGami.lehrerLink(S.dashKlasse) : null,   // KM-129: Klassen-Wappen am Beamer (anonyme Summe)
-      S.sess && S.sess.rolle === "lehrer" ? h("a", { class: "btn small", id: "kbLink", target: "_blank", rel: "noopener", href: "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : ""), text: "📽️ Klassen-Beamer" + (S.dashKlasse ? " (" + S.dashKlasse + ")" : "") + " – live, ohne Namen", style: "display:inline-block;margin:0 0 8px 8px" }) : null,   // KM-135: zentrale Klassen-Beamer-Ansicht (nur Lehrkraft)
+      S.sess && S.sess.rolle === "lehrer" ? h("a", { class: "btn small", id: "kbLink", target: "_blank", rel: "noopener", href: PORTAL_BASE + "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : ""), text: "📽️ Klassen-Beamer" + (S.dashKlasse ? " (" + S.dashKlasse + ")" : "") + " – live, ohne Namen", style: "display:inline-block;margin:0 0 8px 8px" }) : null,   // KM-135: zentrale Klassen-Beamer-Ansicht (nur Lehrkraft)
       window.KFAbenteuer && KFAbenteuer.lehrerKnopf ? KFAbenteuer.lehrerKnopf(function () { return S.seiten.filter(kopSichtbar); }) : null,   // KM-139 Stufe 4: Abenteuer-Vorschau (ohne Schuelerlogin)
       lzOk(d) && v.sch.length ? null : h("div", { class: "tiles" }, [[v.sch.length, "Schüler"], [week, "aktiv (7 Tage)"], [started, "mit Fortschritt"], [v.sch.length - started, "ohne Fortschritt"]].map(function (t) { return h("div", { class: "tile glass" }, h("b", { text: String(t[0]) }), h("span", { text: t[1] })); })),
       lzOk(d) && v.sch.length ? null : h("div", { class: "aklg", title: "Gezählt werden nur Minuten mit geöffneter Lernseite und Bedienung (Tippen/Scrollen) in der letzten Minute, nur bei Anmeldung im Portal." },

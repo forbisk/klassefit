@@ -16,12 +16,10 @@
   var PORTAL = (function () {
     try {
       var p = location.pathname || "";
-      var i = p.indexOf("/portal");
-      if (i >= 0) return p.slice(0, i + "/portal".length) + "/";
-      // GitHub-Pages-Kopie: /unterricht/<site>/… → /unterricht/portal/; klassefit.de: /<site>/… → /portal/
-      if (/^\/unterricht\//.test(p)) return "/unterricht/portal/";
+      // GitHub-Pages-Kopie: /unterricht/<site>/… → /unterricht/; klassefit.de: /<site>/… → /
+      if (/^\/unterricht(\/|$)/.test(p)) return "/unterricht/";
     } catch (e) {}
-    return "/portal/";
+    return "/";
   })();
   var stack = [];
   var guard = null;
@@ -32,7 +30,8 @@
 
   function portalHome() {
     var p = (location.pathname || "").replace(/\/index\.html?$/, "/");
-    return /\/portal\/?$/.test(p) && !(location.hash || "").replace(/^#\/?$/, "");
+    var isP = (document.documentElement && document.documentElement.getAttribute("data-kf") === "portal") || p === "/" || p === "/unterricht/" || /\/portal\/?$/.test(p);
+    return isP && !(location.hash || "").replace(/^#\/?$/, "");
   }
   function canHistoryBack() {
     /* Nur zu einer ANDEREN Seite derselben Origin (z.B. Portal→Missionen).
@@ -259,7 +258,7 @@
   function jget(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
   function jset(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function sess() { var s = jget(SESS); if (!s || !s.token || !s.benutzer) return null; var r = String(s.rolle || "schueler"); if (r === "lehrer" || r === "test" || (/^test[._]/i.test(String(s.benutzer)) && !(W.KF_AKTIV_TEST && W.KF_AKTIV_TEST.allowTest))) return null; return s; }
-  function onPortal() { return /\/portal(\/|\/index\.html?)?$/.test(location.pathname || ""); }
+  function onPortal() { var p = (location.pathname || "").replace(/\/index\.html?$/, "/"); return (document.documentElement && document.documentElement.getAttribute("data-kf") === "portal") || p === "/" || p === "/unterricht/" || /\/portal\/?$/.test(p); }
   function tag(t) { var d = new Date(t || Date.now()); return d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2); }
   function st() { var s = jget(LS); if (!s || typeof s !== "object") s = {}; s.p = s.p && typeof s.p === "object" ? s.p : {}; return s; }
   function prune(s) { var lim = tag(Date.now() - 7 * 86400000); Object.keys(s.p).forEach(function (k) { if (!(k >= lim) || !(+s.p[k] > 0)) delete s.p[k]; }); }

@@ -746,7 +746,7 @@ exports.init = init;
   function portalUrl(withWeiter) {
     var b = portalBase(); if (b === null) return null;
     var w = withWeiter ? weiterParam() : "";
-    return b + "portal/" + (w ? "?weiter=" + w : "");
+    return b + (w ? "?weiter=" + w : "");
   }
   /* Schleifenschutz: vor jeder Umleitung wird kf_gate_retry_<ordner> in sessionStorage gesetzt; das Portal haengt
      beim Ruecksprung zusaetzlich ?kf_retry=1 an. Kommt die Seite damit zurueck, ohne zu entschluesseln, wird NICHT
@@ -880,6 +880,6 @@ exports.init = init;
 </script>
 <script data-pwa>window.__TFGS_PWA={"sw": "sw.js", "scope": "./", "ctx": "gate", "pageHint": false};</script>
 <script data-pwa src="kf-pwa.js?v=934b85306c"></script>
-<script data-kf-zurueck src="kf-zurueck.js?v=4ce3d0b4fd"></script>
+<script data-kf-zurueck src="kf-zurueck.js?v=2fa70b650f"></script>
 </body>
 </html>

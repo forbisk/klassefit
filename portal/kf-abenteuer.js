@@ -705,7 +705,8 @@ function mountAbenteuerView(rootEl, opts) {
   function siteHref(s) {
     if (!s || !s.ordner) return "#";
     var vor = state.vorschau && { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 }[s.art];
-    return "../" + s.ordner + "/" + (vor ? "?vorschau" : "");
+    var sr = /\/portal(\/|$)/.test(location.pathname || "") ? "../" : "";
+    return sr + s.ordner + "/" + (vor ? "?vorschau" : "");
   }
 
   function handleOpenSite(e, s, inselId, stationNr) {

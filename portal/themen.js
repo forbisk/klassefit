@@ -100,8 +100,9 @@ function compute(src){
      mathe10-ssk-selbst bleibt für den vorhandenen Stand (nicht verschoben) und die Lehreransicht. */
   var UEBEN = {ssk: "mathe10-trigonometrie-selbst"};   /* KM-68: T8–T12 jetzt auf der gemeinsamen Trigonometrie-Seite */
   th.forEach(function(t){
-    var f = t.left[0]; t.link = f ? (f.legacy ? "../" + f.site + "/" : "../" + f.site + "/#" + f.id) : null;
-    if(UEBEN[t.id] && (t.link || t.hasTasks)) t.link = "../" + UEBEN[t.id] + "/";
+    var sb = (typeof document !== "undefined" && document.documentElement && document.documentElement.getAttribute("data-kf") === "portal" && !/\/portal(\/|$)/.test((typeof location !== "undefined" && location.pathname) || "")) ? "" : "../";
+    var f = t.left[0]; t.link = f ? (f.legacy ? sb + f.site + "/" : sb + f.site + "/#" + f.id) : null;
+    if(UEBEN[t.id] && (t.link || t.hasTasks)) t.link = sb + UEBEN[t.id] + "/";
   });
   return {themen:th, gesamt:g};
 }

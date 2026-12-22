@@ -251,7 +251,7 @@ function erfolg(info){ info = info || {}; var h = heute(), vor = stand(), neuTag
   if(ST.tage[h] === ST.ein.ziel){ msg = "🎯 Tagesziel geschafft!"; gross = true; abzeichen("tagesziel:1", "🎯", "Erstes Tagesziel geschafft"); }
   if(info.fertig){ var tn = info.fertig; if(abzeichen("thema:" + tn.id, "🏅", tn.name || "Thema geschafft")){ msg = "🏅 " + (tn.name ? tn.name + " – alles gelöst!" : "Thema geschafft!"); gross = true; } }
   aufraeumen(); speichern();
-  if(gross){ spiel("fertig"); konfetti(); } else spiel("richtig");
+  try{ if(!TEST && !ruhig() && navigator && typeof navigator.vibrate === "function") navigator.vibrate(gross ? 20 : 10); }catch(e){} if(gross){ spiel("fertig"); konfetti(); } else spiel("richtig");
   melde(msg, gross ? "gross" : (SPR.erfolg.indexOf(msg) >= 0 ? "lob" : "info"), {pose:"freude"}); hud(); alteSerieBald(); nativ(); return {msg:msg, gross:gross}; }
 function fehler(info){ info = info || {}; if(info.key && !ST.fehl[info.key]){ ST.fehl[info.key] = {t:Date.now(), l:String(info.label || "").slice(0, 80), u:info.url || ""}; mission(); speichern(); }
   spiel("falsch"); blase("mut", zufall(SPR.fehler)); }
@@ -345,7 +345,8 @@ function hud(){ if(TEST) return; var ort = hudOrt(); if(!ort && !document.queryS
 function tonWechsel(){ var m = tonModus(), n = m === "auto" ? (tonAn() ? "aus" : "an") : m === "an" ? "aus" : "auto"; try{ if(n === "auto") localStorage.removeItem(TON); else localStorage.setItem(TON, n); }catch(e){} if(n === "an" || (n === "auto" && tonAn())) spiel("richtig"); }
 function panelHtml(){ var s = stand(), wm = mission(), abz = Object.keys(ST.abz).map(function(k){ return ST.abz[k]; }).sort(function(a, b){ return b.t - a.t; });
   var slots = [0, 1, 2].map(function(i){ var k = wm.ids[i]; if(!k) return '<span class="kfm-slot kfm-mut">➕ Noch frei – füllt sich, wenn du eine Aufgabe falsch hast</span>';
-    var f = ST.fehl[k] || {}, zu = wm.zu.indexOf(k) >= 0, href = f.u ? "../" + f.u : "#";
+    var sb = (document.documentElement.getAttribute("data-kf") === "portal" && !/\/portal(\/|$)/.test(location.pathname || "")) ? "" : "../";
+    var f = ST.fehl[k] || {}, zu = wm.zu.indexOf(k) >= 0, href = f.u ? sb + f.u : "#";
     return '<a class="'+(zu ? "zu" : "")+'" href="'+esc(href)+'">'+(zu ? "✅" : "🧩")+' <span>'+esc(f.l || "Aufgabe")+'</span></a>'; }).join("");
   var m = tonModus();
   return '<div class="kfm-sheet" role="dialog" aria-modal="true" aria-labelledby="kfmT"><div class="kfm-kopf">'+maskSvg(s.heute ? "freude" : (s.pause ? "neutral" : "erinnerung"), 52)+'<h2 id="kfmT">Deine Lernserie</h2><button type="button" class="kfm-x" data-a="zu" aria-label="Schließen">✕</button></div>'
@@ -449,4 +450,148 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 function abzVonAussen(id, i, name){ if(TEST) return false; var n = abzeichen(String(id).slice(0, 120), i, name); if(n){ speichern(); hud(); } return n; }
 window.KFMotiv = {v:2, abz:abzVonAussen, erfolg:erfolg, fehler:fehler, stand:stand, melde:melde, zielJe:zielJe, panel:panel, portalKarte:portalKarte, spiel:spiel, konfetti:konfetti, maskSvg:maskSvg, figur:{aktiv:mAktiv, laden:mLaden, waehlen:mWaehlen, anwenden:mAnwenden},
   tonAn:tonAn, erinnerungSetzen:erinnerungSetzen, _t:{platz:platz, verlauf:verlauf, alteSerie:alteSerie, serie:serie, ferien:ferien, feiertag:feiertag, woche:woche, plus:plus, schultag:schultag, key:KEY}};
+})();
+
+/* === KlasseFit App Quick-Win: Offline-Indikator + Funkloch-Queue (Übungsseiten, nie Tests/Folien) + Android Theme-Sync === */
+(function(){
+"use strict";
+if(window.__kfAppQuickWins) return; window.__kfAppQuickWins = 1;
+
+// 1. Android WebView Dark-Mode-Sync (KFNative.setTheme)
+function syncNativeTheme(){
+  try{
+    if(!window.KFNative || typeof window.KFNative.setTheme !== "function") return;
+    var r = document.documentElement, b = document.body;
+    var dark = r.getAttribute("data-th") === "dark" || r.getAttribute("data-theme") === "dark" || (b && b.classList.contains("dark"));
+    window.KFNative.setTheme(!!dark);
+  }catch(e){}
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncNativeTheme); else syncNativeTheme();
+try{
+  if(window.MutationObserver){
+    new MutationObserver(syncNativeTheme).observe(document.documentElement, {attributes:true, attributeFilter:["data-th","data-theme","class"]});
+    if(document.body) new MutationObserver(syncNativeTheme).observe(document.body, {attributes:true, attributeFilter:["class"]});
+  }
+}catch(e){}
+
+// 2. Offline-Indikator + Funkloch-Queue (strikt NIE auf Tests/KAs oder Folien-Decks)
+function istTestOderFolie(){
+  if(window.TEST_CFG || window.KF_IST_TEST || document.getElementById("stage")) return true;
+  if(document.querySelector('script[src*="test-engine"],script[src*="sicher-senden"]')) return true;
+  if(/(-test|probepruefung|abschluss|nachschreiben)\//i.test(String(location.pathname || ""))) return true;
+  return false;
+}
+if(istTestOderFolie()) return;
+
+var QKEY = "kf_offline_queue_v1", MAX_Q = 50, MAX_AGE = 86400000;
+var ALLOW_ACT = {stand_save:1, stand_setzen:1, melde:1, events:1, luecken_antwort:1, gami_save:1, motiv_save:1, spiel_save:1, lernzeit:1};
+var bar = null, flushing = false, retryT = 0, retryErr = 0, hideOkT = 0;
+
+function readQ(){
+  try{
+    var a = JSON.parse(localStorage.getItem(QKEY) || "[]");
+    if(!Array.isArray(a)) return [];
+    var now = Date.now();
+    return a.filter(function(x){ return x && x.url && x.body && (now - (+x.ts || 0)) < MAX_AGE; }).slice(-MAX_Q);
+  }catch(e){ return []; }
+}
+function writeQ(a){ var list = (a || []).slice(-MAX_Q); try{ localStorage.setItem(QKEY, JSON.stringify(list)); }catch(e){ try{ localStorage.setItem(QKEY, JSON.stringify(list.slice(-10))); }catch(e2){} } }
+
+function ensureBar(){
+  if(bar && bar.isConnected) return bar;
+  if(!document.body) return null;
+  if(!document.getElementById("kf-offline-css")){
+    var st = document.createElement("style"); st.id = "kf-offline-css";
+    st.textContent = "#kfOfflineBar{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:2147482500;max-width:min(94vw,540px);box-sizing:border-box;padding:8px 14px;border-radius:12px;font:600 13.5px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(15,23,42,.18);transition:opacity .2s ease}"
+      + "#kfOfflineBar.warn{background:#fef3c7;color:#78350f;border:1.5px solid #f59e0b}"
+      + "#kfOfflineBar.ok{background:#dcfce7;color:#14532d;border:1.5px solid #22c55e}"
+      + "#kfOfflineBar[hidden]{display:none!important}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+  bar = document.createElement("div");
+  bar.id = "kfOfflineBar";
+  bar.setAttribute("role", "status");
+  bar.setAttribute("aria-live", "polite");
+  bar.hidden = true;
+  document.body.appendChild(bar);
+  return bar;
+}
+function showBar(kind, txt){
+  var el = ensureBar(); if(!el) return;
+  clearTimeout(hideOkT);
+  el.className = kind;
+  el.textContent = txt;
+  el.hidden = false;
+}
+function hideBar(){ if(bar) bar.hidden = true; }
+
+function updateOfflineUi(){
+  var n = readQ().length;
+  if(typeof navigator !== "undefined" && navigator.onLine === false){
+    showBar("warn", "📡 Offline – Übungsfortschritt wird zwischengespeichert" + (n ? " (" + n + " ausstehend)" : "") + ".");
+  } else if(n > 0){
+    showBar("warn", "🔄 Verbindung zurück – sende " + n + " gespeicherte Fortschritts-Meldung" + (n === 1 ? "" : "en") + " …");
+  }
+}
+
+var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+function istSyncPost(input, init){
+  if(!init || String(init.method || "GET").toUpperCase() !== "POST") return false;
+  if(typeof init.body !== "string" || init.body.length > 65536) return false;
+  try{
+    var j = JSON.parse(init.body);
+    if(!j || typeof j !== "object") return false;
+    if(j.art === "zwischenstand" || j.action === "abgabe" || j.action === "testStatus") return false;
+    return !!(j.action && ALLOW_ACT[j.action]);
+  }catch(e){ return false; }
+}
+
+if(origFetch){
+  window.fetch = function(input, init){
+    var syncable = !istTestOderFolie() && istSyncPost(input, init);
+    if(!syncable) return origFetch(input, init);
+    var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    var body = init.body;
+    var ct = (init.headers && (init.headers["Content-Type"] || init.headers["content-type"])) || "text/plain;charset=utf-8";
+    return origFetch(input, init).catch(function(err){
+      var q = readQ();
+      q.push({url: url, body: body, ct: ct, ts: Date.now()});
+      writeQ(q);
+      updateOfflineUi();
+      throw err;
+    });
+  };
+}
+
+function flushQueue(){
+  if(flushing || !origFetch || (typeof navigator !== "undefined" && navigator.onLine === false) || document.hidden) return;
+  var q = readQ();
+  if(!q.length){ if(typeof navigator === "undefined" || navigator.onLine !== false) hideBar(); return; }
+  flushing = true;
+  var item = q[0];
+  origFetch(item.url, {method:"POST", headers:{"Content-Type": item.ct || "text/plain;charset=utf-8"}, body: item.body, redirect:"follow"})
+    .then(function(r){
+      if(!r.ok) throw new Error("http " + r.status);
+      var cur = readQ();
+      cur.shift();
+      writeQ(cur);
+      retryErr = 0; flushing = false;
+      if(cur.length){ updateOfflineUi(); flushQueue(); }
+      else { showBar("ok", "✓ Wieder online – Fortschritt synchronisiert."); hideOkT = setTimeout(hideBar, 2500); }
+    })
+    .catch(function(){
+      flushing = false;
+      retryErr = Math.min(retryErr + 1, 4);
+      clearTimeout(retryT);
+      retryT = setTimeout(flushQueue, Math.min(30000, 2000 * Math.pow(2, retryErr - 1)));
+    });
+}
+
+window.addEventListener("offline", updateOfflineUi);
+window.addEventListener("online", function(){ retryErr = 0; clearTimeout(retryT); updateOfflineUi(); flushQueue(); if(!readQ().length) hideBar(); });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden && navigator.onLine !== false && readQ().length) flushQueue(); });
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ updateOfflineUi(); if(navigator.onLine !== false && readQ().length) flushQueue(); });
+else { updateOfflineUi(); if(navigator.onLine !== false && readQ().length) flushQueue(); }
+
+window.KFOffline = { queueCount: function(){ return readQ().length; }, flush: flushQueue, update: updateOfflineUi };
 })();

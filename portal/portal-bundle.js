@@ -1548,8 +1548,9 @@ function compute(src){
      mathe10-ssk-selbst bleibt für den vorhandenen Stand (nicht verschoben) und die Lehreransicht. */
   var UEBEN = {ssk: "mathe10-trigonometrie-selbst"};   /* KM-68: T8–T12 jetzt auf der gemeinsamen Trigonometrie-Seite */
   th.forEach(function(t){
-    var f = t.left[0]; t.link = f ? (f.legacy ? "../" + f.site + "/" : "../" + f.site + "/#" + f.id) : null;
-    if(UEBEN[t.id] && (t.link || t.hasTasks)) t.link = "../" + UEBEN[t.id] + "/";
+    var sb = (typeof document !== "undefined" && document.documentElement && document.documentElement.getAttribute("data-kf") === "portal" && !/\/portal(\/|$)/.test((typeof location !== "undefined" && location.pathname) || "")) ? "" : "../";
+    var f = t.left[0]; t.link = f ? (f.legacy ? sb + f.site + "/" : sb + f.site + "/#" + f.id) : null;
+    if(UEBEN[t.id] && (t.link || t.hasTasks)) t.link = sb + UEBEN[t.id] + "/";
   });
   return {themen:th, gesamt:g};
 }
@@ -2863,7 +2864,7 @@ function ensureCss() {
   var href = "kf-stand.css";
   var cur = document.currentScript || document.querySelector("script[src*='kf-stand.js']");
   if (cur && cur.src) href = cur.src.replace(/kf-stand\.js.*$/, "kf-stand.css");
-  else if (/\/portal(\/|$)/.test(location.pathname)) href = "kf-stand.css";
+  else if (document.documentElement.getAttribute("data-kf") === "portal" || /\/portal(\/|$)/.test(location.pathname)) href = /\/portal(\/|$)/.test(location.pathname) ? "kf-stand.css" : "portal/kf-stand.css";
   var l = document.createElement("link"); l.id = "kfStandCss"; l.rel = "stylesheet"; l.href = href;
   document.head.appendChild(l);
 }
@@ -4040,7 +4041,7 @@ function erfolg(info){ info = info || {}; var h = heute(), vor = stand(), neuTag
   if(ST.tage[h] === ST.ein.ziel){ msg = "🎯 Tagesziel geschafft!"; gross = true; abzeichen("tagesziel:1", "🎯", "Erstes Tagesziel geschafft"); }
   if(info.fertig){ var tn = info.fertig; if(abzeichen("thema:" + tn.id, "🏅", tn.name || "Thema geschafft")){ msg = "🏅 " + (tn.name ? tn.name + " – alles gelöst!" : "Thema geschafft!"); gross = true; } }
   aufraeumen(); speichern();
-  if(gross){ spiel("fertig"); konfetti(); } else spiel("richtig");
+  try{ if(!TEST && !ruhig() && navigator && typeof navigator.vibrate === "function") navigator.vibrate(gross ? 20 : 10); }catch(e){} if(gross){ spiel("fertig"); konfetti(); } else spiel("richtig");
   melde(msg, gross ? "gross" : (SPR.erfolg.indexOf(msg) >= 0 ? "lob" : "info"), {pose:"freude"}); hud(); alteSerieBald(); nativ(); return {msg:msg, gross:gross}; }
 function fehler(info){ info = info || {}; if(info.key && !ST.fehl[info.key]){ ST.fehl[info.key] = {t:Date.now(), l:String(info.label || "").slice(0, 80), u:info.url || ""}; mission(); speichern(); }
   spiel("falsch"); blase("mut", zufall(SPR.fehler)); }
@@ -4134,7 +4135,8 @@ function hud(){ if(TEST) return; var ort = hudOrt(); if(!ort && !document.queryS
 function tonWechsel(){ var m = tonModus(), n = m === "auto" ? (tonAn() ? "aus" : "an") : m === "an" ? "aus" : "auto"; try{ if(n === "auto") localStorage.removeItem(TON); else localStorage.setItem(TON, n); }catch(e){} if(n === "an" || (n === "auto" && tonAn())) spiel("richtig"); }
 function panelHtml(){ var s = stand(), wm = mission(), abz = Object.keys(ST.abz).map(function(k){ return ST.abz[k]; }).sort(function(a, b){ return b.t - a.t; });
   var slots = [0, 1, 2].map(function(i){ var k = wm.ids[i]; if(!k) return '<span class="kfm-slot kfm-mut">➕ Noch frei – füllt sich, wenn du eine Aufgabe falsch hast</span>';
-    var f = ST.fehl[k] || {}, zu = wm.zu.indexOf(k) >= 0, href = f.u ? "../" + f.u : "#";
+    var sb = (document.documentElement.getAttribute("data-kf") === "portal" && !/\/portal(\/|$)/.test(location.pathname || "")) ? "" : "../";
+    var f = ST.fehl[k] || {}, zu = wm.zu.indexOf(k) >= 0, href = f.u ? sb + f.u : "#";
     return '<a class="'+(zu ? "zu" : "")+'" href="'+esc(href)+'">'+(zu ? "✅" : "🧩")+' <span>'+esc(f.l || "Aufgabe")+'</span></a>'; }).join("");
   var m = tonModus();
   return '<div class="kfm-sheet" role="dialog" aria-modal="true" aria-labelledby="kfmT"><div class="kfm-kopf">'+maskSvg(s.heute ? "freude" : (s.pause ? "neutral" : "erinnerung"), 52)+'<h2 id="kfmT">Deine Lernserie</h2><button type="button" class="kfm-x" data-a="zu" aria-label="Schließen">✕</button></div>'
@@ -4238,6 +4240,150 @@ if(document.readyState === "loading") document.addEventListener("DOMContentLoade
 function abzVonAussen(id, i, name){ if(TEST) return false; var n = abzeichen(String(id).slice(0, 120), i, name); if(n){ speichern(); hud(); } return n; }
 window.KFMotiv = {v:2, abz:abzVonAussen, erfolg:erfolg, fehler:fehler, stand:stand, melde:melde, zielJe:zielJe, panel:panel, portalKarte:portalKarte, spiel:spiel, konfetti:konfetti, maskSvg:maskSvg, figur:{aktiv:mAktiv, laden:mLaden, waehlen:mWaehlen, anwenden:mAnwenden},
   tonAn:tonAn, erinnerungSetzen:erinnerungSetzen, _t:{platz:platz, verlauf:verlauf, alteSerie:alteSerie, serie:serie, ferien:ferien, feiertag:feiertag, woche:woche, plus:plus, schultag:schultag, key:KEY}};
+})();
+
+/* === KlasseFit App Quick-Win: Offline-Indikator + Funkloch-Queue (Übungsseiten, nie Tests/Folien) + Android Theme-Sync === */
+(function(){
+"use strict";
+if(window.__kfAppQuickWins) return; window.__kfAppQuickWins = 1;
+
+// 1. Android WebView Dark-Mode-Sync (KFNative.setTheme)
+function syncNativeTheme(){
+  try{
+    if(!window.KFNative || typeof window.KFNative.setTheme !== "function") return;
+    var r = document.documentElement, b = document.body;
+    var dark = r.getAttribute("data-th") === "dark" || r.getAttribute("data-theme") === "dark" || (b && b.classList.contains("dark"));
+    window.KFNative.setTheme(!!dark);
+  }catch(e){}
+}
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", syncNativeTheme); else syncNativeTheme();
+try{
+  if(window.MutationObserver){
+    new MutationObserver(syncNativeTheme).observe(document.documentElement, {attributes:true, attributeFilter:["data-th","data-theme","class"]});
+    if(document.body) new MutationObserver(syncNativeTheme).observe(document.body, {attributes:true, attributeFilter:["class"]});
+  }
+}catch(e){}
+
+// 2. Offline-Indikator + Funkloch-Queue (strikt NIE auf Tests/KAs oder Folien-Decks)
+function istTestOderFolie(){
+  if(window.TEST_CFG || window.KF_IST_TEST || document.getElementById("stage")) return true;
+  if(document.querySelector('script[src*="test-engine"],script[src*="sicher-senden"]')) return true;
+  if(/(-test|probepruefung|abschluss|nachschreiben)\//i.test(String(location.pathname || ""))) return true;
+  return false;
+}
+if(istTestOderFolie()) return;
+
+var QKEY = "kf_offline_queue_v1", MAX_Q = 50, MAX_AGE = 86400000;
+var ALLOW_ACT = {stand_save:1, stand_setzen:1, melde:1, events:1, luecken_antwort:1, gami_save:1, motiv_save:1, spiel_save:1, lernzeit:1};
+var bar = null, flushing = false, retryT = 0, retryErr = 0, hideOkT = 0;
+
+function readQ(){
+  try{
+    var a = JSON.parse(localStorage.getItem(QKEY) || "[]");
+    if(!Array.isArray(a)) return [];
+    var now = Date.now();
+    return a.filter(function(x){ return x && x.url && x.body && (now - (+x.ts || 0)) < MAX_AGE; }).slice(-MAX_Q);
+  }catch(e){ return []; }
+}
+function writeQ(a){ var list = (a || []).slice(-MAX_Q); try{ localStorage.setItem(QKEY, JSON.stringify(list)); }catch(e){ try{ localStorage.setItem(QKEY, JSON.stringify(list.slice(-10))); }catch(e2){} } }
+
+function ensureBar(){
+  if(bar && bar.isConnected) return bar;
+  if(!document.body) return null;
+  if(!document.getElementById("kf-offline-css")){
+    var st = document.createElement("style"); st.id = "kf-offline-css";
+    st.textContent = "#kfOfflineBar{position:fixed;left:50%;transform:translateX(-50%);top:8px;z-index:2147482500;max-width:min(94vw,540px);box-sizing:border-box;padding:8px 14px;border-radius:12px;font:600 13.5px/1.35 system-ui,sans-serif;text-align:center;box-shadow:0 6px 20px rgba(15,23,42,.18);transition:opacity .2s ease}"
+      + "#kfOfflineBar.warn{background:#fef3c7;color:#78350f;border:1.5px solid #f59e0b}"
+      + "#kfOfflineBar.ok{background:#dcfce7;color:#14532d;border:1.5px solid #22c55e}"
+      + "#kfOfflineBar[hidden]{display:none!important}";
+    (document.head || document.documentElement).appendChild(st);
+  }
+  bar = document.createElement("div");
+  bar.id = "kfOfflineBar";
+  bar.setAttribute("role", "status");
+  bar.setAttribute("aria-live", "polite");
+  bar.hidden = true;
+  document.body.appendChild(bar);
+  return bar;
+}
+function showBar(kind, txt){
+  var el = ensureBar(); if(!el) return;
+  clearTimeout(hideOkT);
+  el.className = kind;
+  el.textContent = txt;
+  el.hidden = false;
+}
+function hideBar(){ if(bar) bar.hidden = true; }
+
+function updateOfflineUi(){
+  var n = readQ().length;
+  if(typeof navigator !== "undefined" && navigator.onLine === false){
+    showBar("warn", "📡 Offline – Übungsfortschritt wird zwischengespeichert" + (n ? " (" + n + " ausstehend)" : "") + ".");
+  } else if(n > 0){
+    showBar("warn", "🔄 Verbindung zurück – sende " + n + " gespeicherte Fortschritts-Meldung" + (n === 1 ? "" : "en") + " …");
+  }
+}
+
+var origFetch = typeof window.fetch === "function" ? window.fetch.bind(window) : null;
+function istSyncPost(input, init){
+  if(!init || String(init.method || "GET").toUpperCase() !== "POST") return false;
+  if(typeof init.body !== "string" || init.body.length > 65536) return false;
+  try{
+    var j = JSON.parse(init.body);
+    if(!j || typeof j !== "object") return false;
+    if(j.art === "zwischenstand" || j.action === "abgabe" || j.action === "testStatus") return false;
+    return !!(j.action && ALLOW_ACT[j.action]);
+  }catch(e){ return false; }
+}
+
+if(origFetch){
+  window.fetch = function(input, init){
+    var syncable = !istTestOderFolie() && istSyncPost(input, init);
+    if(!syncable) return origFetch(input, init);
+    var url = typeof input === "string" ? input : (input && input.url ? input.url : "");
+    var body = init.body;
+    var ct = (init.headers && (init.headers["Content-Type"] || init.headers["content-type"])) || "text/plain;charset=utf-8";
+    return origFetch(input, init).catch(function(err){
+      var q = readQ();
+      q.push({url: url, body: body, ct: ct, ts: Date.now()});
+      writeQ(q);
+      updateOfflineUi();
+      throw err;
+    });
+  };
+}
+
+function flushQueue(){
+  if(flushing || !origFetch || (typeof navigator !== "undefined" && navigator.onLine === false) || document.hidden) return;
+  var q = readQ();
+  if(!q.length){ if(typeof navigator === "undefined" || navigator.onLine !== false) hideBar(); return; }
+  flushing = true;
+  var item = q[0];
+  origFetch(item.url, {method:"POST", headers:{"Content-Type": item.ct || "text/plain;charset=utf-8"}, body: item.body, redirect:"follow"})
+    .then(function(r){
+      if(!r.ok) throw new Error("http " + r.status);
+      var cur = readQ();
+      cur.shift();
+      writeQ(cur);
+      retryErr = 0; flushing = false;
+      if(cur.length){ updateOfflineUi(); flushQueue(); }
+      else { showBar("ok", "✓ Wieder online – Fortschritt synchronisiert."); hideOkT = setTimeout(hideBar, 2500); }
+    })
+    .catch(function(){
+      flushing = false;
+      retryErr = Math.min(retryErr + 1, 4);
+      clearTimeout(retryT);
+      retryT = setTimeout(flushQueue, Math.min(30000, 2000 * Math.pow(2, retryErr - 1)));
+    });
+}
+
+window.addEventListener("offline", updateOfflineUi);
+window.addEventListener("online", function(){ retryErr = 0; clearTimeout(retryT); updateOfflineUi(); flushQueue(); if(!readQ().length) hideBar(); });
+document.addEventListener("visibilitychange", function(){ if(!document.hidden && navigator.onLine !== false && readQ().length) flushQueue(); });
+if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", function(){ updateOfflineUi(); if(navigator.onLine !== false && readQ().length) flushQueue(); });
+else { updateOfflineUi(); if(navigator.onLine !== false && readQ().length) flushQueue(); }
+
+window.KFOffline = { queueCount: function(){ return readQ().length; }, flush: flushQueue, update: updateOfflineUi };
 })();
 
 ;
@@ -5235,7 +5381,8 @@ function mountAbenteuerView(rootEl, opts) {
   function siteHref(s) {
     if (!s || !s.ordner) return "#";
     var vor = state.vorschau && { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 }[s.art];
-    return "../" + s.ordner + "/" + (vor ? "?vorschau" : "");
+    var sr = /\/portal(\/|$)/.test(location.pathname || "") ? "../" : "";
+    return sr + s.ordner + "/" + (vor ? "?vorschau" : "");
   }
 
   function handleOpenSite(e, s, inselId, stationNr) {
@@ -5786,6 +5933,8 @@ window.KFAbenteuer = {
   try { if (/; wv\)/.test(navigator.userAgent || "")) document.documentElement.classList.add("kf-wv"); } catch (e) {}
 
   "use strict";
+  var SITE_ROOT = /\/portal(\/|$)/.test(location.pathname || "") ? "../" : "";
+  var PORTAL_BASE = SITE_ROOT ? "" : "portal/";
   var LS = "tfgs_portal_v1", LSC = "tfgs_portal_cache", LSG = "tfgs_portal_gates";
   var API = window.PORTAL_API || "";
   var FACH = { mathe: "Mathe", informatik: "Informatik", klasse: "Klasse", privat: "Sonstiges" };
@@ -5980,7 +6129,7 @@ window.KFAbenteuer = {
     var w; try { w = decodeURIComponent(m[1]); } catch (e) { return ""; }
     /* Passwort-Fix 17.12.2026: strenge Allowlist – nur relativer Pfad <ordner>/<datei>, kein //, kein http:, kein .. */
     var p = /^[a-zA-Z0-9_-]+\/[a-zA-Z0-9_.-]+$/.exec(w);
-    return p && w.indexOf("..") < 0 && w.indexOf("//") < 0 ? "../" + w : "";
+    return p && w.indexOf("..") < 0 && w.indexOf("//") < 0 ? SITE_ROOT + w : "";
   }
   function gehWeiter() { var z = weiterZiel(); if (z) { try { history.replaceState(null, "", location.pathname); } catch (e) {} location.replace(z + "?kf_retry=1"); return true; } return false; }   /* kf_retry: Schleifenschutz der Zielseite (Passwort-Fix 17.12.2026) */
   /* 09.11.2026: Nichts aus dem Speicher anzeigen, bevor der Server Sitzung + klassengefilterte Liste bestätigt hat (vorher blitzte die
@@ -6047,7 +6196,7 @@ window.KFAbenteuer = {
         else { btn.disabled = false; err.textContent = r.error || "Anmeldung fehlgeschlagen."; code.value = ""; code.focus(); }
       });
     } },
-      h("div", { class: "logo kf" }, h("img", { src: "../fp/brand/klassefit-icon.svg", alt: "", width: "76", height: "76" })), h("h1", { class: "kf-wm" }, h("img", { src: "../fp/brand/klassefit-wordmark.svg", alt: "KlasseFit", width: "220", height: "41" })),
+      h("div", { class: "logo kf" }, h("img", { src: SITE_ROOT + "fp/brand/klassefit-icon.svg", alt: "", width: "76", height: "76" })), h("h1", { class: "kf-wm" }, h("img", { src: "../fp/brand/klassefit-wordmark.svg", alt: "KlasseFit", width: "220", height: "41" })),
       h("p", { class: "sub muted", text: "Melde dich einmal an. Danach bleibst du auf diesem Gerät angemeldet." }),
       h("label", { class: "field" }, h("span", { text: "Benutzername" }), user),
       h("label", { class: "field" }, h("span", { text: "Code" }), h("span", { class: "pw-wrap" }, code, h("button", { type: "button", class: "pw-eye", "aria-label": "Code anzeigen", "aria-pressed": "false", text: "👁", onclick: function (e) { e.preventDefault(); var zeig = code.type === "password"; code.type = zeig ? "text" : "password"; this.setAttribute("aria-pressed", zeig ? "true" : "false"); this.setAttribute("aria-label", zeig ? "Code verbergen" : "Code anzeigen"); code.focus(); } }))),
@@ -6134,14 +6283,14 @@ window.KFAbenteuer = {
       } catch (e) {}
     };
     var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
-      onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/"; } });
+      onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = SITE_ROOT + s.ordner + "/"; } });
     /* 02.12.2026: Lehrkraft-Werkzeuge direkt an der Karte (Beamer-Ansicht/Übersicht der Informatik-6-Stationen), gleiche Sitzung, kein eigener Link/Passwort */
     var werkzeuge = (istLehrkraft() && LEHRER_WERKZEUG[s.key] && okFolder(s.ordner)) ? LEHRER_WERKZEUG[s.key].map(function (w) {
       return h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: w[0],
-        onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = "../" + s.ordner + "/" + w[1]; } }); }) : [];
+        onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = SITE_ROOT + s.ordner + "/" + w[1]; } }); }) : [];
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: dupText(s) }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
       !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }), werkzeuge);
-    var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
+    var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: (S.sess && S.sess.rolle === "lehrer") ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags),
@@ -6501,6 +6650,58 @@ window.KFAbenteuer = {
   }
   function eigeneStufeGet() { var v = lsGet(LS_STUFE); return v && S.sess && String(v.u || "").toLowerCase() === String(S.sess.benutzer || "").toLowerCase() ? v.s : 0; }
   function eigeneStufeSet(n) { if (S.sess) lsSet(LS_STUFE, { u: S.sess.benutzer, s: n }); }
+
+  /* 22.12.2026 (App-Quick-Win): „3-Minuten-Quickfix“ aus „Meine Lücken“ direkt auf der Schüler-Startseite.
+     Liest lokalen Lücken-Cache oder holt luecken_profil einmalig pro Sitzung (kein Polling). Unsichtbar ohne offene Lücken. */
+  function quickfixKarte(all) {
+    if (!S.sess) return null;
+    var isPreview = S.sess.rolle === "lehrer" && !!S.sv;
+    if (S.sess.rolle === "lehrer" && !isPreview) return null;
+    var lkSeite = (all || []).filter(function (s) { return hauptOf(s) === "luecken" && s.art !== "test"; })[0];
+    var lkOrdner = lkSeite && (lkSeite.ordner || lkSeite.key); if (!lkOrdner) return null;
+    var user = isPreview ? S.sv.benutzer : S.sess.benutzer;
+    var prof = null;
+    if (isPreview && S.svLk && S.svLk.ok) {
+      var me = (S.svLk.schueler || []).filter(function (x) { return x.benutzer === user; })[0];
+      if (me && me.zellen) {
+        var T = {}; (S.svLk.themen || []).forEach(function (t) { T[t.id] = t.titel; });
+        prof = { themen: Object.keys(me.zellen).map(function (id) { return Object.assign({ id: id, titel: T[id] || id }, me.zellen[id]); }) };
+      }
+    } else if (!isPreview) {
+      if (S.lkQuick && S.lkQuick.user === user && S.lkQuick.prof) prof = S.lkQuick.prof;
+      else {
+        try {
+          var loc = JSON.parse(localStorage.getItem("lk10a-v1|" + user) || "null");
+          if (loc && loc.prof && Array.isArray(loc.prof.themen)) prof = loc.prof;
+        } catch (e) {}
+        if (!S.lkQuick || S.lkQuick.user !== user) {
+          S.lkQuick = { user: user, busy: true, prof: prof };
+          api({ action: "luecken_profil", token: S.sess.token }).then(function (r) {
+            if (S.lkQuick && S.lkQuick.user === user) {
+              S.lkQuick.busy = false;
+              if (r && r.ok && Array.isArray(r.themen)) { S.lkQuick.prof = r; if (!S.thema) render(); }
+            }
+          });
+        }
+      }
+    }
+    if (!prof || !Array.isArray(prof.themen)) return null;
+    var offen = prof.themen.filter(function (t) { return t && t.status === "offen"; })
+      .sort(function (a, b) { return (+a.rang || 99) - (+b.rang || 99); });
+    if (!offen.length) return null;
+    var top = offen[0];
+    var titel = top.titel || top.name || top.id;
+    var href = SITE_ROOT + encodeURIComponent(lkOrdner) + "/" + (isPreview ? "?vorschau" : "") + "#/t/" + encodeURIComponent(top.id);
+    return h("a", { class: "kf-quickfix glass", href: href, "data-quickfix": top.id },
+      h("div", { class: "qf-left" },
+        h("span", { class: "qf-badge", text: "⚡ 3-Minuten-Quickfix" }),
+        h("div", { class: "qf-title", text: "Dringendste Lücke: " + titel }),
+        h("div", { class: "qf-sub", text: offen.length + (offen.length === 1 ? " offene Lücke" : " offene Lücken") + " · 1–2 kurze Aufgaben starten" })
+      ),
+      h("span", { class: "qf-cta", text: "Starten →" })
+    );
+  }
+
   function studentMenu(all) {
     if (!(S.sess && S.sess.rolle === "lehrer")) all = (all || []).filter(function (s) { return !isDuplikatVersteckt(s); });
     var box = h("div", { class: "smenu" });
@@ -6709,12 +6910,13 @@ window.KFAbenteuer = {
             else localStorage.removeItem("tfgs_sc_exp_" + s.ordner);
           } catch (e) {}
         }
-        location.href = "../" + s.ordner + "/";
+        location.href = SITE_ROOT + s.ordner + "/";
       };
       var antw = window.PortalAntworten ? window.PortalAntworten.view(h, S.sess, function () { if (S.sess && S.sess.rolle !== "lehrer") render(); }) : null;
       if (antw) kids.push(antw);
       if (window.KFMotiv && KFMotiv.portalKarte) { try { kids.push(KFMotiv.portalKarte()); } catch (e) {} } /* KM-50: Lernserie-Karte (nur eigene Daten) */
       if (window.KFGami && KFGami.portalKarte) { try { kids.push(KFGami.portalKarte()); } catch (e) {} } /* KM-129: Wappen/XP (privat, nur eigene Daten) */
+      var qfCard = quickfixKarte(eigeneSeiten); if (qfCard) kids.push(qfCard); /* 22.12.2026: 3-Minuten-Quickfix aus Meine Lücken */
       if (window.KFAbenteuer && KFAbenteuer.modusLeiste) {
         try { kids.push(KFAbenteuer.modusLeiste({ onModeChange: render })); } catch (e) {}
       }
@@ -6824,7 +7026,7 @@ window.KFAbenteuer = {
   }
   function svCard(s, vor) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material, z = svZelle(s.key);
-    var href = okFolder(s.ordner) ? "../" + s.ordner + "/" + (vor ? "?vorschau" + (isTest && z && /^[A-E]$/.test(z.gruppe) ? "&gruppe=" + z.gruppe : "") : "") : "#";
+    var href = okFolder(s.ordner) ? SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" + (isTest && z && /^[A-E]$/.test(z.gruppe) ? "&gruppe=" + z.gruppe : "") : "") : "#";
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */       isDuplikatVersteckt(s) && h("span", { class: "tag test", text: dupText(s) }),
       z && z.pct != null ? h("span", { class: "tag sv-pc", title: "Fortschritt laut Dashboard (nur für dich sichtbar)", text: "📊 " + Math.round(z.pct) + " %" + (z.note ? " · Note " + z.note : "") }) : null);
     return h("a", { class: "card glass", href: href, target: "_blank", rel: "noopener" },
@@ -6869,7 +7071,7 @@ window.KFAbenteuer = {
         if (!s || !okFolder(s.ordner)) return;
         if (S.gates && S.gates[s.ordner]) { try { localStorage.setItem(gateKeyName(s.ordner), S.gates[s.ordner]); } catch (e) {} }
         var vor = !!VORSCHAU_ART[s.art];
-        location.href = "../" + s.ordner + "/" + (vor ? "?vorschau" : "");
+        location.href = SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" : "");
       };
       try { out.push(KFAbenteuer.portalAnsicht({ vorschau: true, seiten: all, klasse: k.klasse, openSite: openSvAb })); } catch (e) {}
       out.push(h("details", { class: "glass kfab-alle-themen" },
@@ -7752,7 +7954,7 @@ window.KFAbenteuer = {
       lzBox,
       window.KFMotivLehrer && lzOk(d) && vU.sch.length ? KFMotivLehrer.box(h, d, vU, { titel: S.dashKlasse ? "Klasse " + S.dashKlasse : "", open: function (id) { openDetail(id); } }) : null,   // KM-50: Lernserien (nur Lehrkraft)
       window.KFGami && KFGami.lehrerLink && S.dashKlasse ? KFGami.lehrerLink(S.dashKlasse) : null,   // KM-129: Klassen-Wappen am Beamer (anonyme Summe)
-      S.sess && S.sess.rolle === "lehrer" ? h("a", { class: "btn small", id: "kbLink", target: "_blank", rel: "noopener", href: "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : ""), text: "📽️ Klassen-Beamer" + (S.dashKlasse ? " (" + S.dashKlasse + ")" : "") + " – live, ohne Namen", style: "display:inline-block;margin:0 0 8px 8px" }) : null,   // KM-135: zentrale Klassen-Beamer-Ansicht (nur Lehrkraft)
+      S.sess && S.sess.rolle === "lehrer" ? h("a", { class: "btn small", id: "kbLink", target: "_blank", rel: "noopener", href: PORTAL_BASE + "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : ""), text: "📽️ Klassen-Beamer" + (S.dashKlasse ? " (" + S.dashKlasse + ")" : "") + " – live, ohne Namen", style: "display:inline-block;margin:0 0 8px 8px" }) : null,   // KM-135: zentrale Klassen-Beamer-Ansicht (nur Lehrkraft)
       window.KFAbenteuer && KFAbenteuer.lehrerKnopf ? KFAbenteuer.lehrerKnopf(function () { return S.seiten.filter(kopSichtbar); }) : null,   // KM-139 Stufe 4: Abenteuer-Vorschau (ohne Schuelerlogin)
       lzOk(d) && v.sch.length ? null : h("div", { class: "tiles" }, [[v.sch.length, "Schüler"], [week, "aktiv (7 Tage)"], [started, "mit Fortschritt"], [v.sch.length - started, "ohne Fortschritt"]].map(function (t) { return h("div", { class: "tile glass" }, h("b", { text: String(t[0]) }), h("span", { text: t[1] })); })),
       lzOk(d) && v.sch.length ? null : h("div", { class: "aklg", title: "Gezählt werden nur Minuten mit geöffneter Lernseite und Bedienung (Tippen/Scrollen) in der letzten Minute, nur bei Anmeldung im Portal." },
