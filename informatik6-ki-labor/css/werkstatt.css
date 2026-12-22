@@ -1,0 +1,53 @@
+/* Scratch-Werkstatt Informatik 6 – ergänzt stationen.css */
+.ws .ws-info{font-size:1.05rem}
+.ws-art{margin:1.1rem 0 .5rem;font-family:Fredoka,Nunito,sans-serif;font-size:1.3rem}
+.ws-art.muss{color:#15803d}.ws-art.soll{color:#b45309}.ws-art.kann{color:#7c3aed}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:.7rem}
+.ws-kachel{display:flex;flex-direction:column;gap:.15rem;padding:.8rem .9rem;border-radius:16px;border:3px solid #d6dbe6;background:#fff;text-decoration:none;color:#1b2536;transition:transform .15s}
+.ws-kachel:hover{transform:translateY(-2px)}
+.ws-kachel.muss{border-color:#86efac}.ws-kachel.soll{border-color:#fcd34d}.ws-kachel.kann{border-color:#c4b5fd}.ws-kachel.hs{border-color:#93c5fd;background:#f0f7ff}
+.ws-kachel.ok{background:#ecfdf3}
+.ws-kachel.zu{opacity:.45;pointer-events:none}
+.ws-kachel .ws-ic{font-size:2rem}.ws-kachel b{font-size:1.05rem}.ws-kachel small{color:#475569;font-weight:700}
+.ws-lkopf{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem}
+.ws-lkopf h2{margin:0}
+.ws-badge{padding:.2rem .7rem;border-radius:999px;font-weight:800;color:#fff}
+.ws-badge.muss{background:#16a34a}.ws-badge.soll{background:#d97706}.ws-badge.kann{background:#7c3aed}
+.ws-thema{color:#475569;font-weight:700}
+.ws-auftrag{font-size:1.15rem;line-height:1.5}
+.ws-bausteine-hinweis{background:#fff7e6;border-left:6px solid #ffab19;padding:.55rem .8rem;border-radius:8px;margin:.4rem 0 .8rem;font-size:1rem}
+.ws-buehne.smini{gap:14px}
+.ws .smini .sb{font-size:17px}
+.ws .smini .smi-btns button{font-size:17px;padding:9px 14px}
+.ws .smini .smi-say{font-size:16px}
+.ws .smini .smi-info{font-size:17px}
+.ws .smini .smi-goal{font-size:34px}
+.ws-meldung{margin:.8rem 0;padding:.7rem .9rem;border-radius:12px;font-size:1.1rem;min-height:1.2em}
+.ws-meldung:empty{display:none}
+.ws-meldung.gut{background:#dcfce7;border:2px solid #16a34a}
+.ws-meldung.hm{background:#fef3c7;border:2px solid #d97706}
+.ws-tipps{margin:.6rem 0}
+.ws-tipps ol{list-style:none;padding:0;margin:.5rem 0 0}
+.ws-tipps li{background:#eef6ff;border-radius:10px;padding:.5rem .8rem;margin:.35rem 0}
+.ws-nav{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+.ws-check{display:flex;gap:.6rem;align-items:center;font-size:1.15rem;font-weight:800;background:#f0f7ff;padding:.7rem .9rem;border-radius:12px;cursor:pointer}
+.ws-check input{width:26px;height:26px}
+.ws-hefter ol li{margin:.3rem 0;font-size:1.08rem}
+.ws-karte-link{margin-left:auto}
+/* Beamer: 12 Level */
+.ws-bm-level.bm-stationen{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 18px;margin:6px 0 10px}
+.ws-bm-level .bm-st{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:8px;font-size:1.02rem}
+.ws-bm-level .bm-st-k{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-bm-level .bm-st-z{white-space:nowrap;min-width:3.2em}
+.ws-bm-level .bm-st-bar{height:18px}
+@media (max-width:700px){
+  .ws-grid{grid-template-columns:1fr 1fr}
+  .ws .smini .sb{font-size:15px}
+  .ws .smini .smi-btns button{font-size:15px;padding:8px 10px}
+  .ws-auftrag{font-size:1.02rem}
+  .ws-bm-level.bm-stationen{grid-template-columns:1fr}
+  .ws-bm-level .bm-st{grid-template-columns:minmax(0,1fr) 90px auto}
+  .ws-karte-link{margin-left:0}
+  body.beamer .sg-banner{max-width:calc(100vw - 16px);box-sizing:border-box;flex-wrap:wrap;left:8px;transform:translate(0,-160%)}
+  body.beamer .sg-banner.sg-show{transform:translate(0,0)}
+}

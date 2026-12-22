@@ -1,0 +1,30 @@
+/* KlasseFit BlockCode – Spiele-Werkstatt Informatik 7 */
+.sp7-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.sp7-tab{padding:9px 14px;border-radius:14px;border:2px solid #cbd5e1;background:#fff;font-weight:800;cursor:pointer;text-decoration:none;color:#0f172a;display:inline-flex;align-items:center;gap:6px}
+.sp7-tab.an{background:#0f766e;color:#fff;border-color:#0f766e}
+.sp7-tab.fertig{border-color:#16a34a;background:#f0fdf4;color:#14532d}.sp7-tab.fertig.an{background:#15803d;color:#fff}
+.sp7-lvtabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.sp7-lv{padding:6px 12px;border-radius:10px;border:2px solid #cbd5e1;background:#fff;font-weight:800;cursor:pointer;color:#0f172a;text-decoration:none}
+.sp7-lv.cur{background:#7c3aed;color:#fff;border-color:#7c3aed}
+.sp7-lv.ok{border-color:#16a34a;background:#f0fdf4;color:#14532d}.sp7-lv.ok.cur{background:#15803d;color:#fff}
+.sp7-kopf{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.sp7-badge{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.82rem;font-weight:900;background:#ede9fe;color:#5b21b6}
+.sp7-badge.var{background:#e0f2fe;color:#0369a1}
+.sp7-aufg{font-size:1.08rem;line-height:1.45;margin:6px 0 10px}
+.sp7-ziele{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sp7-ziele span{background:#f1f5f9;border:1.5px solid #cbd5e1;border-radius:99px;padding:3px 10px;font-size:.86rem;font-weight:800;color:#334155}
+.sp7-py{background:#0f172a;color:#e2e8f0;border-radius:12px;padding:12px 16px;font:700 .92rem/1.5 ui-monospace,Consolas,monospace;margin:10px 0;overflow-x:auto}
+.sp7-py .k{color:#38bdf8}.sp7-py .n{color:#fde047}.sp7-py .s{color:#86efac}
+.sp7-ctl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 6px;align-items:center}
+.sp7-fb{margin:10px 0;padding:12px 16px;border-radius:12px;font-weight:800;display:none}
+.sp7-fb.ja{display:block;background:#dcfce7;color:#14532d;border:2px solid #16a34a}
+.sp7-fb.nein{display:block;background:#fee2e2;color:#991b1b;border:2px solid #dc2626}
+.sp7-tipps{margin-top:12px;padding-top:10px;border-top:2px solid #e2e8f0}
+.sp7-tipps button{margin-right:6px;margin-bottom:6px}
+.sp7-tipptext p{margin:6px 0;background:#fffbeb;border-left:4px solid #f59e0b;padding:6px 10px;border-radius:0 8px 8px 0}
+.sp7-themen{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px}
+.sp7-themen button.sel{outline:3px solid #7c3aed;outline-offset:1px}
+.sp7-banner{background:linear-gradient(135deg,#0f766e,#2563eb);color:#fff;border-radius:18px;padding:14px 18px;margin:0 0 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.sp7-banner p{margin:4px 0 0;opacity:.95}
+.sp7-banner a{background:#fff;color:#0f172a;font-weight:900;padding:9px 16px;border-radius:12px;text-decoration:none;white-space:nowrap}
+@media (max-width:520px){.sp7-tab{padding:7px 10px;font-size:.9rem}.sp7-aufg{font-size:1rem}}

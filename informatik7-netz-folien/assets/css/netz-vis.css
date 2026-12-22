@@ -1,0 +1,55 @@
+/* Netzwerke & Medienethik Klasse 7 (Folien 2027). Alles hängt an .step.visible; ohne JS Endzustand. */
+.pv-body{display:grid;gap:36px;flex:1;min-height:0;align-content:start}
+.pv-2{grid-template-columns:1fr 1fr}.pv-3{grid-template-columns:repeat(3,1fr)}.pv-64{grid-template-columns:1.25fr 1fr}.pv-46{grid-template-columns:1fr 1.25fr}
+.pv-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:26px 34px;position:relative;border-top:12px solid var(--c,var(--accent))}
+.pv-card>h3{font:700 36px/1.15 var(--font-head);margin:0 0 14px;color:var(--c,var(--accent))}
+.pv-card p,.pv-card li{font-size:32px;line-height:1.35;margin:.2em 0}
+.pv-line{font-size:33px;line-height:1.3;margin:10px 0;display:flex;gap:16px;align-items:baseline}
+.pv-line .nr{flex:0 0 auto;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c,var(--accent));color:#fff;font:900 30px/1 var(--font-head)}
+.pv-ok{color:#166534}.pv-no{color:#b91c1c}
+/* Netzplan */
+.nv-net{position:relative;width:100%;height:560px;background:#f8fafc;border-radius:26px;box-shadow:inset 0 0 0 3px #e2e8f0}
+.nv-net svg{position:absolute;inset:0;width:100%;height:100%}
+.nv-net line{stroke:#94a3b8;stroke-width:.7;stroke-linecap:round}
+.nv-net line.hot{stroke:#f59e0b;stroke-width:1.2}
+.nv-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
+.nv-node .ic{width:104px;height:104px;border-radius:26px;display:grid;place-items:center;font-size:58px;background:#fff;box-shadow:0 6px 16px rgba(15,23,42,.14);border:4px solid var(--nc,#64748b)}
+.nv-node .lb{font:800 26px/1.1 var(--font);color:#1e293b;background:rgba(255,255,255,.92);padding:2px 10px;border-radius:10px;white-space:nowrap}
+.nv-node .sub{font:700 22px/1 ui-monospace,Consolas,monospace;color:#475569;background:rgba(255,255,255,.9);padding:1px 8px;border-radius:8px}
+.nv-node.r .ic{--nc:#f59e0b}.nv-node.s .ic{--nc:#2563eb}.nv-node.sv .ic{--nc:#7c3aed}.nv-node.c .ic{--nc:#16a34a}.nv-node.dns .ic{--nc:#db2777}.nv-node.x .ic{--nc:#dc2626;background:#fee2e2}
+.nv-obj{position:absolute;transform:translate(-50%,-50%);z-index:4;transition:left .8s cubic-bezier(.3,.9,.3,1),top .8s cubic-bezier(.3,.9,.3,1),opacity .3s}
+.nv-obj.off{opacity:0}
+.nv-pkt{min-width:64px;height:54px;padding:0 12px;border-radius:12px;background:#fde047;border:3px solid #ca8a04;display:grid;place-items:center;font:900 28px/1 var(--font);color:#713f12;box-shadow:0 6px 10px rgba(0,0,0,.18)}
+.nv-pkt.b{background:#bfdbfe;border-color:#2563eb;color:#1e3a8a}.nv-pkt.g{background:#bbf7d0;border-color:#16a34a;color:#14532d}.nv-pkt.p{background:#fbcfe8;border-color:#db2777;color:#831843}
+.nv-zone{position:absolute;border:4px dashed var(--zc,#94a3b8);border-radius:30px;z-index:1}
+.nv-zone b{position:absolute;top:-22px;left:24px;background:#fff;padding:0 12px;font:900 26px/1.4 var(--font);color:var(--zc,#64748b);border-radius:10px}
+/* Paket-Schnipsel */
+.nv-strip{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.nv-strip .pk{display:flex;flex-direction:column;align-items:center;background:#fef9c3;border:3px solid #ca8a04;border-radius:14px;padding:8px 16px;font:900 34px/1.1 var(--font);color:#713f12}
+.nv-strip .pk small{font:800 20px/1 var(--font);color:#a16207;margin-bottom:4px}
+/* Adresszeile / Schloss */
+.nv-url{display:flex;align-items:center;gap:16px;background:#fff;border:4px solid #cbd5e1;border-radius:40px;padding:14px 28px;font:800 34px/1.2 ui-monospace,Consolas,monospace;color:#0f172a;margin:12px 0}
+.nv-url .lk{font-size:40px}.nv-url.bad{border-color:#ef4444;background:#fef2f2}.nv-url.good{border-color:#16a34a;background:#f0fdf4}
+.nv-tab{border-collapse:collapse;font-size:30px;width:100%}
+.nv-tab td,.nv-tab th{border:3px solid #e2e8f0;padding:10px 16px;text-align:left}.nv-tab th{background:#f1f5f9;font-family:var(--font-head)}
+.nv-tab .m{font-family:ui-monospace,Consolas,monospace;font-weight:800}
+.nv-tab tr.hl td{background:#fef9c3}
+/* Verschlüsselt-Animation */
+.nv-crypt{display:flex;align-items:center;gap:22px;font:900 34px/1.2 ui-monospace,Consolas,monospace}
+.nv-crypt .klar{background:#dcfce7;border-radius:12px;padding:8px 16px;color:#14532d}
+.nv-crypt .geh{background:#1e293b;border-radius:12px;padding:8px 16px;color:#fde047;letter-spacing:2px}
+/* Fallkarten Medienethik */
+.me-fall{background:#fff;border-radius:24px;box-shadow:var(--shadow);padding:22px 30px;border-left:14px solid var(--c,#7c3aed);font-size:31px;line-height:1.35}
+.me-fall .ant{margin-top:12px;padding:12px 18px;border-radius:14px;background:#f0fdf4;color:#14532d;font-weight:800}
+.me-fall .ant.no{background:#fef2f2;color:#991b1b}.me-fall .ant.mid{background:#fffbeb;color:#92400e}
+.me-cc{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.me-cc .pv-card{text-align:center}.me-cc .sy{font:900 56px/1.1 var(--font-head);color:var(--c)}
+.me-post{background:#fff;border-radius:22px;box-shadow:var(--shadow);padding:20px 26px;border:3px solid #e2e8f0;font-size:30px;line-height:1.35}
+.me-post .who{display:flex;align-items:center;gap:12px;font-weight:900;margin-bottom:8px}.me-post .who span{font-size:44px}
+.me-post .meta{color:#64748b;font-size:24px}
+.me-stamp{display:inline-block;transform:rotate(-8deg);border:6px solid #dc2626;color:#dc2626;font:900 40px/1 var(--font-head);padding:8px 18px;border-radius:12px;margin-top:10px}
+.me-stamp.ok{border-color:#16a34a;color:#16a34a}
+.step.pv-pop.visible{animation:nvpop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nvpop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+
+.hb.skizze{max-width:1460px}.heft-skizze{background:#fff;border:4px solid #cbd5e1;border-radius:20px;padding:14px 22px;display:flex;flex-direction:column;align-items:center;gap:6px}.heft-skizze svg{display:block;max-width:100%;height:auto}.hs-cap{font:800 26px/1.2 var(--font);color:#334155}

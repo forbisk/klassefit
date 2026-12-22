@@ -286,6 +286,14 @@
 
   function istLehrkraft() { return !!(S.sess && (S.sess.rolle === "lehrer" || S.sess.rolle === "superuser")); }   // 07.12.2026: Superuser sieht dieselben Lehrkraft-Werkzeuge (Beamer-Ansicht)
   var LEHRER_WERKZEUG = { "informatik6-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "informatik6-programmier-werkstatt": [["📽️ Beamer-Ansicht", "beamer.html"]],
+    "informatik6-medien-detektive": [["📽️ Beamer-Ansicht", "beamer.html"]],
+    "informatik6-ki-labor": [["📽️ Beamer-Ansicht", "beamer.html"]],
+    "informatik7-programmieren": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "informatik7-stationen": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
+    "informatik8-programmieren-missionen": [["📽️ Beamer-Ansicht (8a)", "beamer.html?klasse=8a"], ["📽️ Beamer-Ansicht (8b)", "beamer.html?klasse=8b"]],
+    "informatik8-netz-missionen": [["📽️ Beamer-Ansicht (8a)", "beamer.html?klasse=8a"], ["📽️ Beamer-Ansicht (8b)", "beamer.html?klasse=8b"]],
+    "informatik8-tabelle-missionen": [["📽️ Beamer-Ansicht (8a)", "beamer.html?klasse=8a"], ["📽️ Beamer-Ansicht (8b)", "beamer.html?klasse=8b"]],
     "mathe7-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 7a (Grinch + Tannenbaum) */
     "mathe8-weihnachtsspiel": [["📽️ Beamer-Ansicht", "beamer.html"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 16.12.2026: Weihnachtsspiel 8b (Grinch + Tannenbaum + Escape) */
     "informatik6-weihnachtsspiel": [["📽️ Beamer 6a", "beamer.html?klasse=6a"], ["📽️ Beamer 6b", "beamer.html?klasse=6b"], ["👀 Vorschau (Schüleransicht)", "?vorschau"], ["🎮 Demo (erfundene Daten)", "beamer.html?demo"]],   /* 17.12.2026: Weihnachtsspiel Informatik 6a/6b (je Klasse eigener Spielstand) */
@@ -344,6 +352,31 @@
     "mathe10-trigonometrie-selbst": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]],
     "mathe10-aehnlichkeit-abschluss": [["📽️ Beamer-Ansicht", "beamer.html"], ["📋 Lehrkraft-Übersicht", "lehrer.html"]] };   // 03.12.2026: Mathe-Selbstarbeit mit Beamer-Ansicht (Muster: KF_BEAMER); weitere Seiten = eine Zeile hier + "beamer": true in js/selb-cfg.js
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
+  /* KM-150: Lehrer-only Doppeljahrgang-Trennung Informatik (strikt NUR für Lehrkräfte/Superuser, niemals für Schüler oder Schülersicht) */
+  function istLehrkraftOhneSv() { return istLehrkraft() && !S.sv; }
+  function infEmpf(s) {
+    if (!s || fachWahlOf(s) !== "informatik") return null;
+    var k = String(s.key || s.ordner || "").toLowerCase();
+    if (/^informatik67-/.test(k)) return { grp: "67", badges: [{ cls: "jg-6", text: "Empfohlen: Kl. 6" }, { cls: "jg-7", text: "Empfohlen: Kl. 7" }] };
+    if (/^informatik6-/.test(k)) return { grp: "6", badges: [{ cls: "jg-6", text: "Empfohlen: Kl. 6" }] };
+    if (/^informatik7-/.test(k)) return { grp: "7", badges: [{ cls: "jg-7", text: "Empfohlen: Kl. 7" }] };
+    if (/^informatik8-/.test(k)) return { grp: "8", badges: [{ cls: "jg-8", text: "Empfohlen: Kl. 8" }] };
+    if (/^informatik5-/.test(k)) return { grp: "5", badges: [{ cls: "jg-5", text: "Empfohlen: Kl. 5" }] };
+    return { grp: "x", badges: [] };
+  }
+  var INF_GRP_META = {
+    "6":  { ord: 1, titel: "Jahrgang 6", badge: "Empfohlen: Kl. 6", cls: "jg-6" },
+    "67": { ord: 2, titel: "Doppeljahrgang 6/7 (gemeinsam)", badge: "Empfohlen: Kl. 6 & Kl. 7", cls: "jg-67" },
+    "7":  { ord: 3, titel: "Jahrgang 7", badge: "Empfohlen: Kl. 7", cls: "jg-7" },
+    "8":  { ord: 4, titel: "Jahrgang 8", badge: "Empfohlen: Kl. 8", cls: "jg-8" },
+    "5":  { ord: 5, titel: "Jahrgang 5", badge: "Empfohlen: Kl. 5", cls: "jg-5" },
+    "x":  { ord: 6, titel: "Weitere Informatik-Seiten", badge: "", cls: "jg-x" }
+  };
+  function infBadgesEl(s) {
+    if (!istLehrkraftOhneSv()) return [];
+    var e = infEmpf(s);
+    return e && e.badges.length ? e.badges.map(function (b) { return h("span", { class: "tag jg-empf " + b.cls, text: b.text }); }) : [];
+  }
   function card(s) {
     var f = fachKey(s.fach), isTest = s.art === "test", a = ART[s.art] || ART.material;
     var vor = !!(istLehrkraft() && VORSCHAU_ART[s.art] && okFolder(s.ordner));
@@ -364,7 +397,7 @@
       return h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: w[0],
         onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = SITE_ROOT + s.ordner + "/" + w[1]; } }); }) : [];
     var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: dupText(s) }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
-      !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }), werkzeuge);
+      !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }), infBadgesEl(s), werkzeuge);
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
@@ -410,6 +443,11 @@
     ["daten", "Bits, Bytes & Sicherheit", "💾", /bits,?\s+bytes/i],          // Informatik 6/7 (10.11.2026) – vor „ordner“, weil dort /missionen/ greift
     ["binaer", "Binärcode, Pixel & Speicher", "🔢", /bin(ä|ae)rcode/i],      // Informatik 8 (10.11.2026)
     ["studium", "Studium", "🎓", /studium\s*:\s*modellierung/i],             // persönliche Studien-Folien, nur Lehrkraft (10.11.2026)
+    ["programmieren", "Programmieren & Spiele", "🤖", /programmieren|robo-spiele|blockcode|agenten-stationen.*programmieren/i],
+    ["praesentation", "Präsentation", "🎤", /pr(ä|ae)sentieren|pr(ä|ae)sentation/i],
+    ["netzwerke", "Netzwerke & Medienethik", "🌐", /netzwerk|medienethik|sicher\s*&\s*schlau|medien-detektive/i],
+    ["ki", "Künstliche Intelligenz", "🧠", /k(ü|ue)nstliche\s+intelligenz|ki-labor|medien\s*&\s*ki/i],
+    ["tabellen", "Tabellen & Bilder", "📊", /tabellen\s*&\s*bilder|daten\s*&\s*bild|daten-labor/i],
     ["ordner", "Ordner und Dateien", "🗂️", /ordner\s+und\s+dateien|missionen/i],
     ["medien", "Informationen und Medien", "📰", /informationen\s+und\s+medien/i],
     ["klasse", "Klasse & Lernen", "🤝", /klassenregeln|warum\s+lernen|\bki\b/i],
@@ -1234,9 +1272,9 @@
   }
   function themaOfT(s) { var hp = hauptOf(s); return hp ? ["haupt", "Meine Lücken & Prüfungsfit", "🎯", null] : themaOf(s); }
   function themenT(list) {
-    var by = {}, out = [];
-    list.forEach(function (s) { var t = themaOfT(s), k = t[0];
-      if (!by[k]) { by[k] = { id: k, titel: t[1], ico: t[2], sort: 1e9, seiten: [] }; out.push(by[k]); }
+    var by = {}, out = [], splitInf = istLehrkraftOhneSv() && S.fach === "informatik";
+    list.forEach(function (s) { var t = themaOfT(s), ie = splitInf ? infEmpf(s) : null, grp = ie ? ie.grp : "", k = splitInf && grp ? (t[0] + "|jg" + grp) : t[0];
+      if (!by[k]) { by[k] = { id: k, titel: t[1], ico: t[2], sort: 1e9, seiten: [], infGrp: grp }; out.push(by[k]); }
       by[k].seiten.push(s); if (s.art !== "test" && !isHA(s)) by[k].sort = Math.min(by[k].sort, +s.sort || 0); });
     out.forEach(function (t) { if (t.sort === 1e9) t.sort = Math.min.apply(null, t.seiten.map(function (s) { return +s.sort || 0; })) + 1000;
       t.seiten.sort(function (a, b) { return (rolleT(a)[0] - rolleT(b)[0]) || ((+a.sort || 0) - (+b.sort || 0)); }); });
@@ -1257,7 +1295,7 @@
       h("div", { class: "ico " + (S.fach === "informatik" ? "informatik" : S.fach === "mathe" ? "mathe" : "klasse"), text: t.ico, "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: t.titel }), h("div", { class: "s", text: parts.join(" · ") }),
         h("div", { class: "tags" }, Object.keys(kl).sort(function (a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); }).map(function (x) { return h("span", { class: "tag", text: x }); }),
-          t.seiten.some(isHA) ? h("span", { class: "tag ha-badge", text: "🏠 HA" }) : null, t.seiten.some(function (s) { return s.art === "test"; }) ? h("span", { class: "tag test", text: "📝 Test" }) : null)),
+          (istLehrkraftOhneSv() && t.infGrp && t.seiten[0] ? infBadgesEl(t.seiten[0]) : null), t.seiten.some(isHA) ? h("span", { class: "tag ha-badge", text: "🏠 HA" }) : null, t.seiten.some(function (s) { return s.art === "test"; }) ? h("span", { class: "tag test", text: "📝 Test" }) : null)),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
     return window.KFMenue ? KFMenue.thema(kk, t.seiten.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); }), { zaehl: true }) : kk;
   }
@@ -1293,7 +1331,17 @@
     werkzeugBlock(list).forEach(function (x) { box.appendChild(x); });
     box.appendChild(h("h2", { text: "Themen · " + FWAHL[S.fach][0] + (S.klasse ? " · Klasse " + S.klasse : "") }));
     if (!themen.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Keine Seiten für diese Auswahl." })));
-    else box.appendChild(h("div", { class: "list" }, themen.map(themaKarteT)));
+    else if (istLehrkraftOhneSv() && S.fach === "informatik") {
+      var byG = {};
+      themen.forEach(function (t) { var g = t.infGrp || "x"; (byG[g] = byG[g] || []).push(t); });
+      Object.keys(byG).sort(function (a, b) { return ((INF_GRP_META[a] && INF_GRP_META[a].ord) || 99) - ((INF_GRP_META[b] && INF_GRP_META[b].ord) || 99); }).forEach(function (g) {
+        var meta = INF_GRP_META[g] || INF_GRP_META.x;
+        box.appendChild(h("div", { class: "jg-trenner " + meta.cls, "data-jg-trenner": g },
+          h("span", { class: "jg-trenner-t", text: meta.titel }),
+          meta.badge ? h("span", { class: "tag jg-empf " + meta.cls, text: meta.badge }) : null));
+        box.appendChild(h("div", { class: "list" }, byG[g].map(themaKarteT)));
+      });
+    } else box.appendChild(h("div", { class: "list" }, themen.map(themaKarteT)));
     if (window.KFMenue) KFMenue.themenIcons(box);   // KM-112 Runde 1
     if (window.KFMenue && KFMenue.suche) KFMenue.suche(box);
     box.appendChild(h("p", { class: "note", text: "Tests und Hausaufgaben stehen im jeweiligen Thema. Alle Hausaufgaben auf einen Blick: Tab „Hausaufgaben“; Tests freischalten: Tab „Freigaben“." }));

@@ -1,0 +1,8 @@
+/* Jg. 6 Deck-Extras */
+.w6-demo{width:100%;max-width:1100px;margin:0 auto;font-size:1.15rem}
+.w6-demo .w6-frage{font-size:1.3rem}
+.bc-demo{width:100%;max-width:1540px;margin:0 auto}
+.bc-demo .bc-b{font-size:1.05rem}.bc-demo .bc-skript{display:flex;flex-direction:row;flex-wrap:wrap;gap:10px;align-items:flex-start}.bc-demo .bc-buehne{max-height:560px}
+.heft-skizze{background:#f8fafc;border:2px solid #cbd5e1;border-radius:16px;padding:14px 18px;text-align:center;margin-top:8px}
+.heft-skizze svg{max-width:100%;height:auto;display:block;margin:0 auto}
+.sk-cap{font-size:22px;color:#475569;margin-top:6px;font-weight:700}

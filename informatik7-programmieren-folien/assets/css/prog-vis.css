@@ -1,0 +1,61 @@
+/* Programmieren Klasse 7 (Folien 2027): KlasseFit BlockCode-Blöcke, Roboter-Raster, Ablauf-Karten. Alles hängt an .step.visible.
+   Ohne .visible (Handy/Druck) steht jedes Bild im Endzustand. */
+:root{--sb-motion:#4c97ff;--sb-look:#9966ff;--sb-event:#ffbf00;--sb-ctrl:#ffab19;--sb-sense:#5cb1d6;--sb-op:#59c059;--sb-var:#ff8c1a;--sb-my:#ff6680;--pv-teal:#0f766e}
+.pv-body{display:grid;gap:36px;flex:1;min-height:0;align-content:start}
+.pv-2{grid-template-columns:1fr 1fr}.pv-64{grid-template-columns:1.25fr 1fr}.pv-46{grid-template-columns:1fr 1.25fr}
+.pv-card{background:#fff;border-radius:28px;box-shadow:var(--shadow);padding:26px 34px;position:relative;border-top:12px solid var(--c,var(--accent))}
+.pv-card>h3{font:700 36px/1.15 var(--font-head);margin:0 0 14px;color:var(--c,var(--accent))}
+.pv-card p,.pv-card li{font-size:32px;line-height:1.35;margin:.2em 0}
+.pv-line{font-size:34px;line-height:1.3;margin:10px 0;display:flex;gap:16px;align-items:baseline}
+.pv-line .nr{flex:0 0 auto;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--c,var(--accent));color:#fff;font:900 30px/1 var(--font-head)}
+/* KlasseFit BlockCode-Blöcke */
+.sb-stack{display:flex;flex-direction:column;align-items:flex-start;gap:4px;font:800 32px/1.1 var(--font)}
+.sb{display:inline-flex;align-items:center;gap:10px;color:#fff;padding:12px 22px;border-radius:10px;box-shadow:inset 0 -5px 0 rgba(0,0,0,.18);position:relative;white-space:nowrap}
+.sb .in{background:#fff;color:#334155;border-radius:20px;padding:2px 14px;font-weight:900}
+.sb .in.rd{border-radius:8px}.sb .in.bool{border-radius:0;clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,12px 100%,0 50%);padding:2px 22px}
+.sb.motion{background:var(--sb-motion)}.sb.look{background:var(--sb-look)}.sb.event{background:var(--sb-event);color:#3b2a00;border-radius:28px 28px 10px 10px;padding-top:20px}
+.sb.ctrl{background:var(--sb-ctrl);color:#3b2a00}.sb.sense{background:var(--sb-sense)}.sb.op{background:var(--sb-op);border-radius:30px}.sb.var{background:var(--sb-var)}.sb.my{background:var(--sb-my)}
+.sb.def{background:var(--sb-my);border-radius:28px 28px 10px 10px;padding-top:20px}
+.sb-c{display:flex;flex-direction:column;align-items:flex-start}
+.sb-c>.sb{border-radius:10px 10px 0 0}
+.sb-c .sb-inner{border-left:30px solid var(--cc,var(--sb-ctrl));padding:4px 0 4px 6px;display:flex;flex-direction:column;gap:4px;min-height:40px}
+.sb-c .sb-end{background:var(--cc,var(--sb-ctrl));width:200px;height:28px;border-radius:0 0 10px 10px}
+.sb-c .sb-mid{background:var(--cc,var(--sb-ctrl));color:#3b2a00;padding:8px 22px;border-radius:0;font-weight:800}
+.sb.hl{outline:6px solid #fde047;outline-offset:3px}
+.sb.bug{outline:6px dashed #ef4444;outline-offset:3px}
+/* Roboter-Raster */
+.pv-grid{--n:5;--z:118px;position:relative;width:calc(var(--n)*var(--z));height:calc(var(--n)*var(--z));display:grid;grid-template-columns:repeat(var(--n),var(--z));grid-auto-rows:var(--z);border-radius:20px;overflow:hidden;box-shadow:0 0 0 4px #cbd5e1}
+.pv-grid>i{border:2px solid #e2e8f0;background:#f8fafc}.pv-grid>i:nth-child(odd){background:#f1f5f9}
+.pv-grid .wall{position:absolute;width:var(--z);height:var(--z);background:#475569;border-radius:10px}
+.pv-grid .goal,.pv-grid .item{position:absolute;width:var(--z);height:var(--z);display:grid;place-items:center;font-size:66px}
+.pv-robot{position:absolute;width:var(--z);height:var(--z);display:grid;place-items:center;font-size:76px;transition:left .6s cubic-bezier(.3,.9,.3,1),top .6s cubic-bezier(.3,.9,.3,1),transform .4s;z-index:3;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+.pv-trail{position:absolute;width:calc(var(--z)*.36);height:calc(var(--z)*.36);margin:calc(var(--z)*.32);border-radius:50%;background:#fde047;opacity:.85;z-index:2}
+.pv-trail.off{display:none}
+/* Ablauf / Flussdiagramm */
+.pv-flow{display:flex;flex-direction:column;align-items:center;gap:0}
+.pv-box{min-width:360px;text-align:center;padding:16px 28px;border-radius:18px;font:800 32px/1.2 var(--font);background:#e0f2fe;border:4px solid #0284c7;color:#0c4a6e}
+.pv-box.start{border-radius:60px;background:#dcfce7;border-color:#16a34a;color:#14532d}
+.pv-box.frage{background:#fef3c7;border-color:#d97706;color:#78350f;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);padding:20px 60px}
+.pv-arrow{font-size:40px;line-height:1;color:#64748b;margin:4px 0}
+.pv-branch{display:flex;gap:40px;align-items:flex-start}
+.pv-branch .lab{font:900 28px/1 var(--font);color:#64748b;text-align:center;margin:6px 0}
+/* Variablen-Kisten */
+.pv-kiste{display:inline-flex;flex-direction:column;align-items:center;margin:0 14px}
+.pv-kiste .wert{min-width:170px;height:110px;display:grid;place-items:center;background:#fff7ed;border:5px solid var(--sb-var);border-top-width:16px;border-radius:12px 12px 20px 20px;font:900 48px/1 ui-monospace,Consolas,monospace;color:#7c2d12}
+.pv-kiste .name{margin-top:10px;font:900 30px/1 var(--font);color:var(--sb-var)}
+.pv-kiste .typ{font:800 24px/1 var(--font);color:#64748b;margin-top:6px}
+.pv-typ{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pv-typ .pv-card{text-align:center}
+.pv-typ .bsp{font:900 40px/1.2 ui-monospace,Consolas,monospace;margin:10px 0}
+.pv-code{font:800 34px/1.45 ui-monospace,Consolas,monospace;background:#0f172a;color:#e2e8f0;border-radius:20px;padding:22px 30px;white-space:pre}
+.pv-code .k{color:#fbbf24}.pv-code .s{color:#86efac}.pv-code .c{color:#94a3b8}.pv-code .n{color:#7dd3fc}
+.pv-log{font:800 30px/1.4 ui-monospace,Consolas,monospace;background:#f1f5f9;border:3px dashed #94a3b8;border-radius:16px;padding:14px 22px}
+.pv-ok{color:var(--ok);font-weight:900}.pv-no{color:#dc2626;font-weight:900}
+.pv-chip{display:inline-block;padding:6px 18px;border-radius:30px;font:900 28px/1.2 var(--font);background:#ede9fe;color:#5b21b6;margin:4px}
+.visible.pv-pop,.pv-pop.visible{animation:pvpop .55s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pvpop{0%{transform:scale(.6);opacity:0}100%{transform:none;opacity:1}}
+.sb-stack .sb.step.visible{animation:pvsnap .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pvsnap{0%{transform:translate(-60px,-20px) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+body.no-anim .pv-body *{animation:none!important;transition:none!important}
+
+.hb.skizze{max-width:1460px}.heft-skizze{background:#fff;border:4px solid #cbd5e1;border-radius:20px;padding:14px 22px;display:flex;flex-direction:column;align-items:center;gap:6px}.heft-skizze svg{display:block;max-width:100%;height:auto}.hs-cap{font:800 26px/1.2 var(--font);color:#334155}

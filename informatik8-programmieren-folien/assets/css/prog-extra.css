@@ -1,0 +1,72 @@
+/* Scratch-Folien: Scratch-Blöcke als HTML + Bühnen-Demo (Informatik 8, 16.12.2026) */
+:root{--sb-motion:#4c97ff;--sb-looks:#9966ff;--sb-event:#ffbf00;--sb-ctrl:#ffab19;--sb-sense:#5cb1d6;--sb-op:#59c059;--sb-var:#ff8c1a;--sb-my:#ff6680;--sb-pen:#0fbd8c}
+.sbs{display:flex;flex-direction:column;align-items:flex-start;gap:0}
+.sb{display:inline-flex;align-items:center;gap:12px;font:800 32px/1.15 var(--font);color:#fff;padding:12px 22px;border-radius:10px;margin:0 0 -2px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);min-height:60px;position:relative;white-space:nowrap}
+.sb.sb-hat{border-radius:34px 34px 10px 10px;padding-top:20px}
+.sb-motion{background:var(--sb-motion)}.sb-looks{background:var(--sb-looks)}.sb-event{background:var(--sb-event);color:#3b2a00}.sb-ctrl{background:var(--sb-ctrl);color:#3b2400}
+.sb-sense{background:var(--sb-sense)}.sb-op{background:var(--sb-op)}.sb-var{background:var(--sb-var)}.sb-my{background:var(--sb-my)}.sb-pen{background:var(--sb-pen)}
+.sbn{display:inline-block;font-style:normal;background:#fff;color:#334155;border-radius:30px;padding:2px 18px;font-weight:900;min-width:30px;text-align:center}
+.sbb{display:inline-block;background:rgba(0,0,0,.14);border-radius:30px;padding:2px 16px;font-weight:900}
+.sbc{display:flex;flex-direction:column;align-items:flex-start;margin:0 0 -2px}
+.sbc>.sb-chead{border-radius:10px 10px 0 10px}
+.sbc>.sb-cin{border-left:26px solid var(--sb-ctrl);padding:2px 0;display:flex;flex-direction:column;align-items:flex-start;min-height:30px}
+.sbc>.sb-cfoot{background:var(--sb-ctrl);height:26px;width:200px;border-radius:0 10px 10px 10px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.sbc.sb-mydef>.sb-cin{border-left-color:var(--sb-my)}.sbc.sb-mydef>.sb-cfoot{background:var(--sb-my)}
+.sb.hot,.sbc.hot>.sb-chead{outline:6px solid #fde047;outline-offset:2px;filter:brightness(1.08)}
+.sb.bug{outline:6px dashed #ef4444;outline-offset:2px}
+.step.sb,.step .sb{}
+/* Flussdiagramm */
+.fl{display:flex;flex-direction:column;align-items:center;gap:0}
+.fl .fn{font:800 30px/1.2 var(--font);padding:16px 30px;background:#e0f2fe;border:4px solid #0284c7;border-radius:14px;min-width:340px;text-align:center}
+.fl .fo{border-radius:60px;background:#dcfce7;border-color:#16a34a}
+.fl .fd{background:#fef3c7;border-color:#d97706;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);padding:42px 60px;min-width:420px}
+.fl .fa{width:6px;height:34px;background:#475569;position:relative}.fl .fa:after{content:"";position:absolute;left:-10px;bottom:-4px;border:13px solid transparent;border-top-color:#475569;border-bottom:0}
+.fl-row{display:flex;gap:30px;align-items:center}
+/* Typ-Karten */
+.tk{display:grid;grid-template-columns:repeat(2,1fr);gap:26px}
+.tk>div{border-radius:24px;padding:22px 28px;color:#0f172a;box-shadow:var(--shadow);border-left:16px solid var(--c);background:#fff}
+.tk b.t{font:800 40px/1 var(--font-head);color:var(--c);display:block;margin-bottom:8px}
+.tk .v{display:inline-block;margin-top:10px;font:900 34px/1 var(--font);background:color-mix(in srgb,var(--c) 15%,white);padding:8px 18px;border-radius:14px}
+/* Bühnen-Demo */
+.sdemo{display:grid;grid-template-columns:minmax(0,1fr) 760px;gap:34px;flex:1;min-height:0}
+.sd-code{background:#f8fafc;border-radius:24px;padding:24px 28px;box-shadow:var(--shadow);overflow:hidden}
+.sd-code input{font:900 30px var(--font);width:96px;border:none;border-radius:30px;text-align:center;padding:2px 6px;color:#334155}
+.sd-right{display:flex;flex-direction:column;gap:16px}
+.sd-stage{position:relative;width:760px;height:470px;background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden;border:4px solid #e2e8f0}
+.sd-stage svg{position:absolute;inset:0;width:100%;height:100%}
+.sd-cat{position:absolute;font-size:62px;line-height:1;transform:translate(-50%,-50%);transition:left .32s linear,top .32s linear}
+.sd-say{position:absolute;background:#fff;border:3px solid #94a3b8;border-radius:18px;padding:6px 14px;font:800 26px var(--font);transform:translate(10px,-110%);white-space:nowrap}
+.sd-btns{display:flex;gap:14px;flex-wrap:wrap}
+.sd-btns button{font:800 28px var(--font);border:none;border-radius:16px;padding:12px 22px;cursor:pointer;color:#fff;background:#16a34a}
+.sd-btns button.sk{background:#2563eb}.sd-btns button.rs{background:#64748b}
+.sd-vars{display:flex;gap:14px;flex-wrap:wrap}.sd-vars span{font:800 28px var(--font);background:var(--sb-var);color:#fff;border-radius:12px;padding:6px 16px}
+.sd-bool{font:800 28px var(--font);padding:6px 16px;border-radius:12px;background:#e2e8f0}.sd-bool.w{background:#bbf7d0}
+body.no-anim .sd-cat{transition:none}
+@media (max-width:900px){.sdemo{grid-template-columns:1fr}.sd-stage{width:100%;height:300px}}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;align-items:stretch}
+@media (max-width:900px){.three{grid-template-columns:1fr}}
+.sd-hint{font-size:32px;margin-top:14px}
+
+/* BlockCode auf Folien (1920x1080 Bühne) & Hefteintrag-Skizzen */
+.slide .roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.slide .roadmap .stop .t{font-size:26px!important}
+.slide .bc{font-size:20px;max-height:660px;overflow:hidden}.slide .bc-grid{max-height:640px;align-items:start}
+.slide .bc-ed{max-height:630px;overflow:auto}.slide .bc-pkat,.slide .bc-b,.slide .bc-zahl,.slide .bc-hinweis,.slide .bc-skopf button,.slide .bc-mon,.slide .bc-mon span,.slide .bc-defv{font-size:22px!important}
+.slide .bc-skript{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start}
+.slide .bc-skript-wrap{max-height:590px;overflow:auto}
+.slide .bc-row{padding:4px 8px;min-height:30px}
+.slide .bc-tempo,.slide .bc-koord,.slide .bc-emo{font-size:22px!important}
+html.kf-mobil .slide .bc,html.kf-mobil .slide .bc-grid,html.kf-mobil .slide .bc-ed,html.kf-mobil .slide .bc-skript-wrap{max-height:none;overflow:visible}
+.slide .bc-grid{gap:20px}
+.slide .bc-buehne{max-width:620px}
+.slide .bc-ctl button{font-size:22px;padding:10px 18px;min-height:48px}
+.slide .bc-blk{font-size:22px;padding:8px 12px}
+.slide .bc-static .bc-blk{font-size:24px;padding:10px 14px}
+.slide .bc-skopf,.slide .bc-mon{font-size:22px}
+.slide .bc-pad button{font-size:24px;min-width:54px;min-height:54px}
+.slide .bc-meld{font-size:24px}
+.hb.sketch{background:#fff;border:3px solid #cbd5e1;border-radius:18px;padding:14px 20px;max-width:1500px;display:flex;align-items:center;justify-content:center}
+.hb.sketch svg{width:100%;max-height:240px;height:auto;display:block}
+.slide.heft.dense .hb.sketch svg{max-height:200px}
+.slide.heft .hb.rule{font-size:40px;line-height:1.25}
+.slide.heft .hb.rule .nr{width:60px;height:60px;font-size:34px}
+.slide.heft .hb.ex{font-size:34px;padding:12px 22px}
