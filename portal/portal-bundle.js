@@ -5940,7 +5940,7 @@ window.KFAbenteuer = {
   var FACH = { mathe: "Mathe", informatik: "Informatik", klasse: "Klasse", privat: "Sonstiges" };
   var ART = { material: ["Material", "📘"], mission: ["Missionen", "🚀"], selbstlernen: ["Selbstlernen", "🧠"], karten: ["Karteikarten", "🗂️"], tool: ["Werkzeug", "🧮"], folien: ["Folien", "🎞️"], test: ["Test", "📝"], hausaufgabe: ["Hausaufgabe", "📝"] };
   var app = document.getElementById("app");
-  var S = { kop: {}, br: null, brErr: "", brLoading: false, deckId: "", deckCtl: null, sess: null, seiten: [], offline: false, tab: "menue", klasse: "", admin: null, dash: null, dashKlasse: "", dashSeite: "", dashSort: "name", dashDetail: "", dashLoading: false, dashErr: "", dashAt: 0, busy: false, schulform: "", thema: "", fach: "", lthema: "", fthema: "", dauerWahl: "", dashTyp: "", dashThema: "" };
+  var S = { kop: {}, br: null, brErr: "", brLoading: false, deckId: "", deckCtl: null, sess: null, seiten: [], offline: false, tab: "menue", klasse: "", admin: null, dash: null, dashKlasse: "", dashSeite: "", dashSort: "name", dashDetail: "", dashLoading: false, dashErr: "", dashAt: 0, busy: false, schulform: "", thema: "", fach: "", lthema: "", fthema: "", dauerWahl: "", dashTyp: "", dashThema: "", folienStand: {}, folienStandLoading: false, folienStandLoaded: false };
   /* Lehrkraft: Bereich Gymnasium / Sekundarschule (07.11.2026). Gymnasium = Klassen mit Endung "g" (8g, 9g). Wahl gilt nur in diesem Tab (sessionStorage),
      nach jeder neuen Anmeldung wird neu gefragt. Schüler-Logins sind davon nicht betroffen.
      21.11.2026: Demo-Klasse "play" (Store-Prüfung) zählt nicht für die Bereichszuordnung – sonst erscheinen Gym-Seiten mit „8g, play“ fälschlich unter Sekundarschule. */
@@ -6027,7 +6027,7 @@ window.KFAbenteuer = {
   function kopSichtbar(s) { return !KOP[s.key] || S.kop[s.key] === true; }
   /* Schüleransicht: zusätzlich zur Server-Filterung nur Seiten der eigenen Klasse (oder "*") – nie Reste eines anderen Kontos. */
   function eigeneKlasse(s) { var k = String((S.sess && S.sess.klasse) || "").toLowerCase(); if (!k) return true; var l = (s.klassen || []).map(function (x) { return String(x).toLowerCase(); }); return l.indexOf(k) >= 0 || l.indexOf("*") >= 0; }
-  setInterval(function () { if (!document.hidden && S.sess) kopPruefen(); }, 30000);
+  setInterval(function () { if (!document.hidden && S.sess) kopPruefen(); loadFolienStand(); }, 30000);
 
   /* ---------- Klassenpasswort-Schlüssel der Seiten (StatiCrypt "Angemeldet bleiben") ---------- */
   function gateKeyName(o) { return "tfgs_sc_" + o; }
@@ -6111,7 +6111,7 @@ window.KFAbenteuer = {
   }
   function dropSession(msg) {
     deckStop(); S.br = null;
-    clearIdentity(); S.sess = null; if (window.PortalAufgaben) window.PortalAufgaben.reset(); if (window.PortalWuensche) window.PortalWuensche.reset(); if (window.PortalGlocke) window.PortalGlocke.reset(); if (window.PortalAntworten) window.PortalAntworten.reset(); if (window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset(); if (window.PortalFragen) window.PortalFragen.reset(); S.seiten = []; S.kop = {}; S.kopDone = false; S.bestaetigt = false; S.admin = null; S.dash = null; S.sv = null; S.svLk = null; S.dashDetail = ""; S.dashKlasse = ""; S.dashSeite = ""; S.tab = "menue"; S.klasse = ""; S.thema = ""; sfSet(""); fwSet(""); S.dashTyp = ""; S.dashThema = "";
+    clearIdentity(); S.sess = null; if (window.PortalAufgaben) window.PortalAufgaben.reset(); if (window.PortalWuensche) window.PortalWuensche.reset(); if (window.PortalGlocke) window.PortalGlocke.reset(); if (window.PortalAntworten) window.PortalAntworten.reset(); if (window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset(); if (window.PortalFragen) window.PortalFragen.reset(); S.seiten = []; S.kop = {}; S.kopDone = false; S.bestaetigt = false; S.admin = null; S.dash = null; S.sv = null; S.svLk = null; S.dashDetail = ""; S.dashKlasse = ""; S.dashSeite = ""; S.tab = "menue"; S.klasse = ""; S.thema = ""; sfSet(""); fwSet(""); S.dashTyp = ""; S.dashThema = ""; S.folienStand = {}; S.folienStandLoading = false; S.folienStandLoaded = false;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     renderLogin(msg || "");
   }
@@ -6161,7 +6161,7 @@ window.KFAbenteuer = {
   function refresh() {
     if (!S.sess) return;
     api({ action: "sitzung", token: S.sess.token }).then(function (r) {
-      if (r.ok) { takePayload(r); if (gehWeiter()) return; render(); kopPruefen(); }
+      if (r.ok) { takePayload(r); if (gehWeiter()) return; render(); kopPruefen(); loadFolienStand(); }
       else if (r.relogin) dropSession("Bitte melde dich neu an.");
       else {
         if (!S.bestaetigt) { var c = cacheFuer(S.sess); S.seiten = c || []; }
@@ -6192,7 +6192,7 @@ window.KFAbenteuer = {
           else { btn.disabled = false; err.textContent = (r && r.error) || "Anmeldung fehlgeschlagen."; code.value = ""; code.focus(); } }); return; }
       btn.disabled = true; err.textContent = ""; S.seiten = []; S.kop = {}; S.kopDone = false; S.thema = ""; S.bestaetigt = false; lsDel(LSC);
       api({ action: "login", user: user.value.trim(), code: code.value, geraet: (navigator.userAgent || "").replace(/\(.*?\)/g, "").slice(0, 50) }).then(function (r) {
-        if (r.ok) { sfSet(""); fwSet(""); takePayload(r); S.tab = "menue"; if (gehWeiter()) return; render(); kopPruefen(); }
+        if (r.ok) { sfSet(""); fwSet(""); takePayload(r); S.tab = "menue"; if (gehWeiter()) return; render(); kopPruefen(); loadFolienStand(); }
         else { btn.disabled = false; err.textContent = r.error || "Anmeldung fehlgeschlagen."; code.value = ""; code.focus(); }
       });
     } },
@@ -6279,6 +6279,68 @@ window.KFAbenteuer = {
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
   /* KM-150: Lehrer-only Doppeljahrgang-Trennung Informatik (strikt NUR für Lehrkräfte/Superuser, niemals für Schüler oder Schülersicht) */
   function istLehrkraftOhneSv() { return istLehrkraft() && !S.sv; }
+  /* KM-155 (23.12.2026): Serverseitige Folien-Lesezeichen pro Klasse (strikt nur Lehrkraft/Superuser, nie Schueler/S.sv; kein Polling) */
+  function loadFolienStand() {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token || S.folienStandLoading) return;
+    S.folienStandLoading = true;
+    api({ action: "folien_stand_get", token: S.sess.token }).then(function (r) {
+      S.folienStandLoading = false;
+      if (!r || !r.ok || !Array.isArray(r.staende)) return;
+      var m = {};
+      r.staende.forEach(function (st) {
+        if (!st || !st.seite_id || !st.klasse) return;
+        var sid = String(st.seite_id).toLowerCase();
+        (m[sid] = m[sid] || []).push(st);
+      });
+      S.folienStand = m;
+      S.folienStandLoaded = true;
+      if (istLehrkraftOhneSv() && S.tab === "menue") render();
+    });
+  }
+  function setGateFor(s) {
+    if (!s || !(S.gates && S.gates[s.ordner])) return;
+    try {
+      localStorage.setItem(gateKeyName(s.ordner), S.gates[s.ordner]);
+      var bis = (S.sess && S.sess.gateBis) || 0;
+      if (bis) localStorage.setItem("tfgs_sc_exp_" + s.ordner, String(bis));
+      else localStorage.removeItem("tfgs_sc_exp_" + s.ordner);
+    } catch (e) {}
+  }
+  function folienChipsEl(seitenListe) {
+    if (!istLehrkraftOhneSv() || !S.folienStand) return null;
+    var items = [];
+    (seitenListe || []).forEach(function (s) {
+      if (!s || !okFolder(s.ordner)) return;
+      var sid = String(s.ordner || "").toLowerCase();
+      var list = S.folienStand[sid] || S.folienStand[String(s.key || "").toLowerCase()] || [];
+      list.forEach(function (st) {
+        if (S.klasse && String(st.klasse).toLowerCase() !== String(S.klasse).toLowerCase()) return;
+        items.push({ s: s, st: st });
+      });
+    });
+    if (!items.length) return null;
+    items.sort(function (a, b) { return klSort(a.st.klasse, b.st.klasse); });
+    return h("div", { class: "flz-chips" }, items.map(function (it) {
+      var st = it.st, s = it.s;
+      var url = SITE_ROOT + s.ordner + "/?klasse=" + encodeURIComponent(st.klasse) + "&folie=" + st.folie_nr + "#" + st.folie_nr;
+      var tip = st.klasse + ": Weiter ab Folie " + st.folie_nr + (st.folie_gesamt ? (" / " + st.folie_gesamt) : "") + (st.notiz ? (" — " + st.notiz) : "");
+      var goChip = function (e) { e.preventDefault(); e.stopPropagation(); setGateFor(s); location.href = url; };
+      return h("span", {
+        class: "flz-chip",
+        role: "link",
+        tabindex: "0",
+        title: tip,
+        "data-flz-klasse": st.klasse,
+        "data-flz-seite": s.ordner,
+        "data-flz-folie": String(st.folie_nr),
+        onclick: goChip,
+        onkeydown: function (e) { if (e.key === "Enter" || e.key === " ") goChip(e); }
+      },
+        h("span", { class: "flz-main", text: "📌 " + st.klasse + ": Weiter ab Folie " + st.folie_nr }),
+        st.notiz ? h("span", { class: "flz-note", text: st.notiz }) : null
+      );
+    }));
+  }
   function infEmpf(s) {
     if (!s || fachWahlOf(s) !== "informatik") return null;
     var k = String(s.key || s.ordner || "").toLowerCase();
@@ -6326,7 +6388,7 @@ window.KFAbenteuer = {
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
-      h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: (S.sess && S.sess.rolle === "lehrer") ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags),
+      h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: (S.sess && S.sess.rolle === "lehrer") ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags, folienChipsEl([s])),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
     return deco(link, s);
   }
@@ -7166,7 +7228,7 @@ window.KFAbenteuer = {
   function bereichSel() {
     return wahlSel("Bereich", "wsel-sf", [["sek", "🏫 Sekundarschule"], ["gym", "🎓 Gymnasium"]], S.schulform, function (v) {
       if (!v || v === S.schulform) return;
-      sfSet(v); fwSet(""); S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; S.dashThema = ""; S.dashFach = ""; S.fthema = ""; render(); kopPruefen(); try { window.scrollTo(0, 0); } catch (e) {} });
+      sfSet(v); fwSet(""); S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; S.dashThema = ""; S.dashFach = ""; S.fthema = ""; render(); kopPruefen(); loadFolienStand(); try { window.scrollTo(0, 0); } catch (e) {} });
   }
   function fachSel(keys, onpick) {
     return wahlSel("Fach", "wsel-fach", keys.map(function (k) { return [k, FWAHL[k][1] + " " + FWAHL[k][0]]; }), S.fach, onpick || function (v) { if (v === S.fach) return; fwSet(v); S.klasse = ""; render(); try { window.scrollTo(0, 0); } catch (e) {} }, keys.length < 2);
@@ -7176,7 +7238,7 @@ window.KFAbenteuer = {
     var n = { gym: 0, sek: 0 }, kl = { gym: {}, sek: {} };
     S.seiten.forEach(function (s) { formsOfPage(s).forEach(function (f) { n[f]++; (s.klassen || []).forEach(function (k) { if (k && k !== "*" && (isGymKl(k) ? "gym" : "sek") === f) kl[f][k] = 1; }); }); });
     var srt = function (o) { return Object.keys(o).sort(function (a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); }).join(", "); };
-    var opt = function (f, ico, t) { return h("a", { class: "card glass sfw", href: "#", "data-sf": f, onclick: function (e) { e.preventDefault(); sfSet(f); fwSet(""); S.tab = "menue"; S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; render(); kopPruefen(); } },
+    var opt = function (f, ico, t) { return h("a", { class: "card glass sfw", href: "#", "data-sf": f, onclick: function (e) { e.preventDefault(); sfSet(f); fwSet(""); S.tab = "menue"; S.klasse = ""; S.dashKlasse = ""; S.dashSeite = ""; render(); kopPruefen(); loadFolienStand(); } },
       h("div", { class: "ico " + (f === "gym" ? "mathe" : "informatik"), text: ico, "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: t }), h("div", { class: "s", text: (srt(kl[f]) ? "Klassen " + srt(kl[f]) + " · " : "") + n[f] + " Seiten" })),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" })); };
@@ -7220,7 +7282,7 @@ window.KFAbenteuer = {
       h("div", { class: "ico " + (S.fach === "informatik" ? "informatik" : S.fach === "mathe" ? "mathe" : "klasse"), text: t.ico, "aria-hidden": "true" }),
       h("div", {}, h("div", { class: "t", text: t.titel }), h("div", { class: "s", text: parts.join(" · ") }),
         h("div", { class: "tags" }, Object.keys(kl).sort(function (a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); }).map(function (x) { return h("span", { class: "tag", text: x }); }),
-          (istLehrkraftOhneSv() && t.infGrp && t.seiten[0] ? infBadgesEl(t.seiten[0]) : null), t.seiten.some(isHA) ? h("span", { class: "tag ha-badge", text: "🏠 HA" }) : null, t.seiten.some(function (s) { return s.art === "test"; }) ? h("span", { class: "tag test", text: "📝 Test" }) : null)),
+          (istLehrkraftOhneSv() && t.infGrp && t.seiten[0] ? infBadgesEl(t.seiten[0]) : null), t.seiten.some(isHA) ? h("span", { class: "tag ha-badge", text: "🏠 HA" }) : null, t.seiten.some(function (s) { return s.art === "test"; }) ? h("span", { class: "tag test", text: "📝 Test" }) : null), folienChipsEl(t.seiten)),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
     return window.KFMenue ? KFMenue.thema(kk, t.seiten.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); }), { zaehl: true }) : kk;
   }
