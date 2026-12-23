@@ -581,6 +581,20 @@ html[data-th=dark] .kf-quickfix .qf-cta,body.dark .kf-quickfix .qf-cta{backgroun
   .flz-chip:hover, .flz-chip:focus-visible { background: rgba(94, 234, 212, 0.22); border-color: #5eead4; }
 }
 
+/* KM-154 (23.12.2026): Pro-Schueler Hilfsmittel-/Nachteilsausgleich-Schalter im Lehrerportal */
+.konto-row{flex-wrap:wrap;gap:10px 14px}
+.nta-ctrl{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:5px 10px;border-radius:12px;background:rgba(120,120,128,.08);border:1px solid var(--line)}
+.nta-ctrl.is-on{background:rgba(34,197,94,.10);border-color:rgba(34,197,94,.35)}
+.nta-lbl{font-size:12px;font-weight:600;color:var(--ink2)}
+.nta-ctrl.is-on .nta-lbl{color:var(--ink)}
+.nta-sw{width:42px;height:25px}
+.nta-sw::after{width:21px;height:21px}
+.nta-sw[aria-checked=true]::after{transform:translateX(17px)}
+.nta-tests{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);cursor:pointer;user-select:none}
+.nta-tests.is-off{opacity:.48;cursor:default}
+.nta-tests input{margin:0;accent-color:var(--ok)}
+@media (max-width:640px){.konto-row{align-items:flex-start}.nta-ctrl{width:100%;justify-content:space-between}}
+
 /* === themen-ui.css === */
 /* KM-59: Prüfungs-Weg und Themenliste (Quelle: _lib/themen.js, THEMEN.CSS).
    Wird nach portal/ kopiert. Nicht von Hand abweichend ändern – Test prüft Gleichheit. */

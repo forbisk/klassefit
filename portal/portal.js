@@ -15,7 +15,7 @@
   var FACH = { mathe: "Mathe", informatik: "Informatik", klasse: "Klasse", privat: "Sonstiges" };
   var ART = { material: ["Material", "📘"], mission: ["Missionen", "🚀"], selbstlernen: ["Selbstlernen", "🧠"], karten: ["Karteikarten", "🗂️"], tool: ["Werkzeug", "🧮"], folien: ["Folien", "🎞️"], test: ["Test", "📝"], hausaufgabe: ["Hausaufgabe", "📝"] };
   var app = document.getElementById("app");
-  var S = { kop: {}, br: null, brErr: "", brLoading: false, deckId: "", deckCtl: null, sess: null, seiten: [], offline: false, tab: "menue", klasse: "", admin: null, dash: null, dashKlasse: "", dashSeite: "", dashSort: "name", dashDetail: "", dashLoading: false, dashErr: "", dashAt: 0, busy: false, schulform: "", thema: "", fach: "", lthema: "", fthema: "", dauerWahl: "", dashTyp: "", dashThema: "", folienStand: {}, folienStandLoading: false, folienStandLoaded: false };
+  var S = { kop: {}, br: null, brErr: "", brLoading: false, deckId: "", deckCtl: null, sess: null, seiten: [], offline: false, tab: "menue", klasse: "", admin: null, dash: null, dashKlasse: "", dashSeite: "", dashSort: "name", dashDetail: "", dashLoading: false, dashErr: "", dashAt: 0, busy: false, schulform: "", thema: "", fach: "", lthema: "", fthema: "", dauerWahl: "", dashTyp: "", dashThema: "", folienStand: {}, folienStandLoading: false, folienStandLoaded: false, ntaMap: {}, ntaLoading: false, ntaLoaded: false, ntaSaving: {} };
   /* Lehrkraft: Bereich Gymnasium / Sekundarschule (07.11.2026). Gymnasium = Klassen mit Endung "g" (8g, 9g). Wahl gilt nur in diesem Tab (sessionStorage),
      nach jeder neuen Anmeldung wird neu gefragt. Schüler-Logins sind davon nicht betroffen.
      21.11.2026: Demo-Klasse "play" (Store-Prüfung) zählt nicht für die Bereichszuordnung – sonst erscheinen Gym-Seiten mit „8g, play“ fälschlich unter Sekundarschule. */
@@ -166,7 +166,7 @@
 
   /* ---------- Sitzung ---------- */
   function takePayload(p) {
-    S.sess = { token: (p.token || (S.sess && S.sess.token)), benutzer: p.profil.benutzer, name: p.profil.name, klasse: p.profil.klasse, rolle: p.profil.rolle, wuensche: (p.wuensche && typeof p.wuensche === "object") ? p.wuensche : null, gateBis: gateBisFor(p.profil) || undefined };
+    S.sess = { token: (p.token || (S.sess && S.sess.token)), benutzer: p.profil.benutzer, name: p.profil.name, klasse: p.profil.klasse, rolle: p.profil.rolle, wuensche: (p.wuensche && typeof p.wuensche === "object") ? p.wuensche : null, nta: (p.nta && typeof p.nta === "object") ? { aktiv: !!p.nta.aktiv, bei_tests: !!p.nta.bei_tests } : null, gateBis: gateBisFor(p.profil) || undefined };
     S.seiten = p.seiten || []; S.offline = false; S.bestaetigt = true;
     S.gates = gatesOf(S.seiten);
     applyGates(S.gates, gateBisFor(p.profil));
@@ -186,7 +186,7 @@
   }
   function dropSession(msg) {
     deckStop(); S.br = null;
-    clearIdentity(); S.sess = null; if (window.PortalAufgaben) window.PortalAufgaben.reset(); if (window.PortalWuensche) window.PortalWuensche.reset(); if (window.PortalGlocke) window.PortalGlocke.reset(); if (window.PortalAntworten) window.PortalAntworten.reset(); if (window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset(); if (window.PortalFragen) window.PortalFragen.reset(); S.seiten = []; S.kop = {}; S.kopDone = false; S.bestaetigt = false; S.admin = null; S.dash = null; S.sv = null; S.svLk = null; S.dashDetail = ""; S.dashKlasse = ""; S.dashSeite = ""; S.tab = "menue"; S.klasse = ""; S.thema = ""; sfSet(""); fwSet(""); S.dashTyp = ""; S.dashThema = ""; S.folienStand = {}; S.folienStandLoading = false; S.folienStandLoaded = false;
+    clearIdentity(); S.sess = null; if (window.PortalAufgaben) window.PortalAufgaben.reset(); if (window.PortalWuensche) window.PortalWuensche.reset(); if (window.PortalGlocke) window.PortalGlocke.reset(); if (window.PortalAntworten) window.PortalAntworten.reset(); if (window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset(); if (window.PortalFragen) window.PortalFragen.reset(); S.seiten = []; S.kop = {}; S.kopDone = false; S.bestaetigt = false; S.admin = null; S.dash = null; S.sv = null; S.svLk = null; S.dashDetail = ""; S.dashKlasse = ""; S.dashSeite = ""; S.tab = "menue"; S.klasse = ""; S.thema = ""; sfSet(""); fwSet(""); S.dashTyp = ""; S.dashThema = ""; S.folienStand = {}; S.folienStandLoading = false; S.folienStandLoaded = false; S.ntaMap = {}; S.ntaLoading = false; S.ntaLoaded = false; S.ntaSaving = {};
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     renderLogin(msg || "");
   }
@@ -1487,15 +1487,89 @@
     });
     return box;
   }
+  /* KM-154 (23.12.2026): Pro-Schueler Hilfsmittel-/Nachteilsausgleich-Setting (strikt nur Lehrkraft/Superuser, nie in S.sv). */
+  function loadNtaMap(force) {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token || S.ntaLoading) return;
+    if (S.ntaLoaded && !force) return;
+    S.ntaLoading = true;
+    api({ action: "nta_get", token: S.sess.token }).then(function (r) {
+      S.ntaLoading = false;
+      if (r && r.ok) {
+        S.ntaMap = (r.map && typeof r.map === "object") ? r.map : {};
+        S.ntaLoaded = true;
+        if (istLehrkraftOhneSv() && S.tab === "konten") render();
+      }
+    }).catch(function () { S.ntaLoading = false; });
+  }
+  function saveNta(benutzer, aktiv, beiTests) {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token) return;
+    var key = String(benutzer || "").trim().toLowerCase();
+    if (!key || S.ntaSaving[key]) return;
+    var prev = S.ntaMap[key] ? { aktiv: !!S.ntaMap[key].aktiv, bei_tests: !!S.ntaMap[key].bei_tests } : null;
+    S.ntaSaving[key] = true;
+    if (aktiv) S.ntaMap[key] = { aktiv: true, bei_tests: !!beiTests, updated_at: Date.now() };
+    else delete S.ntaMap[key];
+    render();
+    api({ action: "nta_set", token: S.sess.token, schueler_key: key, aktiv: !!aktiv, bei_tests: !!(aktiv && beiTests) }).then(function (r) {
+      delete S.ntaSaving[key];
+      if (r && r.ok && r.nta) {
+        if (r.nta.aktiv) S.ntaMap[key] = { aktiv: true, bei_tests: !!r.nta.bei_tests, updated_at: r.nta.updated_at || Date.now() };
+        else delete S.ntaMap[key];
+      } else {
+        if (prev) S.ntaMap[key] = prev; else delete S.ntaMap[key];
+        if (r && r.relogin) dropSession("Bitte melde dich neu an.");
+        else alert((r && r.error) || "Einstellung konnte nicht gespeichert werden.");
+      }
+      if (istLehrkraftOhneSv() && S.tab === "konten") render();
+    }).catch(function () {
+      delete S.ntaSaving[key];
+      if (prev) S.ntaMap[key] = prev; else delete S.ntaMap[key];
+      if (istLehrkraftOhneSv() && S.tab === "konten") render();
+    });
+  }
   function teacherKonten() {
+    if (!istLehrkraftOhneSv()) return null;
     if (!S.admin) return h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Lade …" }));
-    var box = h("div", {}, h("p", { class: "note", text: "Widerrufen beendet alle angemeldeten Geräte einer Person (verlorenes Handy). Mit dem Code kann sie sich danach wieder anmelden." }));
-    var by = {}; S.admin.konten.forEach(function (k) { if (k.rolle === "lehrer") return; if (S.schulform && (isGymKl(k.klasse) ? "gym" : "sek") !== S.schulform) return; (by[k.klasse] = by[k.klasse] || []).push(k); });
+    if (!S.ntaLoaded && !S.ntaLoading) loadNtaMap();
+    var box = h("div", {}, h("p", { class: "note", text: "Widerrufen beendet alle angemeldeten Geräte einer Person (verlorenes Handy). Mit dem Code kann sie sich danach wieder anmelden. Über „Hilfsmittel (Nachteilsausgleich)“ schaltest du die einklappbare Werkzeugleiste pro Schüler frei – für andere Schüler unsichtbar." }));
+    var by = {}; S.admin.konten.forEach(function (k) { if (k.rolle === "lehrer" || k.rolle === "superuser") return; if (S.schulform && (isGymKl(k.klasse) ? "gym" : "sek") !== S.schulform) return; (by[k.klasse] = by[k.klasse] || []).push(k); });
     Object.keys(by).sort().forEach(function (kl) {
       var g = h("div", { class: "group glass" }, h("div", { class: "hd", text: "Klasse " + kl + " · " + by[kl].length + " Konten" }));
       by[kl].forEach(function (k) {
-        g.appendChild(h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t", text: k.name || k.benutzer }), h("div", { class: "s", text: k.sitzungen + " Gerät(e)" + (k.zuletzt ? " · zuletzt " + new Date(k.zuletzt).toLocaleDateString("de-DE") : "") + (k.aktiv ? "" : " · gesperrt") })),
-          h("button", { class: "btn ghost small", disabled: k.sitzungen ? null : true, text: "Widerrufen", onclick: function () { api({ action: "admin_widerrufen", token: S.sess.token, benutzer: k.benutzer }).then(loadAdmin); } })));
+        var uk = String(k.benutzer || "").trim().toLowerCase();
+        var nta = S.ntaMap[uk] || { aktiv: false, bei_tests: false };
+        var busy = !!S.ntaSaving[uk];
+        var swBtn = h("button", {
+          type: "button",
+          class: "sw nta-sw",
+          role: "switch",
+          "aria-checked": nta.aktiv ? "true" : "false",
+          "aria-label": "Hilfsmittel (Nachteilsausgleich) für " + (k.name || k.benutzer),
+          "data-nta-user": uk,
+          disabled: busy ? true : null,
+          onclick: function () { saveNta(uk, !nta.aktiv, nta.aktiv ? false : nta.bei_tests); }
+        });
+        var testsChk = h("input", {
+          type: "checkbox",
+          class: "nta-tests-chk",
+          "data-nta-tests": uk,
+          checked: (nta.aktiv && nta.bei_tests) ? true : null,
+          disabled: (!nta.aktiv || busy) ? true : null,
+          onchange: function (ev) { saveNta(uk, true, !!ev.target.checked); }
+        });
+        var ntaBox = h("div", { class: "nta-ctrl" + (nta.aktiv ? " is-on" : "") },
+          h("span", { class: "nta-lbl", text: "Hilfsmittel (Nachteilsausgleich)" }),
+          swBtn,
+          h("label", { class: "nta-tests" + (nta.aktiv ? "" : " is-off") }, testsChk, h("span", { text: "auch bei Tests" }))
+        );
+        g.appendChild(h("div", { class: "row konto-row" },
+          h("div", { class: "grow" },
+            h("div", { class: "t", text: k.name || k.benutzer }),
+            h("div", { class: "s", text: k.sitzungen + " Gerät(e)" + (k.zuletzt ? " · zuletzt " + new Date(k.zuletzt).toLocaleDateString("de-DE") : "") + (k.aktiv ? "" : " · gesperrt") })
+          ),
+          ntaBox,
+          h("button", { class: "btn ghost small", disabled: k.sitzungen ? null : true, text: "Widerrufen", onclick: function () { api({ action: "admin_widerrufen", token: S.sess.token, benutzer: k.benutzer }).then(loadAdmin); } })
+        ));
       });
       box.appendChild(g);
     });
