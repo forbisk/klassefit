@@ -14,7 +14,7 @@
   ];
 
   var NAV_GROUPS = [
-    { id: "unterricht", ico: "📚", label: "Unterricht", tabs: [["menue", "Seiten"], ["ha", "Hausaufgaben"], ["briefings", "Briefings"], ["schueler", "Schülersicht"]] },
+    { id: "unterricht", ico: "📚", label: "Unterricht", tabs: [["menue", "Seiten"], ["ka", "KA / Test"], ["ha", "Hausaufgaben"], ["briefings", "Briefings"], ["schueler", "Schülersicht"]] },
     { id: "cockpit", ico: "📊", label: "Cockpit", tabs: [["dash", "Übersicht & Radar"], ["fristen", "Fristen & Niveau"], ["luecken", "Lücken"]] },
     { id: "verwaltung", ico: "⚙️", label: "Verwaltung", tabs: [["freigaben", "Freigaben"], ["konten", "Sitzungen"], ["eltern", "Eltern"]] },
     { id: "eingang", ico: "📬", label: "Eingang", tabs: [["fragen", "Fragen"], ["meldungen", "Meldungen"], ["wuensche", "Wünsche"]] }

@@ -473,7 +473,7 @@
       });
       S.folienStand = m;
       S.folienStandLoaded = true;
-      if (istLehrkraftOhneSv() && S.tab === "menue") render();
+      if (istLehrkraftOhneSv() && (S.tab === "menue" || S.tab === "ka")) render();
     });
   }
   function setGateFor(s) {
@@ -1392,6 +1392,7 @@
       if (tid === "freigaben" || tid === "konten") loadAdmin();
       if (tid === "dash") { loadDash(false); loadRadar(false); }
       if (tid === "fristen") { loadToolkitMeta(false); loadFristStatus(true); }
+      if (tid === "ka") { loadAdminOnce(); loadFolienStand(); }
       if (tid === "schueler") { loadAdminOnce(); loadDash(false); }
       if (tid === "wuensche" && window.PortalWuensche) window.PortalWuensche.reset();
       if (tid === "luecken" && window.PortalLuecken) window.PortalLuecken.reset();
@@ -1404,6 +1405,7 @@
     var navEl = window.LehrerToolkit ? window.LehrerToolkit.navBar(h, S.tab, onSelect) : h("div", {});
     var body = h("div", {});
     if (S.tab === "menue") body = teacherMenu();
+    else if (S.tab === "ka") body = (istLehrkraftOhneSv() && window.KFKAGenerator) ? window.KFKAGenerator.view(h, { istLehrkraft: istLehrkraftOhneSv, klassen: klassenNamen(), folienStand: function () { return S.folienStand; }, render: render }) : h("p", { text: "Nur für Lehrkräfte." });
     else if (S.tab === "ha") body = teacherHA();
     else if (S.tab === "fristen") body = window.LehrerToolkit ? window.LehrerToolkit.fristenView(h, tkCtx(S.klasse)) : h("p", { text: "Toolkit fehlt." });
     else if (S.tab === "freigaben") body = teacherFreigaben();
