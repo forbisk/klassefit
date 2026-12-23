@@ -755,6 +755,17 @@
     );
   }
 
+  /* Falls #/vertretung/<payload> direkt aufgerufen wird, sofort nach Skript-Laden rendern */
+  function bootVertretungHash() {
+    if (/^#\/vertretung\//.test(location.hash || "")) {
+      var el = document.getElementById("app");
+      if (el) renderVertretungHash(el);
+    }
+  }
+  window.addEventListener("hashchange", bootVertretungHash);
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootVertretungHash);
+  else bootVertretungHash();
+
   window.LehrerToolkit = {
     NIVEAUS: NIVEAUS,
     navBar: navBar,
