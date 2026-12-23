@@ -6972,6 +6972,7 @@ window.KFAbenteuer = {
 
   /* ---------- Ansichten ---------- */
   function renderLogin(msg) {
+    if (window.LehrerToolkit && window.LehrerToolkit.renderVertretungHash(app)) return;
     var user = h("input", { id: "u", type: "text", autocomplete: "username", autocapitalize: "none", autocorrect: "off", spellcheck: "false", required: true });
     var code = h("input", { id: "c", type: "password", autocomplete: "current-password", autocapitalize: "none", autocorrect: "off", spellcheck: "false", required: true });
     var err = h("div", { class: "err", role: "alert", text: msg || "" });
