@@ -15,7 +15,7 @@
   var FACH = { mathe: "Mathe", informatik: "Informatik", klasse: "Klasse", privat: "Sonstiges" };
   var ART = { material: ["Material", "📘"], mission: ["Missionen", "🚀"], selbstlernen: ["Selbstlernen", "🧠"], karten: ["Karteikarten", "🗂️"], tool: ["Werkzeug", "🧮"], folien: ["Folien", "🎞️"], test: ["Test", "📝"], hausaufgabe: ["Hausaufgabe", "📝"] };
   var app = document.getElementById("app");
-  var S = { kop: {}, br: null, brErr: "", brLoading: false, deckId: "", deckCtl: null, sess: null, seiten: [], offline: false, tab: "menue", klasse: "", admin: null, dash: null, dashKlasse: "", dashSeite: "", dashSort: "name", dashDetail: "", dashLoading: false, dashErr: "", dashAt: 0, busy: false, schulform: "", thema: "", fach: "", lthema: "", fthema: "", dauerWahl: "", dashTyp: "", dashThema: "", folienStand: {}, folienStandLoading: false, folienStandLoaded: false, ntaMap: {}, ntaLoading: false, ntaLoaded: false, ntaSaving: {} };
+  var S = { kop: {}, br: null, brErr: "", brLoading: false, deckId: "", deckCtl: null, sess: null, seiten: [], offline: false, tab: "menue", klasse: "", admin: null, dash: null, dashKlasse: "", dashSeite: "", dashSort: "name", dashDetail: "", dashLoading: false, dashErr: "", dashAt: 0, busy: false, schulform: "", thema: "", fach: "", lthema: "", fthema: "", dauerWahl: "", dashTyp: "", dashThema: "", folienStand: {}, folienStandLoading: false, folienStandLoaded: false, ntaMap: {}, ntaLoading: false, ntaLoaded: false, ntaSaving: {}, fristen: [], fristenLoaded: false, fristenLoading: false, fristStatus: {}, fristStatusLoading: false, niveauMap: {}, niveauLoaded: false, niveauLoading: false, radar: null, radarKlasse: null, radarLoading: false };
   /* Lehrkraft: Bereich Gymnasium / Sekundarschule (07.11.2026). Gymnasium = Klassen mit Endung "g" (8g, 9g). Wahl gilt nur in diesem Tab (sessionStorage),
      nach jeder neuen Anmeldung wird neu gefragt. Schüler-Logins sind davon nicht betroffen.
      21.11.2026: Demo-Klasse "play" (Store-Prüfung) zählt nicht für die Bereichszuordnung – sonst erscheinen Gym-Seiten mit „8g, play“ fälschlich unter Sekundarschule. */
@@ -186,7 +186,7 @@
   }
   function dropSession(msg) {
     deckStop(); S.br = null;
-    clearIdentity(); S.sess = null; if (window.PortalAufgaben) window.PortalAufgaben.reset(); if (window.PortalWuensche) window.PortalWuensche.reset(); if (window.PortalGlocke) window.PortalGlocke.reset(); if (window.PortalAntworten) window.PortalAntworten.reset(); if (window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset(); if (window.PortalFragen) window.PortalFragen.reset(); S.seiten = []; S.kop = {}; S.kopDone = false; S.bestaetigt = false; S.admin = null; S.dash = null; S.sv = null; S.svLk = null; S.dashDetail = ""; S.dashKlasse = ""; S.dashSeite = ""; S.tab = "menue"; S.klasse = ""; S.thema = ""; sfSet(""); fwSet(""); S.dashTyp = ""; S.dashThema = ""; S.folienStand = {}; S.folienStandLoading = false; S.folienStandLoaded = false; S.ntaMap = {}; S.ntaLoading = false; S.ntaLoaded = false; S.ntaSaving = {};
+    clearIdentity(); S.sess = null; if (window.PortalAufgaben) window.PortalAufgaben.reset(); if (window.PortalWuensche) window.PortalWuensche.reset(); if (window.PortalGlocke) window.PortalGlocke.reset(); if (window.PortalAntworten) window.PortalAntworten.reset(); if (window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset(); if (window.PortalFragen) window.PortalFragen.reset(); S.seiten = []; S.kop = {}; S.kopDone = false; S.bestaetigt = false; S.admin = null; S.dash = null; S.sv = null; S.svLk = null; S.dashDetail = ""; S.dashKlasse = ""; S.dashSeite = ""; S.tab = "menue"; S.klasse = ""; S.thema = ""; sfSet(""); fwSet(""); S.dashTyp = ""; S.dashThema = ""; S.folienStand = {}; S.folienStandLoading = false; S.folienStandLoaded = false; S.ntaMap = {}; S.ntaLoading = false; S.ntaLoaded = false; S.ntaSaving = {}; S.fristen = []; S.fristenLoaded = false; S.fristenLoading = false; S.fristStatus = {}; S.fristStatusLoading = false; S.niveauMap = {}; S.niveauLoaded = false; S.niveauLoading = false; S.radar = null; S.radarKlasse = null; S.radarLoading = false;
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     renderLogin(msg || "");
   }
@@ -236,7 +236,7 @@
   function refresh() {
     if (!S.sess) return;
     api({ action: "sitzung", token: S.sess.token }).then(function (r) {
-      if (r.ok) { takePayload(r); if (gehWeiter()) return; render(); kopPruefen(); loadFolienStand(); }
+      if (r.ok) { takePayload(r); if (gehWeiter()) return; render(); kopPruefen(); loadFolienStand(); loadToolkitMeta(false); }
       else if (r.relogin) dropSession("Bitte melde dich neu an.");
       else {
         if (!S.bestaetigt) { var c = cacheFuer(S.sess); S.seiten = c || []; }
@@ -267,7 +267,7 @@
           else { btn.disabled = false; err.textContent = (r && r.error) || "Anmeldung fehlgeschlagen."; code.value = ""; code.focus(); } }); return; }
       btn.disabled = true; err.textContent = ""; S.seiten = []; S.kop = {}; S.kopDone = false; S.thema = ""; S.bestaetigt = false; lsDel(LSC);
       api({ action: "login", user: user.value.trim(), code: code.value, geraet: (navigator.userAgent || "").replace(/\(.*?\)/g, "").slice(0, 50) }).then(function (r) {
-        if (r.ok) { sfSet(""); fwSet(""); takePayload(r); S.tab = "menue"; if (gehWeiter()) return; render(); kopPruefen(); loadFolienStand(); }
+        if (r.ok) { sfSet(""); fwSet(""); takePayload(r); S.tab = "menue"; if (gehWeiter()) return; render(); kopPruefen(); loadFolienStand(); loadToolkitMeta(false); }
         else { btn.disabled = false; err.textContent = r.error || "Anmeldung fehlgeschlagen."; code.value = ""; code.focus(); }
       });
     } },
@@ -354,6 +354,109 @@
   var VORSCHAU_ART = { selbstlernen: 1, mission: 1, karten: 1, test: 1, hausaufgabe: 1 };   // Seiten mit Schüler-Anmeldung/Abgabe: Lehrkraft öffnet sie als Vorschau (?vorschau, nichts wird gespeichert/gesendet)
   /* KM-150: Lehrer-only Doppeljahrgang-Trennung Informatik (strikt NUR für Lehrkräfte/Superuser, niemals für Schüler oder Schülersicht) */
   function istLehrkraftOhneSv() { return istLehrkraft() && !S.sv; }
+  /* KM-153 (23.12.2026): Lehrer-Toolkit Meta-Loader (Fristen, Differenzierung/Niveau, Stolperstein-Radar).
+     Rein 1-shot Leseaktionen (RO_AKTIONEN, kein Polling); Schreibaktionen strikt nur fuer Lehrkraft/Superuser. */
+  function loadToolkitMeta(force) {
+    if (!S.sess || !S.sess.token) return;
+    if (!S.fristenLoading && (!S.fristenLoaded || force)) {
+      S.fristenLoading = true;
+      api({ action: "frist_get", token: S.sess.token }).then(function (r) {
+        S.fristenLoading = false;
+        if (r && r.ok) { S.fristen = r.fristen || []; S.fristenLoaded = true; render(); }
+      }).catch(function () { S.fristenLoading = false; });
+    }
+    if (!S.niveauLoading && (!S.niveauLoaded || force)) {
+      S.niveauLoading = true;
+      api({ action: "niveau_get", token: S.sess.token }).then(function (r) {
+        S.niveauLoading = false;
+        if (r && r.ok) {
+          S.niveauMap = (r.map && typeof r.map === "object") ? r.map : {};
+          S.niveauLoaded = true;
+          if (window.LehrerToolkit) window.LehrerToolkit.syncNiveauStorage(S.niveauMap, S.sess && S.sess.klasse);
+          render();
+        }
+      }).catch(function () { S.niveauLoading = false; });
+    }
+  }
+  function loadFristStatus(force) {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token || S.fristStatusLoading) return;
+    S.fristStatusLoading = true;
+    api({ action: "frist_status", token: S.sess.token, klasse: S.klasse || "" }).then(function (r) {
+      S.fristStatusLoading = false;
+      if (r && r.ok) { S.fristStatus = r.status || {}; if (S.tab === "fristen") render(); }
+    }).catch(function () { S.fristStatusLoading = false; });
+  }
+  function loadRadar(force) {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token || S.radarLoading) return;
+    var kl = S.dashKlasse || "";
+    if (!force && S.radar && S.radarKlasse === kl) return;
+    S.radarLoading = true;
+    api({ action: "stolperstein_get", token: S.sess.token, klasse: kl }).then(function (r) {
+      S.radarLoading = false;
+      if (r && r.ok) { S.radar = r; S.radarKlasse = kl; if (S.tab === "dash") render(); }
+    }).catch(function () { S.radarLoading = false; });
+  }
+  function saveFrist(kl, sid, bis, notiz) {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token) return Promise.resolve(false);
+    return api({ action: "frist_set", token: S.sess.token, klasse: kl, seite_id: sid, bis: bis, notiz: notiz || "" }).then(function (r) {
+      if (r && r.ok) {
+        if (window.LehrerToolkit) window.LehrerToolkit.toast("Frist gespeichert");
+        loadToolkitMeta(true); loadFristStatus(true);
+        return true;
+      }
+      if (window.LehrerToolkit) window.LehrerToolkit.toast((r && r.error) || "Speichern fehlgeschlagen");
+      return false;
+    });
+  }
+  function delFrist(kl, sid) {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token) return Promise.resolve(false);
+    return api({ action: "frist_del", token: S.sess.token, klasse: kl, seite_id: sid }).then(function (r) {
+      if (r && r.ok) {
+        if (window.LehrerToolkit) window.LehrerToolkit.toast("Frist entfernt");
+        loadToolkitMeta(true); loadFristStatus(true);
+        return true;
+      }
+      return false;
+    });
+  }
+  function setNiveau(kl, sid, stufe) {
+    if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token) return Promise.resolve(false);
+    return api({ action: "niveau_set", token: S.sess.token, klasse: kl, seite_id: sid, stufe: stufe }).then(function (r) {
+      if (r && r.ok) {
+        var key = String(kl).toLowerCase() + "|" + String(sid).toLowerCase();
+        if (stufe === "standard") delete S.niveauMap[key]; else S.niveauMap[key] = stufe;
+        if (window.LehrerToolkit) {
+          window.LehrerToolkit.syncNiveauStorage(S.niveauMap, S.sess && S.sess.klasse);
+          window.LehrerToolkit.toast("Niveau auf " + (stufe === "basis" ? "Basis" : stufe === "profi" ? "Profi" : "Standard") + " gesetzt");
+        }
+        render();
+        return true;
+      }
+      if (window.LehrerToolkit) window.LehrerToolkit.toast((r && r.error) || "Niveau konnte nicht gespeichert werden");
+      return false;
+    });
+  }
+  function tkCtx(klasseOverride) {
+    return {
+      klasse: klasseOverride != null ? klasseOverride : (S.tab === "dash" ? S.dashKlasse : S.klasse),
+      klassen: klassenNamen(),
+      siteRoot: SITE_ROOT,
+      seiten: function () { return S.seiten.filter(kopSichtbar); },
+      fristen: function () { return S.fristen; },
+      fristStatus: function () { return S.fristStatus; },
+      fristStatusLoading: function () { return S.fristStatusLoading; },
+      niveauMap: function () { return S.niveauMap; },
+      radar: function () { return S.radar; },
+      radarLoading: function () { return S.radarLoading; },
+      folienStand: function () { return S.folienStand; },
+      loadFristen: function (f) { loadToolkitMeta(!!f); loadFristStatus(!!f); },
+      loadRadar: loadRadar,
+      saveFrist: saveFrist,
+      delFrist: delFrist,
+      setNiveau: setNiveau,
+      render: render
+    };
+  }
   /* KM-155 (23.12.2026): Serverseitige Folien-Lesezeichen pro Klasse (strikt nur Lehrkraft/Superuser, nie Schueler/S.sv; kein Polling) */
   function loadFolienStand() {
     if (!istLehrkraftOhneSv() || !S.sess || !S.sess.token || S.folienStandLoading) return;
@@ -452,20 +555,29 @@
         else localStorage.removeItem("tfgs_sc_exp_" + s.ordner);
       } catch (e) {}
     };
-    var normal = vor && h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: "normal öffnen",
-      onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = SITE_ROOT + s.ordner + "/"; } });
-    /* 02.12.2026: Lehrkraft-Werkzeuge direkt an der Karte (Beamer-Ansicht/Übersicht der Informatik-6-Stationen), gleiche Sitzung, kein eigener Link/Passwort */
-    var werkzeuge = (istLehrkraft() && LEHRER_WERKZEUG[s.key] && okFolder(s.ordner)) ? LEHRER_WERKZEUG[s.key].map(function (w) {
-      return h("span", { class: "tag lg", role: "link", tabindex: "0", style: "cursor:pointer", text: w[0],
-        onclick: function (e) { e.preventDefault(); e.stopPropagation(); setGate(); location.href = SITE_ROOT + s.ordner + "/" + w[1]; } }); }) : [];
-    var tags = h("div", { class: "tags" }, h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }), /* KM-69: Tag „eigener Login“ entfällt (Portal-Sitzung gilt überall). */ s.unsichtbarFuerSchueler && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }), isDuplikatVersteckt(s) && S.sess && S.sess.rolle === "lehrer" && h("span", { class: "tag test", text: dupText(s) }), vor && h("span", { class: "tag", text: "👁 Vorschau" }), normal,
-      !!(S.sess && S.sess.rolle === "lehrer" && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 für Schüler freigeschaltet" : (S.kop[s.key] === false ? "🔒 für Schüler gesperrt (unsichtbar)" : "Status wird geprüft …") }), infBadgesEl(s), werkzeuge);
+    var isLk = istLehrkraftOhneSv();
+    var cardKl = isLk ? S.klasse : (S.sess && S.sess.klasse) || "";
+    var frBadge = window.LehrerToolkit ? window.LehrerToolkit.fristBadgeEl(h, s.ordner, cardKl, S.fristen) : null;
+    var nvBadge = window.LehrerToolkit ? window.LehrerToolkit.niveauBadgeEl(h, cardKl, s.ordner, S.niveauMap) : null;
+    var werkzeugeRaw = (isLk && LEHRER_WERKZEUG[s.key] && okFolder(s.ordner)) ? LEHRER_WERKZEUG[s.key] : [];
+    var tags = h("div", { class: "tags" },
+      h("span", { class: "tag" + (isTest ? " test" : ""), text: a[0] }),
+      s.unsichtbarFuerSchueler && isLk && h("span", { class: "tag test", text: "(unsichtbar für Schüler)" }),
+      isDuplikatVersteckt(s) && isLk && h("span", { class: "tag test", text: dupText(s) }),
+      vor && h("span", { class: "tag", text: "👁 Vorschau" }),
+      !!(isLk && KOP[s.key]) && h("span", { class: "tag" + (S.kop[s.key] === true ? "" : " test"), text: S.kop[s.key] === true ? "🔓 freigeschaltet" : (S.kop[s.key] === false ? "🔒 gesperrt" : "Status …") }),
+      frBadge, nvBadge, infBadgesEl(s));
     var link = h("a", { class: "card glass", href: okFolder(s.ordner) ? SITE_ROOT + s.ordner + "/" + (vor ? "?vorschau" : "") : "#",
       onclick: setGate },
       h("div", { class: "ico " + (isTest ? "test" : f), text: a[1], "aria-hidden": "true" }),
-      h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: (S.sess && S.sess.rolle === "lehrer") ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags, folienChipsEl([s])),
+      h("div", {}, h("div", { class: "t", text: s.titel }), s.untertitel && h("div", { class: "s", text: isLk ? s.untertitel : String(s.untertitel).replace(/\s*\(Prototyp\)/i, "") }), tags, folienChipsEl([s])),
       h("div", { class: "chev", text: "›", "aria-hidden": "true" }));
-    return deco(link, s);
+    var decorated = deco(link, s);
+    if (isLk && okFolder(s.ordner) && window.LehrerToolkit) {
+      var actEl = window.LehrerToolkit.cardActionsEl(h, s, { isTeacher: true, klasse: S.klasse, vor: vor, werkzeuge: werkzeugeRaw, setGate: setGate, siteRoot: SITE_ROOT, ctx: tkCtx(S.klasse) });
+      if (actEl) return h("div", { class: "kft-card-wrap" }, decorated, actEl);
+    }
+    return decorated;
   }
   function groups(list) {
     var by = {}, order = [];
@@ -1063,6 +1175,7 @@
   window.kfBerlinYmd = kfBerlinYmd;
 
   function render() {
+    if (window.LehrerToolkit && window.LehrerToolkit.renderVertretungHash(app)) return;
     if (!S.sess) return renderLogin("");
     tabFromHash();
     var bid = briefingId();
@@ -1273,17 +1386,36 @@
 
   /* ---------- Lehrer ---------- */
   function teacherTabs() {
-    var tabs = [["menue", "Seiten"], ["ha", "Hausaufgaben"], ["freigaben", "Freigaben"], ["konten", "Sitzungen"], ["eltern", "Eltern"], ["dash", "Dashboard"], ["schueler", "Schülersicht"], ["briefings", "Briefings"], ["fragen", "Fragen"], ["meldungen", "Meldungen"], ["wuensche", "Wünsche"], ["luecken", "Lücken"]];
-    var bar = h("div", { class: "tabs glass", role: "tablist" }, tabs.map(function (t) {
-      return h("button", { role: "tab", "aria-selected": S.tab === t[0] ? "true" : "false", text: t[1], onclick: function () { S.tab = t[0]; if (t[0] === "freigaben" || t[0] === "konten") loadAdmin(); if (t[0] === "dash") loadDash(false); if (t[0] === "schueler") { loadAdminOnce(); loadDash(false); } if (t[0] === "wuensche" && window.PortalWuensche) window.PortalWuensche.reset(); if (t[0] === "luecken" && window.PortalLuecken) window.PortalLuecken.reset(); if (t[0] === "eltern" && window.PortalEltern) window.PortalEltern.reset(); if (t[0] === "meldungen" && window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset(); if (t[0] === "fragen" && window.PortalFragen) window.PortalFragen.reset(); if (t[0] === "briefings") { loadBriefings(); if (window.PortalAufgaben) window.PortalAufgaben.reset(); } render(); } });
-    }));
+    var onSelect = function (tid) {
+      S.tab = tid;
+      if (tid === "freigaben" || tid === "konten") loadAdmin();
+      if (tid === "dash") { loadDash(false); loadRadar(false); }
+      if (tid === "fristen") { loadToolkitMeta(false); loadFristStatus(true); }
+      if (tid === "schueler") { loadAdminOnce(); loadDash(false); }
+      if (tid === "wuensche" && window.PortalWuensche) window.PortalWuensche.reset();
+      if (tid === "luecken" && window.PortalLuecken) window.PortalLuecken.reset();
+      if (tid === "eltern" && window.PortalEltern) window.PortalEltern.reset();
+      if (tid === "meldungen" && window.PortalMeldungen && window.PortalMeldungen.reset) window.PortalMeldungen.reset();
+      if (tid === "fragen" && window.PortalFragen) window.PortalFragen.reset();
+      if (tid === "briefings") { loadBriefings(); if (window.PortalAufgaben) window.PortalAufgaben.reset(); }
+      render();
+    };
+    var navEl = window.LehrerToolkit ? window.LehrerToolkit.navBar(h, S.tab, onSelect) : h("div", {});
     var body = h("div", {});
-    if (S.tab === "menue") body = teacherMenu(); else if (S.tab === "ha") body = teacherHA(); else if (S.tab === "freigaben") body = teacherFreigaben(); else if (S.tab === "konten") body = teacherKonten(); else if (S.tab === "briefings") body = teacherBriefings(); else if (S.tab === "schueler") body = teacherSchuelersicht(); else if (S.tab === "wuensche") body = window.PortalWuensche ? window.PortalWuensche.view(h, wunschCtx()) : h("p", { text: "Wünsche-Modul fehlt." }); else if (S.tab === "luecken") body = window.PortalLuecken ? window.PortalLuecken.view(h, { api: api, token: function () { return S.sess && S.sess.token; } }, render) : h("p", { text: "Lücken-Modul fehlt." }); else if (S.tab === "eltern") body = window.PortalEltern ? window.PortalEltern.view(h, render, { token: function () { return S.sess && S.sess.token; }, schulform: function () { return S.schulform; } }) : h("p", { text: "Eltern-Modul fehlt." }); else if (S.tab === "fragen") body = window.PortalFragen ? window.PortalFragen.view(h, render, { api: api, token: function () { return S.sess && S.sess.token; }, sess: function () { return S.sess; }, admin: function () { return S.admin; }, relogin: function () { dropSession("Bitte melde dich neu an."); } }) : h("p", { text: "Fragen-Modul fehlt." }); else if (S.tab === "meldungen") body = window.PortalMeldungen ? window.PortalMeldungen.view(h, render, { api: api, token: function () { return S.sess && S.sess.token; }, sess: function () { return S.sess; } }) : h("p", { text: "Meldungen-Modul fehlt." }); else body = teacherDash();
-    /* 29.11.2026 (KI-Review 15): Verlauf rechts, solange weitere Tabs folgen; aktiver Tab wird in den sichtbaren Bereich gescrollt */
-    function rand() { try { bar.classList.toggle("mehr", bar.scrollLeft + bar.clientWidth < bar.scrollWidth - 4); } catch (e) {} }
-    bar.addEventListener("scroll", rand, { passive: true });
-    setTimeout(function () { try { var a = bar.querySelector('[aria-selected="true"]'); if (a && bar.scrollWidth > bar.clientWidth) { var r = a.offsetLeft + a.offsetWidth - bar.clientWidth + 32; if (r > bar.scrollLeft) bar.scrollLeft = r; } } catch (e) {} rand(); }, 0);
-    return h("div", {}, h("div", { class: "tabs-wrap" }, bar), body);
+    if (S.tab === "menue") body = teacherMenu();
+    else if (S.tab === "ha") body = teacherHA();
+    else if (S.tab === "fristen") body = window.LehrerToolkit ? window.LehrerToolkit.fristenView(h, tkCtx(S.klasse)) : h("p", { text: "Toolkit fehlt." });
+    else if (S.tab === "freigaben") body = teacherFreigaben();
+    else if (S.tab === "konten") body = teacherKonten();
+    else if (S.tab === "briefings") body = teacherBriefings();
+    else if (S.tab === "schueler") body = teacherSchuelersicht();
+    else if (S.tab === "wuensche") body = window.PortalWuensche ? window.PortalWuensche.view(h, wunschCtx()) : h("p", { text: "Wünsche-Modul fehlt." });
+    else if (S.tab === "luecken") body = window.PortalLuecken ? window.PortalLuecken.view(h, { api: api, token: function () { return S.sess && S.sess.token; } }, render) : h("p", { text: "Lücken-Modul fehlt." });
+    else if (S.tab === "eltern") body = window.PortalEltern ? window.PortalEltern.view(h, render, { token: function () { return S.sess && S.sess.token; }, schulform: function () { return S.schulform; } }) : h("p", { text: "Eltern-Modul fehlt." });
+    else if (S.tab === "fragen") body = window.PortalFragen ? window.PortalFragen.view(h, render, { api: api, token: function () { return S.sess && S.sess.token; }, sess: function () { return S.sess; }, admin: function () { return S.admin; }, relogin: function () { dropSession("Bitte melde dich neu an."); } }) : h("p", { text: "Fragen-Modul fehlt." });
+    else if (S.tab === "meldungen") body = window.PortalMeldungen ? window.PortalMeldungen.view(h, render, { api: api, token: function () { return S.sess && S.sess.token; }, sess: function () { return S.sess; } }) : h("p", { text: "Meldungen-Modul fehlt." });
+    else body = teacherDash();
+    return h("div", {}, navEl, body);
   }
   function klSort(a, b) { return parseInt(a) - parseInt(b) || (a < b ? -1 : 1); }
   function klassenNamen() {
@@ -1434,7 +1566,8 @@
       sw.setAttribute("aria-checked", want ? "true" : "false");
       api({ action: "admin_freigabe", token: S.sess.token, seite: s.key, klasse: k, aktiv: want, bis: bis }).then(function (r) { if (!r.ok) sw.setAttribute("aria-checked", want ? "false" : "true"); else loadAdmin(); });
     } });
-    return { on: on, row: h("div", { class: "row" }, h("div", { class: "grow" }, h("div", { class: "t", text: label }), !!(on && f.bis) && h("div", { class: "s", text: "bis " + new Date(f.bis).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) })), sw) };
+    var nvEl = (window.LehrerToolkit && k && String(k).charAt(0) !== "@" && s.ordner) ? window.LehrerToolkit.niveauPickerEl(h, k, s.ordner, window.LehrerToolkit.getNiveau(S.niveauMap, k, s.ordner), function (st) { setNiveau(k, s.ordner, st); }) : null;
+    return { on: on, row: h("div", { class: "row", style: "gap:8px;flex-wrap:wrap" }, h("div", { class: "grow" }, h("div", { class: "t", text: label }), !!(on && f.bis) && h("div", { class: "s", text: "bis " + new Date(f.bis).toLocaleString("de-DE", { dateStyle: "short", timeStyle: "short" }) })), nvEl, sw) };
   }
   function freigTest(s, fr, einzel, dauer) {
     var dat = testDatum(s), nOn = 0;
@@ -2203,18 +2336,20 @@
       (d.quellen || []).map(function (q) { return h("span", { class: q.ok ? "ok" : "bad", title: q.ok ? (q.n + " Zeilen gelesen" + (q.zugeordnet != null ? ", " + q.zugeordnet + " zugeordnet" : "") + (q.nichtZugeordnet ? ", " + q.nichtZugeordnet + " nicht zuordenbar" : "")) : (q.fehler || "nicht lesbar"), text: (q.ok ? "✓ " : "⚠ ") + q.titel.replace(/ \(.*\)/, "") + " "}); }),
       h("button", { class: "btn ghost small", disabled: S.dashLoading ? true : null, text: S.dashLoading ? "Lädt …" : "↻ Aktualisieren", onclick: function () { loadDash(true); } }));
     var tb = dashTabelle(d, v);
-    return h("div", {}, wahlLeiste(bereichSel(), klasseSel(v.klassen, S.dashKlasse, function (k) { S.dashKlasse = k; render(); })),
+    if (!S.radar && !S.radarLoading) loadRadar(false);
+    var dCtx = tkCtx(S.dashKlasse);
+    var dHelpers = { cls: cls, ctext: ctext, cdesc: cdesc, r1: r1, fdt: fdt, aktiv7: aktiv7 };
+    dCtx.beamerHref = (S.sess && S.sess.rolle === "lehrer") ? (PORTAL_BASE + "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : "")) : "";
+    dCtx.gamiEl = (window.KFGami && KFGami.lehrerLink && S.dashKlasse) ? KFGami.lehrerLink(S.dashKlasse) : null;
+    dCtx.abenteuerEl = (window.KFAbenteuer && KFAbenteuer.lehrerKnopf) ? KFAbenteuer.lehrerKnopf(function () { return S.seiten.filter(kopSichtbar); }) : null;
+    return h("div", {}, wahlLeiste(bereichSel(), klasseSel(v.klassen, S.dashKlasse, function (k) { S.dashKlasse = k; loadRadar(true); render(); })),
       bad.length > 0 && h("div", { class: "banner", text: "Nicht lesbar: " + bad.map(function (q) { return q.titel; }).join(", ") + ". Die übrigen Daten sind trotzdem aktuell. (Zugriff/Freigabe prüfen, dann „Aktualisieren“.)" }),
       srcLine,
-      window.KFDruck ? h("div", { class: "dprintbar" },
-        h("button", { class: "btn small", type: "button", id: "kfdPrintAll", text: "Alle Bewertungen ausdrucken", title: "Eine Datei: Klassenübersicht und ein Blatt je sichtbarem Schüler (A4, Drucken / Als PDF speichern).",
-          onclick: function () { KFDruck.printAll(d, v, { cls: cls, ctext: ctext, cdesc: cdesc, r1: r1, fdt: fdt }); } })) : null,
+      window.LehrerToolkit ? window.LehrerToolkit.cockpitBar(h, d, v, dCtx, dHelpers) : null,
+      window.LehrerToolkit ? window.LehrerToolkit.radarSection(h, dCtx) : null,
       !S.dashKlasse ? classCards(d, vU) : null,
       lzBox,
-      window.KFMotivLehrer && lzOk(d) && vU.sch.length ? KFMotivLehrer.box(h, d, vU, { titel: S.dashKlasse ? "Klasse " + S.dashKlasse : "", open: function (id) { openDetail(id); } }) : null,   // KM-50: Lernserien (nur Lehrkraft)
-      window.KFGami && KFGami.lehrerLink && S.dashKlasse ? KFGami.lehrerLink(S.dashKlasse) : null,   // KM-129: Klassen-Wappen am Beamer (anonyme Summe)
-      S.sess && S.sess.rolle === "lehrer" ? h("a", { class: "btn small", id: "kbLink", target: "_blank", rel: "noopener", href: PORTAL_BASE + "klassen-beamer.html" + (S.dashKlasse ? "?klasse=" + encodeURIComponent(S.dashKlasse) : ""), text: "📽️ Klassen-Beamer" + (S.dashKlasse ? " (" + S.dashKlasse + ")" : "") + " – live, ohne Namen", style: "display:inline-block;margin:0 0 8px 8px" }) : null,   // KM-135: zentrale Klassen-Beamer-Ansicht (nur Lehrkraft)
-      window.KFAbenteuer && KFAbenteuer.lehrerKnopf ? KFAbenteuer.lehrerKnopf(function () { return S.seiten.filter(kopSichtbar); }) : null,   // KM-139 Stufe 4: Abenteuer-Vorschau (ohne Schuelerlogin)
+      window.KFMotivLehrer && lzOk(d) && vU.sch.length ? KFMotivLehrer.box(h, d, vU, { titel: S.dashKlasse ? "Klasse " + S.dashKlasse : "", open: function (id) { openDetail(id); } }) : null,
       lzOk(d) && v.sch.length ? null : h("div", { class: "tiles" }, [[v.sch.length, "Schüler"], [week, "aktiv (7 Tage)"], [started, "mit Fortschritt"], [v.sch.length - started, "ohne Fortschritt"]].map(function (t) { return h("div", { class: "tile glass" }, h("b", { text: String(t[0]) }), h("span", { text: t[1] })); })),
       lzOk(d) && v.sch.length ? null : h("div", { class: "aklg", title: "Gezählt werden nur Minuten mit geöffneter Lernseite und Bedienung (Tippen/Scrollen) in der letzten Minute, nur bei Anmeldung im Portal." },
         h("span", { class: "akbar" }), h("span", { text: "Aktivität: Ø Minuten pro Tag, letzte 7 Tage, Ziel " + AK_ZIEL + " · ↑↓ Trend zu den 7 Tagen davor · x/7 aktive Tage" + (d.aktivMin && d.aktivMin.seit ? " · Messung seit " + akFmtDay(d.aktivMin.seit) : " · noch keine Daten") })),

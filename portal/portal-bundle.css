@@ -2318,3 +2318,154 @@ html:has(.kfw-pop){scroll-padding-bottom:200px}
   .kfm-suche-clr{background:rgba(148,163,184,.22);color:#f8fafc}
 }
 
+/* === lehrer-toolkit.css === */
+/* KM-153 (23.12.2026): Ruhiges Lehrer-Menue & 5-teiliges Lehrer-Toolkit (Desktop 1280px + Mobil 390px) */
+
+/* --- Aufgeraeumte 2-stufige Lehrer-Navigation --- */
+.kft-nav-wrap{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.kft-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:6px;border-radius:18px}
+.kft-gbtn{appearance:none;border:0;background:transparent;color:#334155;font:600 14px/1.2 system-ui,-apple-system,sans-serif;padding:10px 8px;border-radius:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap;min-width:0}
+.kft-gbtn:hover{background:rgba(28,61,90,.08);color:#0f172a}
+.kft-gbtn[aria-selected="true"]{background:#1c5d99;color:#fff;box-shadow:0 2px 8px rgba(28,93,153,.28)}
+.kft-gbtn .kft-gico{font-size:15px;line-height:1;flex:0 0 auto}
+.kft-gbtn .kft-glbl{overflow:hidden;text-overflow:ellipsis}
+
+.kft-subbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:2px 2px 0}
+.kft-sbtn{appearance:none;border:1px solid rgba(51,65,85,.22);background:rgba(255,255,255,.78);color:#1e293b;font:600 13px/1.2 system-ui,-apple-system,sans-serif;padding:7px 14px;border-radius:999px;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.kft-sbtn:hover{background:rgba(255,255,255,.95);border-color:rgba(28,93,153,.45);color:#15436e}
+.kft-sbtn[aria-selected="true"]{background:#fff;color:#15436e;border-color:#1c5d99;box-shadow:0 2px 6px rgba(28,93,153,.16);font-weight:700}
+
+/* --- Kompakte Karten-Aktionen ("..." Menue) --- */
+.kft-card-wrap{position:relative;display:flex;align-items:stretch;gap:0}
+.kft-card-wrap > a.card{flex:1 1 auto;min-width:0}
+.kft-more-box{position:relative;display:flex;align-items:center;margin-left:6px;flex:0 0 auto}
+.kft-more-btn{appearance:none;border:1px solid rgba(100,116,139,.28);background:rgba(255,255,255,.82);color:#1e293b;width:38px;height:38px;border-radius:12px;cursor:pointer;font:700 18px/1 system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s}
+.kft-more-btn:hover,.kft-more-btn[aria-expanded="true"]{background:rgba(28,93,153,.14);border-color:#1c5d99;color:#15436e}
+.kft-pop{position:absolute;right:0;top:calc(100% + 6px);z-index:1200;min-width:236px;max-width:280px;background:var(--card,#fff);color:var(--fg,#1a2332);border:1px solid rgba(100,116,139,.28);border-radius:16px;box-shadow:0 12px 32px rgba(15,23,42,.18);padding:8px;display:flex;flex-direction:column;gap:4px}
+.kft-pop-item{appearance:none;border:0;background:transparent;color:inherit;text-align:left;font:500 13.5px/1.3 system-ui,sans-serif;padding:8px 10px;border-radius:10px;cursor:pointer;display:flex;align-items:center;gap:8px;text-decoration:none}
+.kft-pop-item:hover{background:rgba(28,93,153,.09)}
+.kft-pop-sep{height:1px;background:rgba(120,136,158,.18);margin:4px 6px}
+.kft-pop-lbl{font:600 11.5px/1.2 system-ui,sans-serif;color:#475569;padding:4px 10px 2px;text-transform:uppercase;letter-spacing:.03em}
+
+/* --- Dezente Badges (Frist & Niveau) fuer Karten --- */
+.kft-badge{display:inline-flex;align-items:center;gap:4px;font:600 11.5px/1.2 system-ui,sans-serif;padding:3px 9px;border-radius:999px;vertical-align:middle}
+.kft-badge-frist{background:rgba(28,93,153,.13);color:#15436e}
+.kft-badge-frist.bald{background:rgba(217,119,6,.16);color:#92400e}
+.kft-badge-frist.vorbei{background:rgba(100,116,139,.16);color:#334155}
+.kft-badge-niv{background:rgba(16,185,129,.14);color:#065f46}
+.kft-badge-niv.profi{background:rgba(124,58,237,.14);color:#5b21b6}
+
+/* --- Differenzierungs-Pill-Schalter (einheitliche Breite, Basis / Standard / Profi) --- */
+.kft-niv-seg{display:inline-flex;background:rgba(100,116,139,.14);padding:3px;border-radius:11px;gap:2px}
+.kft-niv-seg button{appearance:none;border:0;background:transparent;color:#334155;font:600 12px/1.1 system-ui,sans-serif;padding:6px 10px;min-width:66px;display:inline-flex;align-items:center;justify-content:center;border-radius:8px;cursor:pointer;transition:background .12s,color .12s}
+.kft-niv-seg button[aria-pressed="true"]{background:#fff;color:#15436e;box-shadow:0 1px 4px rgba(15,23,42,.14)}
+.kft-niv-seg button.nv-basis[aria-pressed="true"]{color:#047857}
+.kft-niv-seg button.nv-profi[aria-pressed="true"]{color:#6d28d9}
+
+/* --- Cockpit Action-Bar (einheitliche Hoehe, ruhige Gruppierung) --- */
+.kft-bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:18px;margin:10px 0 14px}
+.kft-bar-grp{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kft-bar .btn,.kft-bar a.btn,.kft-btn{appearance:none;border:1px solid rgba(100,116,139,.28);background:rgba(255,255,255,.88);color:#1e293b;font:600 13px/1.2 system-ui,sans-serif;padding:9px 14px;min-height:38px;box-sizing:border-box;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;white-space:nowrap;flex:0 0 auto;margin:0;transition:background .15s,border-color .15s,box-shadow .15s}
+.kft-btn:hover,.kft-bar .btn:hover{background:#fff;border-color:#1c5d99;color:#15436e}
+.kft-btn.pri{background:#1c5d99;border-color:#1c5d99;color:#fff;box-shadow:0 2px 8px rgba(28,93,153,.24)}
+.kft-btn.pri:hover{background:#164c7e;border-color:#164c7e;color:#fff}
+.kft-btn.cta{background:#0f766e;border-color:#0f766e;color:#fff;min-height:40px;padding:10px 16px;font-weight:700;box-shadow:0 2px 8px rgba(15,118,110,.26)}
+.kft-btn.cta:hover{background:#0d635c;border-color:#0d635c;color:#fff}
+.kft-btn.danger{color:#b91c1c;border-color:rgba(185,28,28,.32);background:rgba(255,255,255,.88)}
+.kft-btn.danger:hover{background:rgba(185,28,28,.08);color:#991b1b}
+
+/* --- Stolperstein-Radar --- */
+.kft-radar{padding:16px 18px;border-radius:18px;margin:12px 0 16px}
+.kft-radar-hd{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.kft-radar-hd h3{margin:0;font:700 16px/1.25 system-ui,sans-serif;color:#0f172a;display:flex;align-items:center;gap:7px}
+.kft-radar-sub{font:400 13px/1.4 system-ui,sans-serif;color:#334155;margin-top:2px}
+.kft-radar-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.kft-radar-card{background:rgba(255,255,255,.78);border:1px solid rgba(100,116,139,.22);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.kft-radar-stitle{font:700 14px/1.25 system-ui,sans-serif;color:#0f172a}
+.kft-radar-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border-radius:11px;background:rgba(245,158,11,.1);border:1px solid rgba(217,119,6,.22)}
+.kft-radar-row.high{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.22)}
+.kft-radar-meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.kft-radar-task{font:700 13px/1.2 system-ui,sans-serif;color:#0f172a}
+.kft-radar-stats{font:500 12px/1.3 system-ui,sans-serif;color:#334155}
+
+/* --- Fristen & Niveau Ansicht --- */
+.kft-form{padding:16px 18px;border-radius:18px;margin-bottom:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;align-items:end}
+.kft-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.kft-field label{font:600 12px/1.2 system-ui,sans-serif;color:#334155}
+.kft-field select,.kft-field input{font:500 13.5px/1.25 system-ui,sans-serif;padding:9px 11px;min-height:40px;border-radius:11px;border:1px solid rgba(100,116,139,.34);background:rgba(255,255,255,.92);color:#0f172a;min-width:0;width:100%;box-sizing:border-box}
+.kft-frist-list{display:flex;flex-direction:column;gap:12px}
+.kft-frist-card{padding:15px 18px;border-radius:18px;display:flex;flex-direction:column;gap:10px}
+.kft-frist-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.kft-frist-title{font:700 15px/1.25 system-ui,sans-serif;color:#0f172a}
+.kft-frist-sub{font:400 13px/1.35 system-ui,sans-serif;color:#334155;margin-top:2px}
+.kft-stat-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kft-pill{display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;font:600 12.5px/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid transparent}
+.kft-pill.ok{background:rgba(16,185,129,.15);color:#065f46;border-color:rgba(16,185,129,.28)}
+.kft-pill.mid{background:rgba(245,158,11,.17);color:#92400e;border-color:rgba(245,158,11,.3)}
+.kft-pill.off{background:rgba(100,116,139,.15);color:#334155;border-color:rgba(100,116,139,.28)}
+.kft-progbar{height:8px;border-radius:999px;background:rgba(100,116,139,.16);overflow:hidden;display:flex}
+.kft-progbar i.ok{background:#10b981;display:block;height:100%}
+.kft-progbar i.mid{background:#f59e0b;display:block;height:100%}
+.kft-erledigt-box{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;padding-top:10px;border-top:1px solid rgba(100,116,139,.2)}
+.kft-erledigt-col h4{margin:0 0 6px;font:700 12.5px/1.2 system-ui,sans-serif;color:#334155}
+.kft-erledigt-col ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px;font:500 12.5px/1.3 system-ui,sans-serif}
+.kft-erledigt-col li{display:flex;justify-content:space-between;gap:8px;padding:4px 7px;border-radius:7px;background:rgba(100,116,139,.09)}
+
+/* --- Modal (Vertretungspaket & Schnell-Frist) --- */
+.kft-modal-bg{position:fixed;inset:0;z-index:99990;background:rgba(15,23,42,.5);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:14px;box-sizing:border-box}
+.kft-modal{background:var(--card,#fff);color:var(--fg,#1a2332);border-radius:20px;max-width:640px;width:100%;max-height:90vh;overflow:auto;box-shadow:0 20px 50px rgba(15,23,42,.28);padding:20px 22px;box-sizing:border-box;display:flex;flex-direction:column;gap:12px}
+.kft-modal-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.kft-modal-hd h3{margin:0;font:700 17px/1.25 system-ui,sans-serif}
+.kft-modal-x{appearance:none;border:0;background:rgba(120,136,158,.16);color:inherit;width:32px;height:32px;border-radius:10px;cursor:pointer;font:700 16px/1 system-ui,sans-serif}
+.kft-pre{white-space:pre-wrap;word-break:break-word;font:400 13px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:rgba(120,136,158,.09);border:1px solid rgba(120,136,158,.22);border-radius:12px;padding:12px;margin:0;max-height:280px;overflow:auto}
+.kft-links{display:flex;flex-wrap:wrap;gap:8px}
+.kft-toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:99999;background:#0f172a;color:#fff;font:600 13.5px/1.3 system-ui,sans-serif;padding:9px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(15,23,42,.3)}
+
+/* --- A4 Klassenbericht Druck-Overlay --- */
+#kftPrintOverlay{position:fixed;inset:0;z-index:100010;background:#e5e7eb;color:#111827;overflow:auto;font:14px/1.45 system-ui,sans-serif}
+#kftPrintOverlay .kft-pbar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 16px;background:#1c3d5a;color:#fff}
+#kftPrintOverlay .kft-pdoc{max-width:210mm;margin:14px auto 28px;background:#fff;padding:14mm;box-shadow:0 4px 18px rgba(0,0,0,.12);box-sizing:border-box}
+#kftPrintOverlay h1{margin:0 0 4px;font-size:18pt;color:#1c3d5a}
+#kftPrintOverlay .kft-pmeta{font-size:9.5pt;color:#4b5563;margin-bottom:12px;border-bottom:2px solid #1c3d5a;padding-bottom:8px}
+#kftPrintOverlay table{width:100%;border-collapse:collapse;font-size:9pt;margin-top:10px}
+#kftPrintOverlay th,#kftPrintOverlay td{border:1px solid #cbd5e1;padding:4px 6px;text-align:left}
+#kftPrintOverlay th{background:#f1f5f9;font-weight:700}
+@media print{
+  body.kft-printing > *:not(#kftPrintOverlay){display:none!important}
+  #kftPrintOverlay{position:static!important;background:#fff!important;overflow:visible!important}
+  #kftPrintOverlay .kft-pbar{display:none!important}
+  #kftPrintOverlay .kft-pdoc{margin:0!important;padding:0!important;box-shadow:none!important;max-width:none!important}
+}
+
+/* --- Dark Mode Anpassungen --- */
+[data-theme="dark"] .kft-gbtn{color:#cbd5e1}
+[data-theme="dark"] .kft-gbtn[aria-selected="true"]{background:#2563eb;color:#fff}
+[data-theme="dark"] .kft-sbtn,[data-theme="dark"] .kft-btn,[data-theme="dark"] .kft-more-btn{background:rgba(30,41,59,.85);color:#e2e8f0;border-color:rgba(148,163,184,.3)}
+[data-theme="dark"] .kft-sbtn[aria-selected="true"]{background:#1e3a8a;color:#fff;border-color:#60a5fa}
+[data-theme="dark"] .kft-radar-hd h3,[data-theme="dark"] .kft-radar-stitle,[data-theme="dark"] .kft-radar-task,[data-theme="dark"] .kft-frist-title{color:#f1f5f9}
+[data-theme="dark"] .kft-radar-sub,[data-theme="dark"] .kft-radar-stats,[data-theme="dark"] .kft-frist-sub,[data-theme="dark"] .kft-field label{color:#cbd5e1}
+[data-theme="dark"] .kft-radar-card{background:rgba(30,41,59,.72);border-color:rgba(148,163,184,.22)}
+[data-theme="dark"] .kft-pop,[data-theme="dark"] .kft-modal{background:#1e293b;color:#f1f5f9;border-color:rgba(148,163,184,.3)}
+[data-theme="dark"] .kft-field select,[data-theme="dark"] .kft-field input{background:#0f172a;color:#f1f5f9;border-color:rgba(148,163,184,.35)}
+[data-theme="dark"] .kft-niv-seg button{color:#cbd5e1}
+[data-theme="dark"] .kft-niv-seg button[aria-pressed="true"]{background:#334155;color:#93c5fd}
+
+/* --- Mobil 390px: kompakte Kopfzeile, 0px Ueberlauf, ruhige Abstaende --- */
+@media (max-width:560px){
+  .head{gap:8px;margin-bottom:10px}
+  .head .who h1{font-size:24px;line-height:1.15;margin:2px 0}
+  .kft-groups{gap:4px;padding:4px}
+  .kft-gbtn{flex-direction:column;gap:3px;padding:7px 4px;font-size:11.5px}
+  .kft-gbtn .kft-gico{font-size:16px}
+  .kft-subbar{gap:6px}
+  .kft-sbtn{padding:6px 11px;font-size:12.5px}
+  .kft-bar{padding:10px 12px;gap:8px}
+  .kft-bar-grp{width:100%}
+  .kft-bar .kft-btn,.kft-bar .btn{flex:1 1 auto;padding:8px 10px;font-size:12.5px}
+  .kft-radar{padding:12px 13px}
+  .kft-radar-grid{grid-template-columns:1fr}
+  .kft-form{grid-template-columns:1fr;padding:13px 14px;gap:10px}
+  .kft-niv-seg button{min-width:56px;padding:5px 7px}
+  .kft-pop{right:0;min-width:210px;max-width:calc(100vw - 32px)}
+}
+
