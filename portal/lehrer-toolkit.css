@@ -147,3 +147,9 @@
   .kft-niv-seg button{min-width:56px;padding:5px 7px}
   .kft-pop{right:0;min-width:210px;max-width:calc(100vw - 32px)}
 }
+
+@media (prefers-color-scheme:dark){
+  .kft-gbtn{color:#e2e8f0}
+  .kft-gbtn:hover{background:rgba(148,163,184,.18);color:#ffffff}
+  .kft-gbtn[aria-selected="true"]{background:#1c5d99;color:#ffffff}
+}
