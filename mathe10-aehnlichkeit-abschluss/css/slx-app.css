@@ -92,11 +92,14 @@ html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom,0px));scroll-p
   .task .btns>button,.task .btns>a{flex:1 1 auto;padding:.4rem .55rem;font-size:.88rem;white-space:nowrap;text-align:center;justify-content:center}
   body:has(.task input:focus) .task .btns{bottom:0}
   .task.solved .btns{position:static;box-shadow:none;background:transparent}
+  /* Dunkel: Leiste klebt über dem Text, darum deckend (25.12.2026) */
+  html.kf-sa[data-theme=dark] body .task:not(.solved) .btns{background:#131c33!important;box-shadow:0 -6px 14px #0006}
 }
 @media (min-width:701px){
   .task .figwrap svg{max-height:min(320px,34vh);width:auto;max-width:100%}
   body.kfa-hasnav .task .btns{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom,0px));z-index:5;background:#fffffff2;margin:.4rem -1.1rem 0;padding:.45rem 1.1rem;box-shadow:0 -6px 14px #3b2a9912}
   body.kfa-hasnav:has(.task input:focus) .task .btns{bottom:0}
+  html.kf-sa[data-theme=dark] body.kfa-hasnav .task .btns{background:#131c33!important;box-shadow:0 -6px 14px #0006}
   body.kfa-hasnav .task.solved .btns{position:static;box-shadow:none;background:transparent}
 }
 @media (min-width:900px){

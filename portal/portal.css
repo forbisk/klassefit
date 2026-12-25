@@ -4,10 +4,10 @@
   --bg1:#d9f3ee; --bg2:#dbe7ff; --bg3:#f1e4ff;
   --safe-t:env(safe-area-inset-top,0px); --safe-b:env(safe-area-inset-bottom,0px);
 }
-@media (prefers-color-scheme:dark){:root{
+html[data-theme="dark"]{
   --ink:#f1f5f9; --ink2:#a8b3c4; --glass:rgba(30,41,59,.55); --glass-b:rgba(255,255,255,.14); --line:rgba(255,255,255,.12);
   --shadow:0 10px 30px rgba(0,0,0,.45); --bg1:#04201d; --bg2:#0b1633; --bg3:#1d1033;
-}}
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%}
 body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Segoe UI",system-ui,Roboto,sans-serif;color:var(--ink);
@@ -17,7 +17,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display"
 .bg i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-18vmax;background:#34d3b8}
 .bg i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:25vh;background:#6ea8ff}
 .bg i:nth-child(3){width:46vmax;height:46vmax;left:10vw;bottom:-24vmax;background:#c59bff}
-@media (prefers-color-scheme:dark){.bg i{opacity:.28}}
+html[data-theme="dark"] .bg i{opacity:.28}
 main{max-width:760px;margin:0 auto;padding:calc(18px + var(--safe-t)) 16px calc(40px + var(--safe-b))}
 .glass{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(180%);backdrop-filter:blur(26px) saturate(180%);
   border:1px solid var(--glass-b);border-radius:24px;box-shadow:var(--shadow)}
@@ -34,7 +34,7 @@ p{margin:0}.muted{color:var(--ink2)}.small{font-size:13px}
 .field{display:block;text-align:left;margin:0 0 12px}
 .field span{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:0 0 4px 6px}
 .field input{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink);outline:none}
-@media (prefers-color-scheme:dark){.field input{background:rgba(0,0,0,.25)}}
+html[data-theme="dark"] .field input{background:rgba(0,0,0,.25)}
 .field input:focus{border-color:var(--acc);box-shadow:0 0 0 4px rgba(10,132,255,.2)}
 .btn{font:inherit;font-weight:700;font-size:17px;border:0;border-radius:14px;padding:14px 18px;background:var(--acc);color:#fff;cursor:pointer;width:100%}
 .btn:disabled{opacity:.6;cursor:progress}
@@ -64,7 +64,7 @@ p{margin:0}.muted{color:var(--ink2)}.small{font-size:13px}
 .card>div:nth-child(2){flex:1;min-width:0}
 .tag{font-size:11px;font-weight:700;padding:2px 8px;border-radius:99px;background:rgba(10,132,255,.14);color:var(--acc)}
 .tag.test{background:rgba(255,69,58,.15);color:var(--bad)}.tag.lg{background:rgba(255,159,10,.18);color:#b45309}
-@media (prefers-color-scheme:dark){.tag.lg{color:#fbbf24}}
+html[data-theme="dark"] .tag.lg{color:#fbbf24}
 .card .chev{margin-left:auto;color:var(--ink2);font-size:22px}
 .empty{padding:26px;text-align:center}
 
@@ -74,7 +74,7 @@ p{margin:0}.muted{color:var(--ink2)}.small{font-size:13px}
 .tabs button{flex:0 0 auto;white-space:nowrap;font:inherit;font-size:13px;font-weight:700;border:0;background:transparent;color:var(--ink2);padding:9px 12px;border-radius:14px;cursor:pointer}
 .tabs button[aria-selected=true]{background:var(--acc);color:#fff}
 .tabs-wrap::after{content:"";position:absolute;top:5px;right:0;bottom:5px;width:28px;pointer-events:none;border-radius:0 14px 14px 0;background:linear-gradient(to right,transparent,var(--glass-b));opacity:.95}
-@media (prefers-color-scheme:dark){.tabs-wrap::after{background:linear-gradient(to right,transparent,rgba(15,23,42,.85))}}
+html[data-theme="dark"] .tabs-wrap::after{background:linear-gradient(to right,transparent,rgba(15,23,42,.85))}
 .chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 4px}
 .chips button{font:inherit;font-size:13px;font-weight:700;border:1px solid var(--glass-b);background:var(--glass);color:var(--ink);padding:6px 12px;border-radius:99px;cursor:pointer}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.chips.scroll::-webkit-scrollbar{display:none}.chips.scroll button{flex:none;white-space:nowrap}
@@ -253,7 +253,7 @@ main.deckmode{max-width:none;padding:0}
 .fthema-t{flex:1;min-width:0;display:flex;flex-direction:column}.fthema-t .t{font-weight:800}.fthema-t .s{font-size:12px;color:var(--ink2)}
 .fthema-hd .chev{flex:none;color:var(--ink2);font-size:18px}
 .tag.ok{background:rgba(48,209,88,.16);color:#1a7f37}
-@media (prefers-color-scheme:dark){.tag.ok{color:var(--ok)}}
+html[data-theme="dark"] .tag.ok{color:var(--ok)}
 .fthema.open .fthema-hd{border-bottom:1px solid var(--line)}
 .ftest{border-bottom:1px solid var(--line)}.ftest:last-child{border-bottom:0}
 .ftest-hd{padding:12px 16px 2px}
@@ -271,7 +271,7 @@ main.deckmode{max-width:none;padding:0}
 .akt.ak0{background:rgba(120,120,128,.28);color:var(--ink2)}
 .akp{font-style:normal;font-weight:800;font-size:13px;line-height:1;width:12px;text-align:center}
 .ak-up{color:#16a34a}.ak-down{color:#dc2626}.ak-eq{color:#8b93a1}
-@media (prefers-color-scheme:dark){.ak-up{color:#4ade80}.ak-down{color:#f87171}}
+html[data-theme="dark"] .ak-up{color:#4ade80}html[data-theme="dark"] .ak-down{color:#f87171}
 .akd{font-size:10px;font-weight:600;color:var(--ink2)}
 .akh{font-weight:600;font-size:10px;color:var(--ink2)}
 .aklg{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink2);margin:6px 2px}
@@ -285,7 +285,7 @@ main.deckmode{max-width:none;padding:0}
 @keyframes kfgw{0%,100%{transform:rotate(0)}25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
 @media (prefers-reduced-motion:reduce){.kfg-btn.on{animation:none}}
 .kfg-sheet{max-width:720px;background:rgba(255,255,255,.97)}
-@media (prefers-color-scheme:dark){.kfg-sheet{background:rgba(15,23,42,.97)}}
+html[data-theme="dark"] .kfg-sheet{background:rgba(15,23,42,.97)}
 .kfg-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 .kfg-top h3{margin:0}.kfg-topr{display:flex;align-items:center;gap:6px}
 .kfg-hint{font-size:12px;margin:6px 0 10px}
@@ -297,7 +297,7 @@ main.deckmode{max-width:none;padding:0}
 .kfg-txt{white-space:pre-wrap;overflow-wrap:anywhere;margin:4px 0}
 .kfg-ans{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0;padding:6px 8px;border-radius:10px;background:rgba(47,191,113,.12);font-size:13px}
 .kfg-ta{width:100%;box-sizing:border-box;margin:6px 0;padding:8px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.6);color:inherit;font:inherit;resize:vertical}
-@media (prefers-color-scheme:dark){.kfg-ta{background:rgba(0,0,0,.25)}}
+html[data-theme="dark"] .kfg-ta{background:rgba(0,0,0,.25)}
 .kfg-acts{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .kfg-toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(12px + env(safe-area-inset-top,0px));z-index:30;max-width:calc(100vw - 24px);padding:10px 16px;border-radius:999px;background:#0f172ae6;color:#fff;font-weight:700;font-size:14px;box-shadow:0 6px 20px rgba(0,0,0,.3);cursor:pointer}
 /* 12.11.2026: Bereich · Fach · Klasse als kompakte Drop-down-Zeile (portal.js wahlLeiste) */
@@ -338,7 +338,7 @@ main.deckmode{max-width:none;padding:0}
 .sv-kpis{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:8px 0 4px}
 .sv-kpi{display:flex;gap:8px;align-items:baseline}.sv-kpi b{font-size:20px}
 .tag.sv-pc{background:#ede9fe;color:#5b21b6}
-@media (prefers-color-scheme:dark){.sv-banner{background:#451a03;color:#fde68a}.sv-banner .muted,.sv-act .wahl-l{color:#fcd34d}.tag.sv-pc{background:#3b0764;color:#ddd6fe}}
+html[data-theme="dark"] .sv-banner{background:#451a03;color:#fde68a}html[data-theme="dark"] .sv-banner .muted,html[data-theme="dark"] .sv-act .wahl-l{color:#fcd34d}html[data-theme="dark"] .tag.sv-pc{background:#3b0764;color:#ddd6fe}
 
 /* ===== 12.11.2026 (Paulius, Sprachanruf 15:24): alle Auswahllisten in Glas-Optik (Apple-Stil) =====
    Natives <select> bleibt (Tastatur, Screenreader, Handy-Auswahlrad); gestylt wird das geschlossene Feld: appearance:none + eigener Pfeil.
@@ -348,10 +348,10 @@ main.deckmode{max-width:none;padding:0}
   --sel-sh-h:0 1px 0 rgba(255,255,255,.8) inset,0 10px 26px rgba(15,23,42,.14),0 2px 5px rgba(15,23,42,.08);
   --sel-pfeil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5' fill='none' stroke='%23334155' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --sel-solid:rgba(255,255,255,.96)}
-@media (prefers-color-scheme:dark){:root{--sel-bg:rgba(30,41,59,.62);--sel-bg-h:rgba(51,65,85,.72);--sel-b:rgba(255,255,255,.16);--sel-edge:rgba(255,255,255,.10);
+html[data-theme="dark"]{--sel-bg:rgba(30,41,59,.62);--sel-bg-h:rgba(51,65,85,.72);--sel-b:rgba(255,255,255,.16);--sel-edge:rgba(255,255,255,.10);
   --sel-sh:0 1px 0 rgba(255,255,255,.08) inset,0 6px 18px rgba(0,0,0,.35);--sel-sh-h:0 1px 0 rgba(255,255,255,.1) inset,0 10px 26px rgba(0,0,0,.45);
   --sel-pfeil:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1.5 1.75 6 6.25l4.5-4.5' fill='none' stroke='%23e2e8f0' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  --sel-solid:rgba(23,32,48,.97)}}
+  --sel-solid:rgba(23,32,48,.97)}
 select{-webkit-appearance:none;-moz-appearance:none;appearance:none;font:inherit;font-size:15px;font-weight:600;line-height:1.25;color:var(--ink);
   min-height:44px;max-width:100%;padding:10px 40px 10px 14px;border-radius:14px;border:1px solid var(--sel-b);outline:none;cursor:pointer;text-overflow:ellipsis;
   background-color:var(--sel-bg);background-image:var(--sel-pfeil);background-repeat:no-repeat;background-position:right 15px center;background-size:12px 8px;
@@ -365,7 +365,7 @@ select:active:not(:disabled){transform:scale(.985);animation:kf-sel-auf .32s cub
 @keyframes kf-sel-auf{0%{box-shadow:var(--sel-sh)}45%{box-shadow:var(--sel-sh-h),0 0 0 6px rgba(10,132,255,.16)}100%{box-shadow:var(--sel-sh-h),0 0 0 0 rgba(10,132,255,0)}}
 select:disabled{cursor:default;opacity:1;color:var(--ink);background-image:none;padding-right:14px;box-shadow:none;border-color:var(--sel-edge)}
 select option,select optgroup{color:#0b1220;background:#fff;font-weight:500}
-@media (prefers-color-scheme:dark){select option,select optgroup{color:#f1f5f9;background:#1e293b}}
+html[data-theme="dark"] select option,html[data-theme="dark"] select optgroup{color:#f1f5f9;background:#1e293b}
 @supports not ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){select{background-color:var(--sel-solid)}select:hover:not(:disabled),select:focus{background-color:var(--sel-solid)}}
 @media (max-width:520px),(pointer:coarse){select{min-height:48px;font-size:16px;padding:12px 28px 12px 11px;background-position:right 11px center}}
 @media (max-width:520px) and (hover:hover){select:hover:not(:disabled){background-position:right 11px top calc(50% + 2px)}}
@@ -374,7 +374,7 @@ select option,select optgroup{color:#0b1220;background:#fff;font-weight:500}
 .wahl-l{margin-left:4px}
 /* Schülersicht-Banner (gelb): Feld bleibt Glas, Rand warm statt weiß */
 .sv-banner select{--sel-b:rgba(245,158,11,.55);background-color:rgba(255,255,255,.72)}
-@media (prefers-color-scheme:dark){.sv-banner select{background-color:rgba(69,26,3,.55);--sel-b:rgba(252,211,77,.4)}}
+html[data-theme="dark"] .sv-banner select{background-color:rgba(69,26,3,.55);--sel-b:rgba(252,211,77,.4)}
 .kfg-zu{border-color:#94a3b8;box-shadow:inset 3px 0 0 #94a3b8}.kfg-sel{flex:1 1 200px;min-width:0}
 .kfg-zu .kfg-txt{font-size:13px}
 
@@ -402,7 +402,7 @@ select option,select optgroup{color:#0b1220;background:#fff;font-weight:500}
 .sztable th,.sztable td{padding:6px 8px;text-align:right;border-bottom:1px solid rgba(15,23,42,.08);white-space:nowrap;vertical-align:top}
 .sztable th.l,.sztable td.l{text-align:left;white-space:normal}
 @media (max-width:640px){.szbox{padding:12px}.sztable{font-size:12px;min-width:22rem}.sztable th,.sztable td{padding:6px}}
-@media (prefers-color-scheme:dark){.szhint{color:#94a3b8}.sztable th,.sztable td{border-bottom-color:rgba(255,255,255,.08)}}
+html[data-theme="dark"] .szhint{color:#94a3b8}html[data-theme="dark"] .sztable th,html[data-theme="dark"] .sztable td{border-bottom-color:rgba(255,255,255,.08)}
 
 /* Hinweis-Dialog 6b Grundlagen-Missionen (20.–21.11.2026) */
 .kf-grund-pop{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(15,23,42,.45);pointer-events:auto}
@@ -441,7 +441,7 @@ select option,select optgroup{color:#0b1220;background:#fff;font-weight:500}
 .heat tbody tr[hidden]{display:none}
 @media (max-width:520px){.tabbox{padding:8px 6px 4px}.tabbox .tb-leiste .wahl-f,.tabbox .tb-leiste .f-dsuch{flex:1 1 calc(50% - 10px);max-width:none}.tabbox .tb-leiste .f-dans{flex:1 1 100%}.tabbox .heat{max-height:70vh}.heat table.kurz th.pg.kz{min-width:56px;max-width:84px;font-size:10px}.heat table.kurz td{min-width:44px}}
 .tabbox .heat thead th,.tabbox .heat th.l{background:rgba(248,250,252,.96)}
-@media (prefers-color-scheme:dark){.tabbox .heat thead th,.tabbox .heat th.l{background:rgba(30,41,59,.97)}}
+html[data-theme="dark"] .tabbox .heat thead th,html[data-theme="dark"] .tabbox .heat th.l{background:rgba(30,41,59,.97)}
 .heat table.kurz th.pg.kz{min-width:46px;max-width:88px;padding:2px 1px}
 .heat table.kurz th.pg.kz .pgb{display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden;font-size:10.5px;hyphens:manual;-webkit-hyphens:manual;overflow-wrap:break-word;padding:2px}
 .heat table.kurz td{min-width:44px}
@@ -561,13 +561,13 @@ html[data-th=dark] .kf-quickfix .qf-cta,body.dark .kf-quickfix .qf-cta{backgroun
 .tag.jg-empf.jg-7{background:rgba(124,58,237,.16);color:#6d28d9}
 .tag.jg-empf.jg-8{background:rgba(194,65,12,.16);color:#9a3412}
 .tag.jg-empf.jg-5{background:rgba(21,128,61,.16);color:#166534}
-@media (prefers-color-scheme:dark){
-  .tag.jg-empf.jg-6{color:#7dd3fc}
-  .tag.jg-empf.jg-67{color:#5eead4}
-  .tag.jg-empf.jg-7{color:#c4b5fd}
-  .tag.jg-empf.jg-8{color:#fdba74}
-  .tag.jg-empf.jg-5{color:#86efac}
-}
+
+  html[data-theme="dark"] .tag.jg-empf.jg-6{color:#7dd3fc}
+  html[data-theme="dark"] .tag.jg-empf.jg-67{color:#5eead4}
+  html[data-theme="dark"] .tag.jg-empf.jg-7{color:#c4b5fd}
+  html[data-theme="dark"] .tag.jg-empf.jg-8{color:#fdba74}
+  html[data-theme="dark"] .tag.jg-empf.jg-5{color:#86efac}
+
 
 /* KM-155 (23.12.2026): Folien-Lesezeichen-Chips im Lehrerportal (nur Lehrkraft/Superuser) */
 .flz-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; max-width: 100%; }
@@ -575,10 +575,10 @@ html[data-th=dark] .kf-quickfix .qf-cta,body.dark .kf-quickfix .qf-cta{backgroun
 .flz-chip:hover, .flz-chip:focus-visible { background: rgba(15, 118, 110, 0.2); border-color: #0f766e; outline: none; }
 .flz-chip .flz-main { display: inline-flex; align-items: center; gap: 4px; }
 .flz-chip .flz-note { font-size: 11.5px; font-weight: 600; color: var(--muted, #475569); max-width: 100%; overflow-wrap: anywhere; }
-@media (prefers-color-scheme: dark) {
-  .flz-chip { background: rgba(94, 234, 212, 0.12); border-color: rgba(94, 234, 212, 0.32); color: #5eead4; }
-  .flz-chip:hover, .flz-chip:focus-visible { background: rgba(94, 234, 212, 0.22); border-color: #5eead4; }
-}
+
+  html[data-theme="dark"] .flz-chip{ background: rgba(94, 234, 212, 0.12); border-color: rgba(94, 234, 212, 0.32); color: #5eead4; }
+  html[data-theme="dark"] .flz-chip:hover,html[data-theme="dark"] .flz-chip:focus-visible{ background: rgba(94, 234, 212, 0.22); border-color: #5eead4; }
+
 
 /* KM-154 (23.12.2026): Pro-Schueler Hilfsmittel-/Nachteilsausgleich-Schalter im Lehrerportal */
 .konto-row{flex-wrap:wrap;gap:10px 14px}
@@ -593,3 +593,11 @@ html[data-th=dark] .kf-quickfix .qf-cta,body.dark .kf-quickfix .qf-cta{backgroun
 .nta-tests.is-off{opacity:.48;cursor:default}
 .nta-tests input{margin:0;accent-color:var(--ok)}
 @media (max-width:640px){.konto-row{align-items:flex-start}.nta-ctrl{width:100%;justify-content:space-between}}
+
+/* KM-163 (24.12.2026): Weihnachtsspiel-Karte im Schüler-Menü – bisher Inline-Hintergrund (hell), im Dunkelmodus helle Schrift auf fast weißem Grund. Jetzt per Klasse, mit Dunkelmodus-Variante. */
+.card.km163-xmas{border:2px solid #c62828;background:linear-gradient(135deg,#fff5f5,#f1fbf3)}
+
+  html[data-theme="dark"] .card.km163-xmas{border-color:#f87171;background:linear-gradient(135deg,rgba(127,29,29,.42),rgba(20,83,45,.40))}
+  html[data-theme="dark"] .card.km163-xmas .t{color:#f8fafc}
+  html[data-theme="dark"] .card.km163-xmas .s{color:#e2e8f0}
+

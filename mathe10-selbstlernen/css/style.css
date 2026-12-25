@@ -239,6 +239,7 @@ table.nice{border-collapse:separate;border-spacing:0;width:100%;background:#fff;
 table.nice th,table.nice td{padding:.6rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 table.nice thead th{background:var(--soft);font-size:.88rem}
 table.nice tr:last-child td{border-bottom:0}
+@media screen and (max-width:480px){table.nice.small th,table.nice.small td{padding:.45rem .4rem;font-size:.86rem;overflow-wrap:anywhere}}
 
 /* ---------- Details ---------- */
 details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:.3rem 1rem;margin:.6rem 0}

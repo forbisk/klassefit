@@ -129,20 +129,20 @@
 .kfab-lehrer-btn:hover { background: #ccfbf1; }
 .kfab-lehrer-btn:focus-visible { outline: 3px solid #0284c7; outline-offset: 2px; }
 
-@media (prefers-color-scheme: dark) {
-  .kfab-leiste {
+
+  html[data-theme="dark"] .kfab-leiste{
     background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
     border-color: #2dd4bf;
     color: #f8fafc;
   }
-  .kfab-leiste-titel { color: #f8fafc; }
-  .kfab-leiste-sub { color: #cbd5e1; }
-  .kfab-btn-ghost { background: #0f172a; color: #f8fafc; border-color: #94a3b8; }
-  .kfab-btn-ghost:hover { background: #1e293b; }
-  .kfab-leiste[data-kfab-aka="1"] { background: #0f172a; border-color: #64748b; }
-  .kfab-lehrer-btn { background: #1e293b; color: #f8fafc; border-color: #2dd4bf; }
-  .kfab-lehrer-btn:hover { background: #334155; }
-}
+  html[data-theme="dark"] .kfab-leiste-titel{ color: #f8fafc; }
+  html[data-theme="dark"] .kfab-leiste-sub{ color: #cbd5e1; }
+  html[data-theme="dark"] .kfab-btn-ghost{ background: #0f172a; color: #f8fafc; border-color: #94a3b8; }
+  html[data-theme="dark"] .kfab-btn-ghost:hover{ background: #1e293b; }
+  html[data-theme="dark"] .kfab-leiste[data-kfab-aka="1"]{ background: #0f172a; border-color: #64748b; }
+  html[data-theme="dark"] .kfab-lehrer-btn{ background: #1e293b; color: #f8fafc; border-color: #2dd4bf; }
+  html[data-theme="dark"] .kfab-lehrer-btn:hover{ background: #334155; }
+
 
 /* ---------- Modal ---------- */
 .kfab-overlay {

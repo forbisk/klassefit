@@ -15,8 +15,8 @@
 .takeaway.big{font-size:36px;margin-top:22px}
 .wide{grid-column:1/-1}
 /* Verhältnis-Zeile mit Bögen */
-.vzx{position:relative;padding:92px 0 96px;margin:0 auto;width:max-content;max-width:100%}
-.vzx.tight{padding:80px 0 84px}
+.vzx{position:relative;padding:116px 0 118px;margin:0 auto;width:max-content;max-width:100%}
+.vzx.tight{padding:106px 0 108px}
 .vzline{display:flex;align-items:center;gap:26px;font-size:92px;font-weight:900;font-family:"Nunito",var(--font)}
 .vzx.mid .vzline{font-size:78px;gap:20px}.vzx.sm .vzline{font-size:64px;gap:16px}
 .vc{display:inline-block;padding:2px 22px;border-radius:22px;min-width:1.4em;text-align:center;white-space:nowrap}
@@ -127,8 +127,8 @@ html.kf-mobil #stage .key{min-width:56px;height:64px;font-size:28px}
 .rz .rt{font-size:50px}.rz.big .rt{font-size:60px}
 .rz .rc{font-size:32px}
 .rows{gap:10px}
-.vzx{padding:80px 0 84px}
-.vzx.tight{padding:68px 0 74px}
+.vzx{padding:108px 0 110px}
+.vzx.tight{padding:98px 0 100px}
 .vzx.sm .vzline{font-size:64px;gap:16px}
 .vzx.sm .vc{padding:0 16px;border-radius:18px}
 .xfr .eq{position:relative;z-index:3;background:#fff;border-radius:12px;padding:0 10px}

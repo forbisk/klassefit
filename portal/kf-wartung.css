@@ -21,14 +21,14 @@
 .kfw-top h3{margin:0;font-size:20px}
 .kfw-sheet{max-width:460px}
 @media (max-width:420px){.kfw-card{padding:20px 16px 16px;font-size:16px}.kfw-card h2{font-size:19px}}
-@media (prefers-color-scheme:dark){
- .kfw-card{background:#0f172a;color:#f1f5f9;border-color:#2dd4bf}
- .kfw-nacht .kfw-card{border-color:#a5b4fc}
- .kfw-card h2{color:#5eead4}.kfw-nacht .kfw-card h2{color:#c7d2fe}
- .kfw-card p,.kfw-x{color:#f1f5f9}.kfw-x:hover{background:#1e293b}
- .kfw-ok{background:#2dd4bf;color:#042f2e}.kfw-nacht .kfw-ok{background:#a5b4fc;color:#1e1b4b}
- .kfw-info{background:#1e293b;color:#f1f5f9;border-color:#64748b}
-}
+
+ html[data-theme="dark"] .kfw-card{background:#0f172a;color:#f1f5f9;border-color:#2dd4bf}
+ html[data-theme="dark"] .kfw-nacht .kfw-card{border-color:#a5b4fc}
+ html[data-theme="dark"] .kfw-card h2{color:#5eead4}html[data-theme="dark"] .kfw-nacht .kfw-card h2{color:#c7d2fe}
+ html[data-theme="dark"] .kfw-card p,html[data-theme="dark"] .kfw-x{color:#f1f5f9}html[data-theme="dark"] .kfw-x:hover{background:#1e293b}
+ html[data-theme="dark"] .kfw-ok{background:#2dd4bf;color:#042f2e}html[data-theme="dark"] .kfw-nacht .kfw-ok{background:#a5b4fc;color:#1e1b4b}
+ html[data-theme="dark"] .kfw-info{background:#1e293b;color:#f1f5f9;border-color:#64748b}
+
 @media (prefers-reduced-motion:no-preference){.kfw-card{animation:kfw-in .18s ease-out}@keyframes kfw-in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}}
 
 /* 20.12.2026: 390px-Fix – Wartungsbanner kompakt am unteren Rand + scroll-padding-bottom, damit der Handy-Fachschalter nie ueberdeckt wird */
@@ -42,3 +42,4 @@ html:has(.kfw-pop){scroll-padding-bottom:200px}
  .kfw-x{top:4px;right:4px;width:36px;height:36px;font-size:22px}
  .kfw-ok{min-height:40px;padding:8px 14px;font-size:15px;border-radius:11px}
 }
+@media (max-width:480px){.kfw-x{position:static;float:right;margin:-6px -8px 0 6px}}

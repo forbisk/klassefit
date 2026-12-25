@@ -43,7 +43,7 @@
 .nw-cc{display:inline-block;margin-top:.5rem;font:900 1.6rem Nunito,sans-serif;background:#0f172a;color:#fff;border-radius:12px;padding:.3rem .9rem}
 body.no-anim .nw *{animation:none!important;transition:none!important}
 /* Folien (1920 × 1080 Bühne): alles größer */
-.slide .nw{font-size:28px;padding:22px;border-radius:24px}.slide .nw-b{font-size:26px;padding:12px 22px}.slide .nw-out{font-size:28px}.slide .nw-svg{max-height:560px}
+.slide .nw{font-size:28px;padding:22px;border-radius:24px}.slide .nw-b{font-size:26px;padding:12px 22px}.slide .nw-out{font-size:28px}.slide .nw-svg{max-height:420px}
 .slide .nw-in{font-size:32px}.slide .nw-st .e{font-size:48px}.slide .nw-st small{font-size:20px}.slide .nw-env{font-size:44px}.slide .nw-row{padding-top:70px}
 .slide .nw-p{width:56px;height:56px;font-size:26px;border-radius:12px}.slide .nw-lane{grid-template-columns:150px 1fr 150px;min-height:220px}.slide .nw-side{font-size:24px}
 .slide .nw-rule{font-size:24px}.slide .nw-fly{height:260px}.slide .nw-fp{font-size:22px}.slide .nw-url{font-size:34px}.slide .nw-mailv{font-size:26px}.slide .nw-post{font-size:24px}.slide .nw-feedc{font-size:24px}

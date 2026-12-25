@@ -8232,6 +8232,74 @@ window.KFAbenteuer = {
   }
   /* Im geöffneten Thema nur Merkkarten verlinken (Prüfungsfit bleibt unter „Immer dabei“, keine Doppelung). */
   var EXTRA_THEMEN = { aehnlichkeit: 1, trigonometrie: 1, pythagoras: 1, koerper: 1, teil1: 1, quadratisch: 1 };
+  /* KM-163 (24.12.2026, Paulius: „KA-Vorbereitung gehört nicht zwischen Themen. Sortiere sinnvoll“):
+     Themen-Kacheln im Schüler- und Lehrkraft-Menü in drei Abschnitte:
+       1. Unterrichtsthemen (reguläre Lehrplanthemen, nach Klassenstufe und Lehrplan-Reihenfolge)
+       2. Klassenarbeiten, Vorbereitung & Prüfung (KA-Vorbereitung, KA verbessern, Berichtigungen, Probe-KA, Prüfungswissen, Meine Lücken …)
+       3. Extras & Spiele (Weihnachtsspiel, Wichtel-Werkstatt, Für Profis, Klasse & Lernen)
+     Nur Darstellung/Reihenfolge: IDs (data-thema/data-lthema), URLs, Sichtbarkeit und Speicher-Schlüssel bleiben unverändert.
+     Einordnung über Titel der Kachel bzw. ihrer Seiten (nur Titel, nicht Untertitel – z. B. „Folien Terme … / KA-Vorbereitung: Klammern“ bleibt Thema). */
+  var KM163_EXTRA = /weihnacht|wichtel/i;
+  var KM163_PRUEF = /(^|[^a-zäöü])ka(\s*\d|\b|-)|klassenarbeit|verbesser|berichtigung|nachschreib|probe-?\s*(ka|test|prüfung|pruefung)|probetest|fit für die ka|kurzkontrolle|(^|\s)kk\b|prüfungswissen|pruefungswissen|diagnosetest|meine\s+l(ü|ue)cken|^\s*hausaufgabe/i;
+  function km163GruppeSeite(s) {
+    var t = String((s && s.titel) || ""), k = String((s && s.key) || "");
+    if (KM163_EXTRA.test(t) || KM163_EXTRA.test(k) || /^informatik7-weihnachten$/.test(k)) return 3;
+    if (s && (hauptOf(s) || isProbepruefung(s) || isTeil1(s))) return 2;
+    if (KM163_PRUEF.test(t)) return 2;
+    return 1;
+  }
+  function km163Gruppe(t) {
+    var ids = String(t.id || "").split("|").filter(function (x) { return !/^jg/.test(x); });
+    var id = ids.length ? ids[ids.length - 1] : "";   // Lehrkraft Informatik: Themen-ID trägt „|jg6“ usw.
+    if (id === "weihnachtsspiel" || id === "klasse" || id === "studium") return 3;
+    if (id === "haupt" || id === "pruefungswissen" || id === "teil1") return 2;
+    if (/für profis/i.test(t.titel || "")) return 3;
+    var ss = t.seiten || [];
+    if (ss.length && ss.every(function (s) { return km163GruppeSeite(s) === 3; })) return 3;
+    if (KM163_PRUEF.test(t.titel || "")) return 2;
+    if (ss.length && ss.every(function (s) { return km163GruppeSeite(s) === 2 || isHA(s); })) return 2;
+    return 1;
+  }
+  /* Lehrplan-Reihenfolge je Klassenstufe (Titel-Muster, erste Übereinstimmung zählt). Unbekannte Themen: bisherige Reihenfolge danach. */
+  var KM163_LP = {
+    5: [/natürliche zahlen/i, /rechnen mit natürlichen/i, /teilbarkeit/i, /^größen/i, /kommutativ/i, /geometrie|symmetrie/i, /rechteck|quader/i, /gleichungen/i, /daten|diagramme/i],
+    6: [/brüche/i, /gebrochen/i, /dreisatz|proportionalität/i, /winkel/i, /dreiecke berechnen/i, /konstruieren/i, /vierecke/i, /mittelwert|kenngrößen/i, /daten|diagramme/i],
+    7: [/rationale/i, /terme/i, /vierecke/i, /prozentrechnung/i, /zinsen/i, /daten|diagramme/i, /gleichungen/i],
+    8: [/terme|binom/i, /ausmultiplizieren|ausklammern/i, /beweisen/i, /gleichungen/i, /verhältnis/i, /kreise|tangent/i, /zuordnungen|graphen/i, /lineare funktionen/i, /geraden/i, /formeln umstellen/i, /pythagoras/i, /prismen|zylinder|körper/i, /zufall|wahrscheinlichkeit/i],
+    9: [/potenzen/i, /quadratisch/i, /gleichungssystem/i, /pythagoras/i, /trigonometrie/i, /wachstum|exponential/i, /körper|pyramide|kegel|kugel/i, /häufigkeitsverteilung|statistik/i, /daten|zufall/i],
+    10: [/ähnlichkeit/i, /pythagoras/i, /trigonometrie|sinus/i, /körper/i, /quadratisch/i, /funktionen und parameter/i, /exponential/i, /vektoren im raum/i, /skalar/i, /zufallsgrößen/i, /erwartungswert/i],
+    inf: [/schnupper/i, /ordner|dateien|missionen am pc/i, /informationen und medien/i, /bits|bytes/i, /binär/i, /tabellen/i, /netzwerk|medienethik/i, /künstliche intelligenz|ki-labor/i, /präsent/i, /programmier|stationen|robo/i]
+  };
+  function km163Stufe(t) {
+    var best = 0;
+    (t.seiten || []).forEach(function (s) {
+      var key = String(s.key || s.ordner || "");
+      if (/^informatik/i.test(key)) return;   // Informatik: Jahrgangsgruppen bzw. Fach-Liste bleiben zusammen, Reihenfolge nur nach Lehrplan
+      var m = /^[a-zäöü]+?(\d{1,2})(?=[a-z]?(?:-|$))/i.exec(key);
+      var n = m ? +m[1] : 0;
+      if (!n) { var ks = (s.klassen || []).map(stufeVon).filter(Boolean); if (ks.length) n = Math.min.apply(null, ks); }
+      if (n && (!best || n < best)) best = n;
+    });
+    return best || 99;
+  }
+  function km163Rang(t) {
+    var fach = t.fach || (t.seiten && t.seiten[0] ? fachKey(t.seiten[0].fach) : "");
+    var inf = fach === "informatik" || (t.seiten || []).some(function (s) { return fachKey(s.fach) === "informatik"; });
+    var lp = inf ? KM163_LP.inf : (KM163_LP[km163Stufe(t)] || []);
+    var txt = String(t.titel || "");
+    if (!inf && km163Stufe(t) === 10 && (t.seiten || []).some(function (s) { return /^mathe10g-/.test(String(s.key || "")); })) {
+      lp = [/funktionen und parameter/i, /exponential|sinus|trigonometrie/i, /vektoren im raum/i, /skalar/i, /zufallsgrößen/i, /erwartungswert/i];   // Gymnasium Kl. 10
+    }
+    for (var i = 0; i < lp.length; i++) if (lp[i].test(txt)) return i;
+    for (var j = 0; j < lp.length; j++) for (var q = 0; q < (t.seiten || []).length; q++) if (lp[j].test(String(t.seiten[q].titel || ""))) return j;
+    return 500;
+  }
+  function km163SortThemen(arr) {
+    return arr.map(function (t, i) { return [t, i]; }).sort(function (a, b) {
+      return (km163Stufe(a[0]) - km163Stufe(b[0])) || (km163Rang(a[0]) - km163Rang(b[0])) || (a[1] - b[1]);
+    }).map(function (x) { return x[0]; });
+  }
+  var KM163_TITEL = { 2: "Klassenarbeiten, Vorbereitung & Prüfung", 3: "Extras & Spiele" };
   function themaIdKern(id) { var m = String(id || "").split("|"); return m.length > 1 ? m[m.length - 1] : id; }
   function extraSeiten(all, themeId, schon) {
     var kern = themaIdKern(themeId);
@@ -8536,16 +8604,28 @@ window.KFAbenteuer = {
       try { KFStand.mountPortal(standWrap, { api: api, token: function () { return S.sess && S.sess.token; }, sess: S.sess, themen: themen.concat(t1 ? [t1] : []).map(function (t) { return { id: t.id, name: t.titel }; }) }); } catch (e) {}
     }
     box.appendChild(h("h2", { text: "Schnellzugriff" })); box.appendChild(h("div", { class: "list haupt" }, haHauptKarte(all))); var hk = hauptKarten(all, hatTeil1(all)); if (hk) box.appendChild(hk);
-    pruefVorbBlock(all, false).forEach(function (x) { box.appendChild(x); });
-    werkzeugBlock(all).forEach(function (x) { box.appendChild(x); });
-    var fo = [], byF = {}; themen.forEach(function (t) { if (!byF[t.fach]) { byF[t.fach] = []; fo.push(t.fach); } byF[t.fach].push(t); });
-    fo.forEach(function (f) { box.appendChild(h("h2", { text: "Themen · " + FACH[f] })); box.appendChild(h("div", { class: "list" }, byF[f].map(function (t) { return t.seiten.length === 1 ? card(t.seiten[0]) : themaKarte(t); }))); });   // 12.11.2026: Thema mit nur einer Seite → direkt die Seite (keine Zwischenebene)
+    werkzeugBlock(all).forEach(function (x) { box.appendChild(x); });   /* KM-163: Prüfungsvorbereitung steht jetzt nach den Unterrichtsthemen */
+    /* KM-163: 1. Unterrichtsthemen (je Fach, Lehrplan-Reihenfolge) → 2. Klassenarbeiten, Vorbereitung & Prüfung → 3. Extras & Spiele */
+    var kmKarte = function (t) { return t.seiten.length === 1 ? card(t.seiten[0]) : themaKarte(t); };   // 12.11.2026: Thema mit nur einer Seite → direkt die Seite (keine Zwischenebene)
+    var kmG = { 1: [], 2: [], 3: [] }; themen.forEach(function (t) { kmG[km163Gruppe(t)].push(t); });
+    var fo = [], byF = {}; kmG[1].forEach(function (t) { if (!byF[t.fach]) { byF[t.fach] = []; fo.push(t.fach); } byF[t.fach].push(t); });
+    fo.forEach(function (f) { box.appendChild(h("h2", { text: "Themen · " + FACH[f] })); box.appendChild(h("div", { class: "list" }, km163SortThemen(byF[f]).map(kmKarte))); });
+    var kmPv = pruefVorbKarten(all, false), kmP2 = km163SortThemen(kmG[2]);
+    if (kmP2.length || kmPv) {
+      box.appendChild(h("h2", { text: KM163_TITEL[2] }));
+      if (kmP2.length) box.appendChild(h("div", { class: "list" }, kmP2.map(kmKarte)));
+      if (kmPv) box.appendChild(kmPv);
+    }
     /* 29.11.2026 (KI-Review 19/20): unter „freigegeben“ nur wirklich freigegebene Tests. Echte Schüler bekommen gesperrte Tests gar nicht (Server);
        Testkonten sehen sie getrennt und ohne roten Badge in einem eingeklappten Block. */
     var testsFrei = tests.filter(function (s) { return !s.unsichtbarFuerSchueler; }), testsVor = tests.filter(function (s) { return s.unsichtbarFuerSchueler; });
     if (testsFrei.length) { box.appendChild(h("h2", { text: "Tests – vom Lehrer freigegeben" })); box.appendChild(h("div", { class: "list" }, testsFrei.map(card))); }
     if (testsVor.length) box.appendChild(h("details", { class: "glass testkonto-vor" }, h("summary", { text: "Nur im Testkonto: noch nicht freigegebene Tests (" + testsVor.length + ")" }), h("div", { class: "list" }, testsVor.map(card))));
-    if (xmSpiel.length) { box.appendChild(h("h2", { text: "🎄 Weihnachtsspiel" })); box.appendChild(h("div", { class: "list haupt" }, xmSpiel.map(function (s) { var c = card(s); try { c.style.border = "2px solid #c62828"; c.style.background = "linear-gradient(135deg,#fff5f5,#f1fbf3)"; var ic = c.querySelector(".ico"); if (ic) ic.textContent = "🎄"; } catch (e) {} return c; }))); }
+    if (xmSpiel.length || kmG[3].length) {   /* KM-163: Extras & Spiele ganz unten (Weihnachts-Karte unverändert gestaltet) */
+      box.appendChild(h("h2", { text: KM163_TITEL[3] }));
+      if (kmG[3].length) box.appendChild(h("div", { class: "list" }, km163SortThemen(kmG[3]).map(kmKarte)));
+      if (xmSpiel.length) box.appendChild(h("div", { class: "list haupt" }, xmSpiel.map(function (s) { var c = card(s); try { c.classList.add("km163-xmas");   /* KM-163: Rahmen/Hintergrund per CSS statt Inline-Stil, damit der Dunkelmodus greift */ var ic = c.querySelector(".ico"); if (ic) ic.textContent = "🎄"; } catch (e) {} return c; })));
+    }
     if (!all.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Für dich sind gerade keine Seiten freigeschaltet." })));
     if (window.KFMenue) KFMenue.themenIcons(box);   // KM-112 Runde 1
     if (window.KFMenue) KFMenue.legendeNachThemen(box, rest.map(function (s) { return Object.assign({}, s, { __ha: isHA(s) }); }));
@@ -9024,13 +9104,15 @@ window.KFAbenteuer = {
       /* 29.11.2026: Merkkarten sind ein Werkzeug (Hauptmenü), nicht mehr im Thema wiederholt. */
       return box;
     }
-    pruefVorbBlock(list, true).forEach(function (x) { box.appendChild(x); });
-    werkzeugBlock(list).forEach(function (x) { box.appendChild(x); });
-    box.appendChild(h("h2", { text: "Themen · " + FWAHL[S.fach][0] + (S.klasse ? " · Klasse " + S.klasse : "") }));
+    /* KM-163: 1. Unterrichtsthemen (Lehrplan-Reihenfolge) → 2. Klassenarbeiten, Vorbereitung & Prüfung (inkl. bisheriger Block „Prüfungsvorbereitung“) → Werkzeuge → 3. Extras & Spiele */
+    var kmG = { 1: [], 2: [], 3: [] }; themen.forEach(function (t) { kmG[km163Gruppe(t)].push(t); });
+    var kmT1 = km163SortThemen(kmG[1]);
+    if (!themen.length || kmT1.length) box.appendChild(h("h2", { text: "Themen · " + FWAHL[S.fach][0] + (S.klasse ? " · Klasse " + S.klasse : "") }));   // KM-163: keine leere Themen-Überschrift, wenn nur Prüfungs-/Extra-Kacheln da sind
     if (!themen.length) box.appendChild(h("div", { class: "glass empty" }, h("p", { class: "muted", text: "Keine Seiten für diese Auswahl." })));
+
     else if (istLehrkraftOhneSv() && S.fach === "informatik") {
       var byG = {};
-      themen.forEach(function (t) { var g = t.infGrp || "x"; (byG[g] = byG[g] || []).push(t); });
+      kmT1.forEach(function (t) { var g = t.infGrp || "x"; (byG[g] = byG[g] || []).push(t); });
       Object.keys(byG).sort(function (a, b) { return ((INF_GRP_META[a] && INF_GRP_META[a].ord) || 99) - ((INF_GRP_META[b] && INF_GRP_META[b].ord) || 99); }).forEach(function (g) {
         var meta = INF_GRP_META[g] || INF_GRP_META.x;
         box.appendChild(h("div", { class: "jg-trenner " + meta.cls, "data-jg-trenner": g },
@@ -9038,7 +9120,15 @@ window.KFAbenteuer = {
           meta.badge ? h("span", { class: "tag jg-empf " + meta.cls, text: meta.badge }) : null));
         box.appendChild(h("div", { class: "list" }, byG[g].map(themaKarteT)));
       });
-    } else box.appendChild(h("div", { class: "list" }, themen.map(themaKarteT)));
+    } else box.appendChild(h("div", { class: "list" }, kmT1.map(themaKarteT)));
+    var kmPv = pruefVorbKarten(list, true), kmP2 = km163SortThemen(kmG[2]);
+    if (kmP2.length || kmPv) {
+      box.appendChild(h("h2", { text: KM163_TITEL[2] }));
+      if (kmP2.length) box.appendChild(h("div", { class: "list" }, kmP2.map(themaKarteT)));
+      if (kmPv) box.appendChild(kmPv);
+    }
+    werkzeugBlock(list).forEach(function (x) { box.appendChild(x); });
+    if (kmG[3].length) { box.appendChild(h("h2", { text: KM163_TITEL[3] })); box.appendChild(h("div", { class: "list" }, km163SortThemen(kmG[3]).map(themaKarteT))); }
     if (window.KFMenue) KFMenue.themenIcons(box);   // KM-112 Runde 1
     if (window.KFMenue && KFMenue.suche) KFMenue.suche(box);
     box.appendChild(h("p", { class: "note", text: "Tests und Hausaufgaben stehen im jeweiligen Thema. Alle Hausaufgaben auf einen Blick: Tab „Hausaufgaben“; Tests freischalten: Tab „Freigaben“." }));

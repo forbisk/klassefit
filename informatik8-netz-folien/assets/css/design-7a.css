@@ -1,0 +1,169 @@
+/* =========================================================
+   KlasseFit Folien – Einheitliches 7a-Referenzdesign ("Rationale Zahlen" / mathe7)
+   Gemeinsame Quelle: _lib/folien/design-7a.css (sync.py verteilt + bindet ein).
+   Vereinheitlicht Grundpalette, Papier/Karo, Titelfolie, Kicker, Schulkarte,
+   Kapitelfolie und HEFT-Karo ohne bestehende Inhaltsfolien/SVGs zu verändern.
+   ========================================================= */
+:root{
+  --ink:#1b2536; --ink-2:#3b4658; --muted:#6b7688;
+  --paper:#fbfaf6; --paper-2:#f3ecdf; --card:#ffffff;
+  --line:#e5dccb;
+  --c1:#0d8f9c; --c2:#2f6fe0; --c3:#8e4fd8; --c4:#e8772e; --c5:#1b9a64; --c6:#d9483b; --c7:#0d9aa8; --c8:#e0a614; --c9:#2f6fe0; --c10:#8e4fd8;
+  --ok:#1f9d55; --bad:#d63b3b;
+  --accent:var(--c1);
+  --accent-soft:color-mix(in srgb,var(--accent) 14%,white);
+  --shadow:0 10px 30px rgba(27,37,54,.12),0 2px 6px rgba(27,37,54,.08);
+  --font:"Nunito","Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+  --font-head:"Fredoka","Nunito","Segoe UI",system-ui,sans-serif;
+}
+
+/* Warmes Papier + blaues 60px-Karo auf der Bühne (wie mathe7) */
+#stage{
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(rgba(47,111,224,.055) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(47,111,224,.055) 2px,transparent 2px);
+  background-size:60px 60px;
+  background-position:-2px -2px;
+}
+
+/* Dezenter Akzent-Schimmer statt türkisem Folien-Karo */
+.slide::before{
+  background:
+    radial-gradient(900px 600px at 105% -10%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 70%),
+    radial-gradient(700px 500px at -10% 115%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%);
+  background-size:auto;
+  background-position:0 0;
+}
+
+/* Einheitliche Kapitel-Akzente */
+[data-chapter="1"]{--accent:var(--c1)}
+[data-chapter="2"]{--accent:var(--c2)}
+[data-chapter="3"]{--accent:var(--c3)}
+[data-chapter="4"]{--accent:var(--c4)}
+[data-chapter="5"]{--accent:var(--c5)}
+[data-chapter="6"]{--accent:var(--c6)}
+[data-chapter="7"]{--accent:var(--c7)}
+[data-chapter="8"]{--accent:var(--c8)}
+[data-chapter="9"]{--accent:var(--c9)}
+[data-chapter="10"]{--accent:var(--c10)}
+
+/* ---------- Titelfolie (exakt wie mathe7) ---------- */
+.slide.title{
+  justify-content:center;
+  padding-left:140px;
+}
+#stage .slide.title .kicker{
+  font-family:var(--font);
+  font-size:38px;
+  font-weight:400;
+  line-height:1.35;
+  letter-spacing:normal;
+  text-transform:none;
+  color:var(--ink);
+  background:none;
+  padding:0;
+  border-radius:0;
+  display:block;
+  max-width:880px;
+  margin:0 0 22px;
+}
+#stage .slide.title .meta{
+  max-width:860px;
+}
+#stage .slide.title h1{
+  font-family:var(--font-head);
+  font-size:98px;
+  font-weight:600;
+  line-height:1.02;
+  letter-spacing:-.005em;
+  color:var(--ink);
+  max-width:880px;
+  margin:0;
+}
+.slide.title h1 .hl{color:var(--accent)}
+.slide.title h1 .hl2{color:var(--c4)}
+.slide.title .sub{
+  font-size:36px;
+  line-height:1.35;
+  font-weight:700;
+  color:var(--ink-2);
+  max-width:860px;
+  margin:26px 0 0;
+}
+.slide.title .art:not(.g8art){
+  position:absolute;
+  right:60px;
+  top:150px;
+  width:780px;
+  height:680px;
+}
+.slide.title .art:not(.g8art) svg{
+  width:100%;
+  height:100%;
+}
+.title-ks{
+  filter:drop-shadow(0 12px 30px rgba(27,37,54,.14));
+  background:#fff;
+  border-radius:40px;
+}
+
+/* Schulkarte (sowohl .school-card als auch bisherige .title-school) */
+.slide.title .school-card,
+.slide.title .title-school{
+  margin-top:40px;
+  display:inline-flex;
+  flex-direction:column;
+  gap:4px;
+  background:#fff;
+  border-radius:24px;
+  padding:20px 34px;
+  box-shadow:var(--shadow);
+  border-left:14px solid var(--accent);
+  align-self:flex-start;
+  max-width:860px;
+  font:600 38px/1.15 var(--font-head);
+  color:var(--ink);
+}
+.slide.title .school-card b,
+.slide.title .title-school b{
+  font:600 38px/1.15 var(--font-head);
+  color:var(--ink);
+}
+.slide.title .school-card span,
+.slide.title .title-school span{
+  font:800 30px/1.25 var(--font);
+  color:var(--ink-2);
+}
+.slide.title .title-foot{
+  position:absolute;
+  left:140px;
+  bottom:64px;
+  font-size:26px;
+  color:var(--muted);
+  font-weight:700;
+}
+
+/* ---------- Kapitelfolien & HEFT-Karo (wie mathe7) ---------- */
+.slide.chapter{
+  background:var(--accent);
+  color:#fff;
+}
+.slide.chapter::before{
+  background:
+    radial-gradient(900px 700px at 90% 10%,rgba(255,255,255,.18),transparent 70%),
+    radial-gradient(800px 600px at 0% 100%,rgba(0,0,0,.12),transparent 70%);
+  background-size:auto;
+  background-position:0 0;
+}
+.slide.heft{
+  background:#fefefb;
+}
+.slide.heft::before{
+  background:
+    linear-gradient(90deg,transparent 205px,#f28b8b 205px,#f28b8b 209px,transparent 209px),
+    linear-gradient(rgba(70,130,200,.22) 2px,transparent 2px),
+    linear-gradient(90deg,rgba(70,130,200,.22) 2px,transparent 2px);
+  background-size:auto,44px 44px,44px 44px;
+  background-position:0 0,0 12px,0 0;
+}

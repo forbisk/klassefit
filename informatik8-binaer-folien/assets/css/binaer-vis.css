@@ -375,7 +375,7 @@ html.kf-mobil .bv46d .akku,html.kf-mobil .bv46d .spk,html.kf-mobil .bv46d .fan,h
 
 /* Lochstreifen in Aufgabenfolien: Beschriftung lesbar */
 .tasks .fig.tape{overflow:visible;margin-left:34px}
-.tasks .fig.tape text{font-size:36px}
+.tasks .fig.tape text{font-size:24px}
 
 /*K-START (erzeugt von gen_k.py: Schritt-Mechanismus) – <i class="step marker" data-toggle-class="kN"> setzt kN auf der Folie (kumulativ).
   data-k="N": erscheint bei Schritt N | data-only="N": nur während Schritt N sichtbar | data-cur="N": Hervorhebung nur im Schritt N */
