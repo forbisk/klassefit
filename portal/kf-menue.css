@@ -146,3 +146,13 @@ html[data-theme="dark"] .themacard .ico,html[data-theme="dark"] .kfm-einzelthema
   html[data-theme="dark"] .kfm-suche-cnt{color:#cbd5e1}
   html[data-theme="dark"] .kfm-suche-clr{background:rgba(148,163,184,.22);color:#f8fafc}
 
+
+/* Konto-/Passwort-Dialog (kf-konto.js): gleicher Klassenname wie das Druckblatt des KA-Generators, daher hier eigene deckende Farben */
+html .sheet-bg.kfk-bg>.sheet.kfk-sheet{background:#fff !important;color:#0f172a !important;backdrop-filter:none !important;-webkit-backdrop-filter:none !important}
+html .sheet-bg.kfk-bg>.sheet.kfk-sheet .kfk-small,html .sheet-bg.kfk-bg>.sheet.kfk-sheet .field span{color:#475569}
+html .sheet-bg.kfk-bg>.sheet.kfk-sheet .kfk-link,html .sheet-bg.kfk-bg>.sheet.kfk-sheet p a{color:#0b5fc0}
+html:not([data-theme="dark"]) .sheet-bg.kfk-bg>.sheet.kfk-sheet input:not([type=checkbox]),html:not([data-theme="dark"]) .sheet-bg.kfk-bg>.sheet.kfk-sheet button:not(.kfk-link){border:1px solid #94a3b8}
+html[data-theme="dark"] .sheet-bg.kfk-bg>.sheet.kfk-sheet{background:#1e293b !important;color:#f1f5f9 !important;border-color:#475569}
+html[data-theme="dark"] .sheet-bg.kfk-bg>.sheet.kfk-sheet .kfk-small,html[data-theme="dark"] .sheet-bg.kfk-bg>.sheet.kfk-sheet .field span{color:#cbd5e1}
+html[data-theme="dark"] .sheet-bg.kfk-bg>.sheet.kfk-sheet .kfk-link,html[data-theme="dark"] .sheet-bg.kfk-bg>.sheet.kfk-sheet p a{color:#93c5fd}
+html[data-theme="dark"] .sheet-bg.kfk-bg>.sheet.kfk-sheet input:not([type=checkbox]){background:#0f172a;color:#f8fafc;border-color:#64748b}
