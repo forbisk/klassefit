@@ -307,7 +307,7 @@
       schedule();
       if (PORTAL || resolved() !== "dark") return;
       for (var i = 0; i < ms.length; i++) {
-        if (ms[i].type === "attributes") { if (ms[i].target !== D.body) dirty(ms[i].target); }
+        if (ms[i].type === "attributes") { var z = ms[i].target; if (z !== D.body && !z.classList.contains("kf-f") && !z.classList.contains("kf-s")) dirty(z); } /* kf-formel misst nur um: sonst Dauerschleife über kf-nt */
         else for (var j = 0; j < ms[i].addedNodes.length; j++) if (ms[i].addedNodes[j].nodeType === 1) dirty(ms[i].addedNodes[j]);
       }
     }).observe(D.body, PORTAL ? { childList: true, subtree: true } : { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "open", "hidden"] });
