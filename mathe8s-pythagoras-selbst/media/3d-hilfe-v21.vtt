@@ -1,0 +1,40 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.1 Folien-Look (8s_pythagoras_3d_v21), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:03.150 --> 00:00:15.558
+Hallo! In Aufgabe 3d sind beide Schenkel 10 cm lang und die Basis 12 cm. Gesucht ist die Höhe h.
+
+2
+00:00:17.408 --> 00:00:36.164
+Die Idee: Die Höhe steht senkrecht auf der Basis und teilt das Dreieck genau in der Mitte. So entsteht ein rechtwinkliges Dreieck. Die halbe Basis ist 12 : 2 = 6 cm.
+
+3
+00:00:38.014 --> 00:00:56.378
+Satz des Pythagoras aufstellen: Die kurzen Seiten am rechten Winkel sind 6 und h, die längste Seite gegenüber ist 10. Also: 6² + h² = 10².
+
+4
+00:00:58.228 --> 00:01:12.543
+Wir stellen nach h² um und rechnen auf beiden Seiten − 6². So steht dort: h² = 10² − 6².
+
+5
+00:01:14.293 --> 00:01:23.932
+Jetzt bist du kurz dran! Drück auf Pause und rechne selbst aus: Wie groß ist 10² − 6²?
+
+6
+00:01:28.432 --> 00:01:46.065
+Vergleiche deine Rechnung: 10² = 100 und 6² = 36. 100 − 36 = 64. Also ist h² = 64.
+
+7
+00:01:47.915 --> 00:01:58.547
+Noch eine kurze Prüfpause: Wir ziehen die Wurzel aus 64. Welche Zahl mal sich selbst ergibt 64?
+
+8
+00:02:03.047 --> 00:02:17.545
+Genau! 8 · 8 = 64, also √64 = 8. Die Höhe h beträgt genau 8 cm.
+
+9
+00:02:19.395 --> 00:02:33.501
+Kurze Probe: 6² + 8² = 36 + 64 = 100 = 10² ✓ — und 8 cm ist kürzer als der Schenkel (10 cm). Passt!
+

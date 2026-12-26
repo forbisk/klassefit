@@ -12,18 +12,21 @@
   function stored() { try { var v = localStorage.getItem(KEY); return v === "light" || v === "dark" ? v : ""; } catch (e) { return ""; } }
   function system() { try { return window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch (e) { return "light"; } }
   function resolved() { return stored() || system(); }
+  /* Nur schreiben, wenn sich etwas ändert – sonst löst der Beobachter unten sich endlos selbst aus (Akku, Rechenzeit) */
+  function setA(e, k, v) { if (e.getAttribute(k) !== v) e.setAttribute(k, v); }
+  function setC(e, c, on) { if (e.classList.contains(c) !== on) e.classList.toggle(c, on); }
   function apply(t) {
-    H.setAttribute("data-theme", t); H.setAttribute("data-th", t);
-    H.classList.toggle("dark", t === "dark");
-    if (D.body) D.body.classList.toggle("dark", t === "dark");
+    setA(H, "data-theme", t); setA(H, "data-th", t);
+    setC(H, "dark", t === "dark");
+    if (D.body) setC(D.body, "dark", t === "dark");
     H.style.colorScheme = t;
     if (t === "dark" && D.body && lastT !== t) { dkDirty = [D.body]; clearTimeout(dkTimer); adapt(); }
     lastT = t;
     var bs = D.querySelectorAll(".kf-theme-toggle");
     for (var i = 0; i < bs.length; i++) {
-      bs[i].setAttribute("aria-pressed", t === "dark" ? "true" : "false");
-      bs[i].setAttribute("title", t === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln");
-      bs[i].setAttribute("aria-label", t === "dark" ? "Dunkles Design aktiv – zum hellen Design wechseln" : "Helles Design aktiv – zum dunklen Design wechseln");
+      setA(bs[i], "aria-pressed", t === "dark" ? "true" : "false");
+      setA(bs[i], "title", t === "dark" ? "Zum hellen Design wechseln" : "Zum dunklen Design wechseln");
+      setA(bs[i], "aria-label", t === "dark" ? "Dunkles Design aktiv – zum hellen Design wechseln" : "Helles Design aktiv – zum dunklen Design wechseln");
       if (bs[i].getAttribute("data-t") === t) continue; bs[i].setAttribute("data-t", t);
       bs[i].innerHTML = '<span class="kf-tt-ico" aria-hidden="true">' + (t === "dark" ? "☀️" : "🌙") + '</span><span class="kf-tt-lbl">' + (t === "dark" ? "Hell" : "Dunkel") + "</span>";
     }
@@ -140,6 +143,8 @@
     ".kf-theme-toggle .kf-tt-ico{font-size:18px;line-height:1}" +
     ".kf-theme-toggle.kf-tt-float{position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));z-index:2147482000;" +
     "background:linear-gradient(100deg,#0a6b4c,#0c7280);box-shadow:0 4px 14px rgba(8,60,50,.35)}" +
+    /* schwebender Umschalter: Druck-Leiste rückt zur Seite, damit nichts verdeckt wird */
+    "@media screen and (max-width:1240px){html.kf-tt-fl #kfDruckBar{padding-right:118px}}@media screen and (max-width:560px){html.kf-tt-fl #kfDruckBar{padding-right:66px}}" +
     "@media (max-width:560px){.kf-theme-toggle{padding:.3rem .55rem}.kf-theme-toggle .kf-tt-lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}" +
     /* color-scheme hell erzwingen, sonst druckt der Browser im Dunkelmodus schwarze Seitenränder */
     "html.kf-nt *{transition:none!important}" +
@@ -284,12 +289,12 @@
     for (var j = 1; j < all.length; j++) all[j].parentNode.removeChild(all[j]);
     if (host) {
       if (!btn) btn = mkBtn();
-      btn.classList.remove("kf-tt-float");
+      setC(btn, "kf-tt-float", false); setC(H, "kf-tt-fl", false);
       if (PORTAL) { if (btn.parentNode !== host || btn !== host.firstChild) host.insertBefore(btn, host.firstChild); }
       else if (btn.parentNode !== host) host.appendChild(btn);
     } else {
       if (!btn) btn = mkBtn();
-      btn.classList.add("kf-tt-float");
+      setC(btn, "kf-tt-float", true); setC(H, "kf-tt-fl", true);
       if (btn.parentNode !== D.body) D.body.appendChild(btn);
     }
     apply(resolved());

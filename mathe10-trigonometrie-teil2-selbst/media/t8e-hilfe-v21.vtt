@@ -1,0 +1,28 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.1 Folien-Look (10a_trig_t8e_v2), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:03.150 --> 00:00:16.812
+Aufgabe T8e: a = 9 cm, b = 6 cm, α = 72°. Gesucht: zuerst β, dann γ und c.
+
+2
+00:00:18.662 --> 00:00:37.052
+Idee: Winkel gesucht → Sinus nach oben! sin β = (6 · sin 72°) : 9 ≈ 0,634.
+
+3
+00:00:38.902 --> 00:00:52.799
+Denkpause: Drücke SHIFT + sin (sin⁻¹) von 0,634 — wie groß ist β?
+
+4
+00:00:57.299 --> 00:01:23.239
+Schritt 2: β ≈ 39,3° → γ ≈ 68,7° → c = (9 · sin 68,7°) : sin 72°.
+
+5
+00:01:25.089 --> 00:01:40.005
+Ergebnis: β ≈ 39,3°, γ ≈ 68,7° und c ≈ 8,8 cm.
+
+6
+00:01:41.855 --> 00:01:58.234
+Check: β < γ < α passt exakt zu b (6 cm) < c (8,8 cm) < a (9 cm) ✓.
+

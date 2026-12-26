@@ -1,0 +1,36 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.1 Folien-Look (8s_funktionen_5c_v21), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:03.150 --> 00:00:29.560
+Aufgabe 5c: Tarif A: y = 0,20 · x + 10; Tarif B: y = 0,50 · x + 4. Wann kosten beide gleich viel?
+
+2
+00:00:31.410 --> 00:00:50.740
+Idee: Gleich teuer = Schnittpunkt beider Geraden → beide y-Werte sind gleich, also Terme gleichsetzen.
+
+3
+00:00:52.590 --> 00:01:29.005
+Schritt 1: 0,20x + 10 = 0,50x + 4 | − 0,20x → 10 = 0,30x + 4 | − 4 → 6 = 0,30 · x.
+
+4
+00:01:30.855 --> 00:01:41.304
+Denkpause: Teile 6 durch 0,30 — wie viele Minuten x kommen heraus?
+
+5
+00:01:45.804 --> 00:02:06.101
+Schritt 2: x = 6 : 0,30 = 20 Minuten. Jetzt x = 20 in Tarif A einsetzen: y = 0,20 · 20 + 10.
+
+6
+00:02:07.951 --> 00:02:17.094
+Prüfpause: Rechne y = 0,20 · 20 + 10 selbst im Kopf aus!
+
+7
+00:02:21.594 --> 00:02:32.879
+Ergebnis: y = 4 + 10 = 14 €. Bei 20 Minuten kosten beide Tarife 14 €.
+
+8
+00:02:34.729 --> 00:02:54.687
+Probe mit Tarif B: 0,50 · 20 + 4 = 10 + 4 = 14 € ✓. Schnittpunkt S(20 | 14) stimmt!
+

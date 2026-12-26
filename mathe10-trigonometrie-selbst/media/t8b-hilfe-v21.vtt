@@ -1,0 +1,28 @@
+WEBVTT
+
+NOTE KlasseFit Erklärvideo v2.1 Folien-Look (10a_trig_t8b_v21), Sprecher: Orus (Gemini TTS), synthetische Stimme
+
+1
+00:00:03.150 --> 00:00:16.368
+Aufgabe T8b: Sinussatz a / sin α = b / sin β nach a umstellen (ohne Taschenrechner).
+
+2
+00:00:18.218 --> 00:00:27.622
+Idee: Links wird a durch sin α geteilt — um a allein zu bekommen, rechnen wir die Umkehrung.
+
+3
+00:00:29.472 --> 00:00:38.719
+Denkpause: Womit nimmst du beide Seiten mal — und landet sin α rechts im Zähler oder im Nenner?
+
+4
+00:00:43.219 --> 00:01:02.419
+Schritt 1: Beide Seiten · sin α → links kürzt sich sin α weg, rechts kommt sin α in den Zähler zu b.
+
+5
+00:01:04.269 --> 00:01:13.517
+Ergebnis: a = (b · sin α) / sin β.
+
+6
+00:01:15.367 --> 00:01:27.984
+Check: Der Partner der gesuchten Seite (sin α) steht oben im Zähler, sin β bleibt unten ✓.
+
